@@ -1,15 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revit 2021 零基础建模教程 · 从一张空图到 13.rvt 别墅</title>
+<title>Revit 2021 零基础实操教程 · 按施工顺序把 13.rvt 别墅从空项目做到出图</title>
 <style>
 :root{
   --ink:#1b2430; --ink2:#465464; --muted:#6b7a8c; --line:#dde4ec;
   --bg:#f5f7fa; --card:#ffffff; --accent:#0f766e; --accent2:#0e7490;
   --warm:#b45309; --danger:#b91c1c; --ok:#15803d;
-  --code:#0f172a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -20,100 +19,83 @@ body{
 }
 a{color:var(--accent2); text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{display:flex; max-width:1440px; margin:0 auto; align-items:flex-start}
+.wrap{display:flex; max-width:1460px; margin:0 auto; align-items:flex-start}
 nav.toc{
-  position:sticky; top:0; height:100vh; overflow-y:auto; width:290px; flex:0 0 290px;
-  padding:26px 18px 60px; background:#0d1b1e; color:#c9d6d4; font-size:13.5px; line-height:1.65;
+  position:sticky; top:0; height:100vh; overflow-y:auto; width:300px; flex:0 0 300px;
+  padding:24px 16px 60px; background:#0d1b1e; color:#c9d6d4; font-size:13px; line-height:1.6;
 }
-nav.toc h2{font-size:14px; letter-spacing:.14em; color:#7fd1c4; margin:0 0 14px; font-weight:600}
+nav.toc h2{font-size:13px; letter-spacing:.14em; color:#7fd1c4; margin:0 0 12px; font-weight:600}
 nav.toc ol{list-style:none; margin:0; padding:0}
-nav.toc li{margin:2px 0}
+nav.toc li{margin:1px 0}
 nav.toc a{display:block; padding:4px 8px; border-radius:5px; color:#b9c8c6}
 nav.toc a:hover{background:#16292d; color:#fff; text-decoration:none}
-nav.toc .lvl1{margin-top:12px; font-weight:600; color:#e8f1ef}
-nav.toc .lvl2{padding-left:16px; font-size:13px; color:#9fb2b0}
-main{flex:1 1 auto; min-width:0; padding:0 0 120px}
-.hero{
-  background:linear-gradient(135deg,#0d1b1e 0%,#123c3a 55%,#0f766e 100%);
-  color:#eaf6f4; padding:58px 56px 46px;
-}
-.hero .kicker{letter-spacing:.28em; font-size:12px; color:#7fd1c4; margin-bottom:14px}
-.hero h1{font-size:38px; line-height:1.3; margin:0 0 16px; font-weight:700; letter-spacing:.01em}
-.hero p{max-width:820px; color:#c3d8d4; margin:8px 0; font-size:15.5px}
-.hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+nav.toc .lvl1{margin-top:10px; font-weight:600; color:#e8f1ef}
+nav.toc .lvl2{padding-left:15px; font-size:12.5px; color:#9fb2b0}
+main{flex:1 1 auto; min-width:0; padding:0 0 100px}
+.hero{background:linear-gradient(135deg,#0d1b1e 0%,#123c3a 55%,#0f766e 100%); color:#eaf6f4; padding:54px 52px 44px}
+.hero .kicker{letter-spacing:.28em; font-size:12px; color:#7fd1c4; margin-bottom:12px}
+.hero h1{font-size:36px; line-height:1.32; margin:0 0 14px; font-weight:700}
+.hero p{max-width:860px; color:#c3d8d4; margin:8px 0; font-size:15.5px}
+.hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 .hero .meta span{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); padding:5px 12px; border-radius:999px; font-size:12.5px}
-.hero code{background:rgba(255,255,255,.16); color:#eaf6f4; border:1px solid rgba(255,255,255,.18)}
-section{padding:6px 56px}
-h2.chap{
-  font-size:27px; margin:58px 0 6px; padding-top:26px; border-top:1px solid var(--line); letter-spacing:.01em;
-}
-h2.chap .num{color:var(--accent); font-size:15px; letter-spacing:.2em; display:block; margin-bottom:6px; font-weight:600}
-h3{font-size:20px; margin:34px 0 8px}
-h4{font-size:16.5px; margin:22px 0 6px; color:var(--ink)}
+.hero code{background:rgba(255,255,255,.16); color:#eaf6f4; border:1px solid rgba(255,255,255,.2); padding:1px 5px; border-radius:4px}
+section{padding:6px 52px}
+h2.chap{font-size:26px; margin:54px 0 6px; padding-top:24px; border-top:1px solid var(--line)}
+h2.chap .num{color:var(--accent); font-size:14px; letter-spacing:.2em; display:block; margin-bottom:5px; font-weight:600}
+h3{font-size:20px; margin:32px 0 8px}
+h4{font-size:16.5px; margin:20px 0 6px; color:var(--ink)}
 p{margin:10px 0}
 ul,ol{margin:10px 0 10px 22px; padding:0}
 li{margin:5px 0}
 .lead{font-size:17px; color:var(--ink2)}
-.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:20px 0; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:18px 0; box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .grid{display:grid; gap:14px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
-.stat b{display:block; font-size:24px; color:var(--accent); font-weight:700}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 15px}
+.stat b{display:block; font-size:23px; color:var(--accent); font-weight:700}
 .stat span{font-size:12.5px; color:var(--muted)}
-.step{border-left:4px solid var(--accent); background:#fff; border-radius:0 10px 10px 0; padding:16px 20px; margin:16px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
-.step .sh{font-weight:700; color:var(--accent); font-size:15px; margin-bottom:6px}
-.step .sh em{font-style:normal; color:var(--muted); font-weight:400; margin-left:8px; font-size:13px}
-.kv{margin:8px 0 0; font-size:14.5px; color:var(--ink2)}
-.kv b{color:var(--ink)}
+.step{border-left:4px solid var(--accent); background:#fff; border-radius:0 10px 10px 0; padding:15px 19px; margin:15px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.step .sh{font-weight:700; color:var(--accent); font-size:15px; margin-bottom:4px}
+.step .sh em{font-style:normal; color:var(--muted); font-weight:400; margin-left:8px; font-size:12.5px}
+.step p{margin:6px 0}
+.step ol,.step ul{margin:8px 0 8px 20px}
 .path{font-family:Consolas,"Courier New",monospace; background:#eef4f3; color:#0b4f4a; padding:1px 6px; border-radius:4px; font-size:13.5px; white-space:nowrap}
 kbd{font-family:Consolas,monospace; background:#1f2937; color:#e5edf6; border-radius:4px; padding:1px 6px; font-size:12.5px}
-table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; background:#fff}
-th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+table{width:100%; border-collapse:collapse; margin:13px 0; font-size:14px; background:#fff}
+th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
 th{background:#eef4f3; color:#0b4f4a; font-weight:600; font-size:13.5px}
 td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 tr:nth-child(even) td{background:#fbfdfd}
-.callout{border-radius:10px; padding:14px 18px; margin:16px 0; font-size:14.5px; border:1px solid}
+.callout{border-radius:10px; padding:13px 17px; margin:15px 0; font-size:14.5px; border:1px solid}
 .tip{background:#effaf6; border-color:#b7e4d5; color:#14532d}
-.tip b{color:#14532d}
 .warn{background:#fffbeb; border-color:#fde68a; color:#78350f}
-.warn b{color:#78350f}
 .danger{background:#fef2f2; border-color:#fecaca; color:#7f1d1d}
-.danger b{color:#7f1d1d}
 .info{background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a}
-.info b{color:#1e3a8a}
 .check{list-style:none; margin-left:0}
 .check li{padding-left:26px; position:relative; margin:6px 0}
 .check li:before{content:""; position:absolute; left:0; top:6px; width:14px; height:14px; border:1.5px solid #9fb3c8; border-radius:3px}
-.phase{display:flex; gap:16px; align-items:flex-start; margin:14px 0}
-.phase .dot{flex:0 0 38px; height:38px; border-radius:50%; background:#0f766e; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700}
 code{font-family:Consolas,monospace; background:#eef1f5; padding:1px 5px; border-radius:4px; font-size:13.5px}
-pre{background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.65}
-pre code{background:none; color:inherit; padding:0}
 .small{font-size:13px; color:var(--muted)}
-.hr{height:1px; background:var(--line); margin:34px 0}
 .badge{display:inline-block; font-size:11.5px; padding:2px 8px; border-radius:999px; background:#e6f4f1; color:#0b4f4a; border:1px solid #c9e6df; margin-right:6px}
 .badge.red{background:#fee2e2; color:#7f1d1d; border-color:#fecaca}
 .badge.amber{background:#fef3c7; color:#78350f; border-color:#fde68a}
-footer{margin-top:60px; padding:30px 56px; background:#0d1b1e; color:#93a6a4; font-size:13px}
-.fig{margin:22px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px 10px; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.fig{margin:20px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px 10px; box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .fig .shot{position:relative; overflow:hidden; border-radius:8px; border:1px solid #e6edf3; background:#f8fafc; line-height:0}
 .fig .shot img{display:block; width:100%; height:auto}
-.fig figcaption{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.65}
+.fig .shot img.crop{width:auto; max-width:100%; margin:0 auto}
+.fig figcaption{font-size:13px; color:var(--muted); margin-top:9px; line-height:1.6}
 .fig figcaption b{color:var(--ink)}
-.n{position:absolute; width:23px; height:23px; border-radius:50%; background:#e11d48; color:#fff; font:700 12px/23px "Microsoft YaHei",sans-serif; text-align:center; box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.35); transform:translate(-50%,-50%); line-height:23px}
-.legend{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 20px; margin:12px 0 2px; font-size:13.5px; color:var(--ink2); line-height:1.6}
-.legend div{display:flex; gap:8px; align-items:flex-start}
-.legend i{flex:0 0 20px; height:20px; border-radius:50%; background:#e11d48; color:#fff; font-style:normal; font-weight:700; font-size:12px; text-align:center; line-height:20px; margin-top:2px}
-.flow{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:20px 0; overflow-x:auto}
-.flow svg{display:block; width:100%; height:auto; min-width:680px}
-.flowcap{font-size:12.5px; color:var(--muted); margin-top:8px}
+.flow{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:18px 0; overflow-x:auto}
+.flow svg{display:block; width:100%; height:auto; min-width:640px}
+.flowcap{font-size:12.5px; color:var(--muted); margin-top:6px}
+footer{margin-top:50px; padding:26px 52px; background:#0d1b1e; color:#93a6a4; font-size:13px}
 @media (max-width:1100px){
   nav.toc{display:none}
-  section,.hero,footer{padding-left:22px; padding-right:22px}
+  section,.hero,footer{padding-left:20px; padding-right:20px}
   .g2,.g3,.g4{grid-template-columns:1fr}
-  .hero h1{font-size:28px}
+  .hero h1{font-size:27px}
 }
 @media print{
   nav.toc{display:none}
@@ -122,1775 +104,1452 @@ footer{margin-top:60px; padding:30px 56px; background:#0d1b1e; color:#93a6a4; fo
   .hero{background:#fff; color:#000; padding:0 8mm 6mm}
   .hero h1{color:#000}
   .hero p{color:#333}
-  .hero .meta span{border-color:#ccc; color:#333}
-  .card,.step{box-shadow:none; page-break-inside:avoid}
-  h2.chap{page-break-before:auto}
+  .card,.step,.fig{box-shadow:none; page-break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="toc">
-  <h2>目录</h2>
+  <h2>目录 · 按施工顺序</h2>
   <ol>
-    <li class="lvl1"><a href="#p0">开头：先说清楚三件事</a></li>
-    <li class="lvl1"><a href="#c1">第 1 章 先认识你要建的这栋房子</a></li>
-    <li class="lvl2"><a href="#c1-1">1.1 模型档案</a></li>
-    <li class="lvl2"><a href="#c1-2">1.2 这张模型的"骨架数字"</a></li>
-    <li class="lvl2"><a href="#c1-3">1.3 四个阶段的路线图</a></li>
-    <li class="lvl1"><a href="#c2">第 2 章 零基础必须懂的 8 个概念</a></li>
-    <li class="lvl2"><a href="#c2-1">2.1 BIM 和 Revit 到底是什么</a></li>
-    <li class="lvl2"><a href="#c2-2">2.2 族、类型、实例</a></li>
-    <li class="lvl2"><a href="#c2-3">2.3 标高、轴网、视图</a></li>
-    <li class="lvl2"><a href="#c2-4">2.4 界面五个区域</a></li>
-    <li class="lvl1"><a href="#c2v">第 2 章附 界面图解（看图再动手）</a></li>
-    <li class="lvl2"><a href="#c2v-1">2.5 建成效果参考图</a></li>
-    <li class="lvl2"><a href="#c2v-2">2.6 三个区域</a></li>
-    <li class="lvl2"><a href="#c2v-3">2.7 建筑选项卡 9 个按钮</a></li>
-    <li class="lvl2"><a href="#c2v-4">2.8 属性面板改数据</a></li>
-    <li class="lvl2"><a href="#c2v-5">2.9 改墙厚与材质</a></li>
-    <li class="lvl2"><a href="#c2v-6">2.10 六个菜单路径</a></li>
-    <li class="lvl2"><a href="#c2v-7">2.11 流程与排查图</a></li>
-    <li class="lvl1"><a href="#c3">第 3 章 开工前的准备（30 分钟）</a></li>
-    <li class="lvl2"><a href="#c3-1">3.1 新建项目与单位</a></li>
-    <li class="lvl2"><a href="#c3-2">3.2 文件与备份规矩</a></li>
-    <li class="lvl2"><a href="#c3-3">3.3 第一次练手</a></li>
-    <li class="lvl1"><a href="#c4">第 4 章 建标高（楼的层）</a></li>
-    <li class="lvl1"><a href="#c5">第 5 章 建轴网（定位的尺子）</a></li>
-    <li class="lvl1"><a href="#c6">第 6 章 画墙（模型的主体）</a></li>
-    <li class="lvl2"><a href="#c6-1">6.1 先造两种墙类型</a></li>
-    <li class="lvl2"><a href="#c6-2">6.2 画墙的六步标准动作</a></li>
-    <li class="lvl2"><a href="#c6-3">6.3 三个楼层怎么排墙</a></li>
-    <li class="lvl1"><a href="#c7">第 7 章 门和窗（在墙上开洞）</a></li>
-    <li class="lvl2"><a href="#c7-1">7.1 载入族</a></li>
-    <li class="lvl2"><a href="#c7-2">7.2 放门的步骤</a></li>
-    <li class="lvl2"><a href="#c7-3">7.3 门窗清单</a></li>
-    <li class="lvl1"><a href="#c8">第 8 章 楼板与天花板</a></li>
-    <li class="lvl1"><a href="#c9">第 9 章 屋顶（最难也最出效果）</a></li>
-    <li class="lvl1"><a href="#c10">第 10 章 楼梯与栏杆</a></li>
-    <li class="lvl1"><a href="#c11">第 11 章 柱、家具、洁具、灯具、植物</a></li>
-    <li class="lvl1"><a href="#c12">第 12 章 场地：草地、沥青、树</a></li>
-    <li class="lvl1"><a href="#c13">第 13 章 房间与面积</a></li>
-    <li class="lvl1"><a href="#c14">第 14 章 标注：尺寸、标记、轴号</a></li>
-    <li class="lvl1"><a href="#c15">第 15 章 视图：立面、剖面、三维</a></li>
-    <li class="lvl1"><a href="#c16">第 16 章 明细表（自动算量）</a></li>
-    <li class="lvl1"><a href="#c17">第 17 章 图纸：6 张 A1 出图</a></li>
-    <li class="lvl1"><a href="#c18">第 18 章 自检、导出与交付</a></li>
-    <li class="lvl1"><a href="#c19">第 19 章 14 天训练计划</a></li>
-    <li class="lvl1"><a href="#appA">附录 A 快捷键与常用命令</a></li>
-    <li class="lvl2"><a href="#appB">附录 B 术语对照</a></li>
-    <li class="lvl2"><a href="#appC">附录 C 20 个新手必踩的坑</a></li>
-    <li class="lvl2"><a href="#appD">附录 D 最终核对清单</a></li>
+    <li class="lvl1"><a href="#c0">使用说明（先看 3 分钟）</a></li>
+    <li class="lvl1"><a href="#c1">1 你最后要做出什么</a></li>
+    <li class="lvl1"><a href="#c2">2 开工前：装软件 / 新建 / 设环境</a></li>
+    <li class="lvl2"><a href="#c2-1">2.1 新建项目</a></li>
+    <li class="lvl2"><a href="#c2-2">2.2 单位与捕捉</a></li>
+    <li class="lvl2"><a href="#c2-3">2.3 文件与备份</a></li>
+    <li class="lvl1"><a href="#c3">3 认识界面（配真实界面图）</a></li>
+    <li class="lvl2"><a href="#c3-1">3.1 五个区域</a></li>
+    <li class="lvl2"><a href="#c3-2">3.2 建筑选项卡按钮全表</a></li>
+    <li class="lvl2"><a href="#c3-3">3.3 属性面板怎么改参数</a></li>
+    <li class="lvl1"><a href="#c4">4 第 1 步 建标高（4 层）</a></li>
+    <li class="lvl1"><a href="#c5">5 第 2 步 建轴网（17 根）</a></li>
+    <li class="lvl1"><a href="#c6">6 第 3 步 造两种墙类型</a></li>
+    <li class="lvl1"><a href="#c7">7 第 4 步 画地下室墙体</a></li>
+    <li class="lvl1"><a href="#c8">8 第 5 步 画一层墙体</a></li>
+    <li class="lvl1"><a href="#c9">9 第 6 步 放门（18 樘）</a></li>
+    <li class="lvl1"><a href="#c10">10 第 7 步 放窗（26 樘）</a></li>
+    <li class="lvl1"><a href="#c11">11 第 8 步 二层 / 三层墙体</a></li>
+    <li class="lvl1"><a href="#c12">12 第 9 步 楼板（9 块）</a></li>
+    <li class="lvl1"><a href="#c13">13 第 10 步 天花板（9 块）</a></li>
+    <li class="lvl1"><a href="#c14">14 第 11 步 楼梯（5 部）</a></li>
+    <li class="lvl1"><a href="#c15">15 第 12 步 屋顶（1 个）</a></li>
+    <li class="lvl1"><a href="#c16">16 第 13 步 柱与栏杆</a></li>
+    <li class="lvl1"><a href="#c17">17 第 14 步 室外与场地</a></li>
+    <li class="lvl1"><a href="#c18">18 第 15 步 房间与面积</a></li>
+    <li class="lvl1"><a href="#c19">19 第 16 步 材质怎么挑怎么改</a></li>
+    <li class="lvl1"><a href="#c20">20 第 17 步 出图与渲染</a></li>
+    <li class="lvl2"><a href="#c20-1">20.1 可见性 VV</a></li>
+    <li class="lvl2"><a href="#c20-2">20.2 尺寸标注</a></li>
+    <li class="lvl2"><a href="#c20-3">20.3 明细表</a></li>
+    <li class="lvl2"><a href="#c20-4">20.4 图纸</a></li>
+    <li class="lvl2"><a href="#c20-5">20.5 渲染</a></li>
+    <li class="lvl1"><a href="#c21">21 全模型自检（数量核对）</a></li>
+    <li class="lvl1"><a href="#c22">22 新手最容易犯的 15 个错</a></li>
+    <li class="lvl1"><a href="#c23">附录 快捷键 / 术语 / 文件结构</a></li>
   </ol>
 </nav>
 <main>
+
 <div class="hero">
-  <div class="kicker">REVIT 2021 · 零基础 · 一步一步</div>
-  <h1>从一张空图，建成你桌面上的这栋别墅</h1>
-  <p>这份教程只服务一个目标：让一个从没碰过三维建模、BIM、CAD 的人，能在 <b>Revit 2021</b> 里，按照真实参数把这栋房子从零建出来——轴网、墙、门窗、楼板、屋顶、楼梯、家具、场地、标注、图纸，一步不落。</p>
-  <p>教程里所有数字都不是编的：来自你上传的 <code>13.rvt</code>（别墅项目，26,210,304 字节，Revit 2021 格式）。我会先把它拆开告诉你里面到底有什么，再教你怎么一件一件把它造回来。</p>
+  <div class="kicker">REVIT 2021 · 零基础 · 实操版</div>
+  <h1>按施工顺序，把一栋别墅从空项目做到能出图</h1>
+  <p>这份教程只讲一件事：<b>打开 Revit 之后，先点哪里、再填什么数字、怎么确认自己做对了</b>。每一步都配真实的软件界面截图，数字全部来自已经建成的 <code>13.rvt</code> 模型（163 段墙、18 樘门、26 樘窗、5 部楼梯、1 个 174.71 ㎡ 的坡屋顶）。</p>
+  <p>你不需要先学理论。照着顺序做，做完一章就有一个能看见的成果，19 个步骤走完，模型就站起来了。</p>
   <div class="meta">
-    <span>适用版本：Revit 2021（中文版）</span>
-    <span>目标模型：13.rvt · 别墅项目</span>
-    <span>地下 1 层 + 地上 2 层</span>
-    <span>轴网 8×9，总尺寸 17.5m × 15.4m</span>
-    <span>建议投入：14 天，每天 1.5–2 小时</span>
+    <span>软件：Revit 2021（中文界面）</span>
+    <span>成果文件：13.rvt</span>
+    <span>楼层：3G / 1F / 2F / 3H</span>
+    <span>占地：17.5 m × 15.4 m</span>
+    <span>总高：6.55 m + 屋顶</span>
+    <span>19 步 · 40+ 张界面图</span>
   </div>
 </div>
 
-<section id="p0">
-  <h2 class="chap"><span class="num">开头</span>先说清楚三件事</h2>
+<section id="c0">
+  <h2 class="chap"><span class="num">使用说明</span>这份教程怎么用</h2>
 
-  <div class="card">
-    <h3 style="margin-top:0">① 你说的"V5 的软件"，我按 Revit 2021 来讲</h3>
-    <p>你上传的快捷方式指向 <span class="path">D:\Program Files\Autodesk\Revit 2021\Revit.exe</span>，带 <span class="path">/language CHS</span>（简体中文界面），而 <code>13.rvt</code> 的文件信息里写着 <b>Format: 2021 / Build: 20200220_1100(x64)</b>。所以本教程的每一个菜单名、每一个按钮位置，都按 <b>中文版 Revit 2021</b> 写。如果你以后用 2022/2023/2024，功能位置基本一致，个别命令（比如原生 PDF 导出）会多出来。</p>
+  <p class="lead">新手看教程最容易犯的错，是「看懂了但手不动」。所以这份教程的每一步都固定成四段式，你按顺序对着做就行：</p>
+
+  <div class="grid g4">
+    <div class="stat"><b>① 点哪里</b><span>截图 + 按钮路径，标出具体位置</span></div>
+    <div class="stat"><b>② 填什么</b><span>参数表，数字照抄即可</span></div>
+    <div class="stat"><b>③ 怎么验</b><span>做完怎么确认没错</span></div>
+    <div class="stat"><b>④ 易错点</b><span>卡住时先看这里</span></div>
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">② 这份教程不要求你会 CAD</h3>
-    <p>传统路线是"先画 CAD 平面图，再翻模"。但你是纯小白，多学一套 CAD 只会拖慢你。所以我给你一条更短的路：<b>直接照着我给的坐标在 Revit 里画轴网</b>，轴网就是你的"CAD 底图"。等你建完这栋房子，再回头看 CAD，你会发现它不过是同一堆线而已。</p>
-    <p>教程后面会单独用一小节讲"如果老师给了你 dwg 图纸，怎么导入当底图"，那时你已经不怕了。</p>
+  <div class="callout info">
+    <b>三条铁律，先记住。</b><br>
+    1. <b>先骨架后血肉</b>：标高、轴网不建好，墙门窗一个都别放，否则后面全部要返工。<br>
+    2. <b>从下往上</b>：地下室 → 一层 → 二层 → 三层 → 屋顶，构件永远依附在下面的东西上。<br>
+    3. <b>每完成一章按一次 <kbd>Ctrl</kbd>+<kbd>S</kbd></b>，并且另存新文件名（别墅-01、别墅-02……），改坏了能退回去。
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">③ 这份教程的验收标准，是"数量对得上"</h3>
-    <p>很多教程只教你"画一面墙"，画完你不知道自己算不算学会了。这份教程给你一套硬指标：建完之后，你的模型应该是 <b>163 面墙、18 樘门、26 樘窗、9 块楼板、9 块天花、1 个屋顶、5 部楼梯、10 段栏杆、6 根柱、31 件家具、3 件洁具、12 盏灯、19 株植物、20 个房间、8 道尺寸、6 张图纸</b>。每一个数字我都会告诉你在哪一章完成、怎么自己数出来核对。</p>
-    <p class="small">这些数字来自对 13.rvt 的逐类枚举统计，不是估算。</p>
+  <h3>开工顺序总览</h3>
+  <p>下面这张图就是全文的路线。灰色是「准备工作」，绿色是「建模」，橙色是「收尾出图」。你任何时候迷路了，回到这张图看自己在哪。</p>
+
+  <div class="flow">
+    <svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="建模总流程">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#94a3b8"/>
+        </marker>
+      </defs>
+      <g font-family="Microsoft YaHei, sans-serif" font-size="12.5">
+        <rect x="8" y="18" width="132" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/>
+        <text x="74" y="40" text-anchor="middle" fill="#334155" font-weight="700">准备</text>
+        <text x="74" y="58" text-anchor="middle" fill="#475569">新建项目·设单位</text>
+
+        <rect x="160" y="18" width="132" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/>
+        <text x="226" y="40" text-anchor="middle" fill="#334155" font-weight="700">建标高</text>
+        <text x="226" y="58" text-anchor="middle" fill="#475569">3G/1F/2F/3H</text>
+
+        <rect x="312" y="18" width="132" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/>
+        <text x="378" y="40" text-anchor="middle" fill="#334155" font-weight="700">建轴网</text>
+        <text x="378" y="58" text-anchor="middle" fill="#475569">1–8 / A–J</text>
+
+        <rect x="464" y="18" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="530" y="40" text-anchor="middle" fill="#0f766e" font-weight="700">建墙类型</text>
+        <text x="530" y="58" text-anchor="middle" fill="#0f766e">外墙200/内墙200</text>
+
+        <rect x="616" y="18" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="682" y="40" text-anchor="middle" fill="#0f766e" font-weight="700">画墙</text>
+        <text x="682" y="58" text-anchor="middle" fill="#0f766e">地下室→1F→2F→3F</text>
+
+        <rect x="768" y="18" width="150" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="843" y="40" text-anchor="middle" fill="#0f766e" font-weight="700">门窗</text>
+        <text x="843" y="58" text-anchor="middle" fill="#0f766e">18 门 / 26 窗</text>
+
+        <rect x="768" y="118" width="150" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="843" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">楼板 · 天花板</text>
+        <text x="843" y="158" text-anchor="middle" fill="#0f766e">9 + 9 块</text>
+
+        <rect x="616" y="118" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="682" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">楼梯</text>
+        <text x="682" y="158" text-anchor="middle" fill="#0f766e">5 部</text>
+
+        <rect x="464" y="118" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="530" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">屋顶</text>
+        <text x="530" y="158" text-anchor="middle" fill="#0f766e">174.71 ㎡ / 42.4°</text>
+
+        <rect x="312" y="118" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="378" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">柱 · 栏杆</text>
+        <text x="378" y="158" text-anchor="middle" fill="#0f766e">6 / 10</text>
+
+        <rect x="160" y="118" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="226" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">室外构件</text>
+        <text x="226" y="158" text-anchor="middle" fill="#0f766e">家具/植物/灯</text>
+
+        <rect x="8" y="118" width="132" height="52" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+        <text x="74" y="140" text-anchor="middle" fill="#0f766e" font-weight="700">房间与面积</text>
+        <text x="74" y="158" text-anchor="middle" fill="#0f766e">20 个房间</text>
+
+        <rect x="8" y="210" width="132" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="74" y="232" text-anchor="middle" fill="#92400e" font-weight="700">材质</text>
+        <text x="74" y="250" text-anchor="middle" fill="#92400e">砌块/涂料/玻璃</text>
+
+        <rect x="160" y="210" width="132" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="226" y="232" text-anchor="middle" fill="#92400e" font-weight="700">视图样板 / VV</text>
+        <text x="226" y="250" text-anchor="middle" fill="#92400e">控制显示</text>
+
+        <rect x="312" y="210" width="132" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="378" y="232" text-anchor="middle" fill="#92400e" font-weight="700">尺寸标注</text>
+        <text x="378" y="250" text-anchor="middle" fill="#92400e">8 处</text>
+
+        <rect x="464" y="210" width="132" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="530" y="232" text-anchor="middle" fill="#92400e" font-weight="700">明细表</text>
+        <text x="530" y="250" text-anchor="middle" fill="#92400e">墙/门窗/房间</text>
+
+        <rect x="616" y="210" width="132" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="682" y="232" text-anchor="middle" fill="#92400e" font-weight="700">图纸</text>
+        <text x="682" y="250" text-anchor="middle" fill="#92400e">6 张 A3</text>
+
+        <rect x="768" y="210" width="150" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="843" y="232" text-anchor="middle" fill="#92400e" font-weight="700">渲染</text>
+        <text x="843" y="250" text-anchor="middle" fill="#92400e">日光 + 天空</text>
+
+        <g stroke="#94a3b8" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+          <path d="M140,44 H158"/>
+          <path d="M292,44 H310"/>
+          <path d="M444,44 H462"/>
+          <path d="M596,44 H614"/>
+          <path d="M748,44 H766"/>
+          <path d="M843,70 V116"/>
+          <path d="M766,144 H750"/>
+          <path d="M614,144 H598"/>
+          <path d="M462,144 H446"/>
+          <path d="M292,144 H276"/>
+          <path d="M158,144 H142"/>
+          <path d="M74,170 V208"/>
+          <path d="M140,236 H158"/>
+          <path d="M292,236 H310"/>
+          <path d="M444,236 H462"/>
+          <path d="M596,236 H614"/>
+          <path d="M748,236 H766"/>
+        </g>
+      </g>
+    </svg>
+    <div class="flowcap">图 0-1 全流程：上排从左到右建骨架和墙体，下排从右往左做楼板楼梯屋顶，最下面一行是收尾出图。</div>
   </div>
 
   <div class="callout warn">
-    <b>先记住一句话：</b>Revit 里没有"画线"这个概念，你放的每一个东西都是<b>真实的建筑构件</b>。墙有厚度和材料，门有宽高和编号，房间会自动算面积。所以你不需要"画得像"，你只需要"放对类型、放对位置"。这就是 BIM 和 SketchUp 最大的区别。
+    <b>关于截图：</b>文中截图都是 Revit 2021 中文界面的真实截图。不同电脑屏幕分辨率、面板宽度会让按钮位置略有差异，但<b>按钮名字、选项卡名字、参数名一定一样</b>——找不到就按名字在功能区里扫一遍，或者看第 3 章的按钮全表。
   </div>
 </section>
 
 <section id="c1">
-  <h2 class="chap"><span class="num">第 1 章</span>先认识你要建的这栋房子</h2>
-  <p class="lead">动手之前，先知道自己要造什么。这一章不操作 Revit，但值得你花 10 分钟读完——后面每一章的数字都从这里来。</p>
+  <h2 class="chap"><span class="num">第 1 章</span>你最后要做出什么：13.rvt 的真实数据</h2>
 
-  <h3 id="c1-1">1.1 模型档案（从 13.rvt 里读出来的真实信息）</h3>
-  <div class="grid g4">
-    <div class="stat"><b>3 层</b><span>地下 1 层 + 地上 2 层（3G / 1F / 2F）</span></div>
-    <div class="stat"><b>17.5×15.4m</b><span>轴网总尺寸（8 条纵轴 × 9 条横轴）</span></div>
-    <div class="stat"><b>174.71㎡</b><span>屋顶投影面积（四坡瓦屋面）</span></div>
-    <div class="stat"><b>333.07m</b><span>墙体总长度（163 面墙）</span></div>
-  </div>
+  <p class="lead">先把终点说清楚，你才知道每一步在往哪里走。下面这张三维图就是做完的样子（Revit 三维视图直接截图，没做后期）。</p>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/fig_3d.jpg" alt="13.rvt 别墅三维视图成品"></div>
+    <figcaption><b>图 1-1</b> 做完的三维视图。坡屋顶、两层外窗、室外台阶与平台、场地上的树，都在模型里（不是贴图）。</figcaption>
+  </figure>
+
+  <h3>1.1 模型里到底有多少东西</h3>
+  <p>这些数字很关键：它是你的<b>验收标准</b>。做到最后，你在明细表里查出来的数量应该和这张表对得上。</p>
 
   <table>
-    <tr><th style="width:26%">项目信息</th><th>内容</th></tr>
-    <tr><td>项目名称</td><td>别墅项目</td></tr>
-    <tr><td>项目编号</td><td>BIM-2026-13</td></tr>
-    <tr><td>客户 / 地址</td><td>业主（示例） / 中国 · 别墅区</td></tr>
-    <tr><td>项目状态</td><td>施工图深化</td></tr>
-    <tr><td>出图日期</td><td>2026.9.3</td></tr>
-    <tr><td>工作共享</td><td>未启用（单人作业，不需要"协作"功能）</td></tr>
+    <thead><tr><th>构件</th><th class="num">数量</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>墙</td><td class="num">163 段</td><td>外墙 132 段 + 内墙 31 段，总长 333.07 m</td></tr>
+      <tr><td>门</td><td class="num">18 樘</td><td>以「单嵌板木门 5」为主，规格 M0921（宽 900 × 高 2100）</td></tr>
+      <tr><td>窗</td><td class="num">26 樘</td><td>以「组合窗-三层三列」为主，规格 C3423</td></tr>
+      <tr><td>楼板</td><td class="num">9 块</td><td>地下室顶板、二层楼板、三层楼板、室外平台等</td></tr>
+      <tr><td>天花板</td><td class="num">9 块</td><td>与楼板分层建，室内顶面</td></tr>
+      <tr><td>屋顶</td><td class="num">1 个</td><td>面积 174.71 ㎡，坡度 42.4°</td></tr>
+      <tr><td>楼梯</td><td class="num">5 部</td><td>地下室→1F、1F→2F、2F→3F 及室外踏步</td></tr>
+      <tr><td>栏杆扶手</td><td class="num">10 段</td><td>楼梯栏杆、二层挑空栏杆、室外平台栏杆</td></tr>
+      <tr><td>柱</td><td class="num">6 根</td><td>结构柱，落在轴网交点上</td></tr>
+      <tr><td>家具 / 洁具 / 灯</td><td class="num">31 / 3 / 12</td><td>床、沙发、桌椅；马桶洗手盆；室内灯具</td></tr>
+      <tr><td>植物</td><td class="num">19 棵</td><td>场地里的树，作为 RPC 或模型族</td></tr>
+      <tr><td>房间</td><td class="num">20 个</td><td>带名称和面积的房间标记</td></tr>
+      <tr><td>尺寸标注</td><td class="num">8 处</td><td>平面与立面的主要尺寸</td></tr>
+      <tr><td>图纸</td><td class="num">6 张</td><td>平面、立面、剖面、明细表，A3 标题栏</td></tr>
+    </tbody>
   </table>
 
-  <p>这栋房子的构成，用一句话概括：<b>一栋三层小别墅，底下是车库和娱乐空间，一层是会客与餐厨，二层是卧室套间，屋顶是 42.4° 的四坡深灰瓦屋面，外面有草地、沥青前场和 19 株植物。</b></p>
+  <h3>1.2 四个楼层的标高（全文最基础的一组数字）</h3>
 
-  <h3 id="c1-2">1.2 这张模型的"骨架数字"，你必须先背下来</h3>
-  <p>建筑的骨架只有两样东西：<b>标高</b>（每一层多高）和<b>轴网</b>（每一面墙在哪个位置）。这两个对了，后面全对；这两个错了，后面全返工。</p>
-
-  <h4>标高（4 个）</h4>
   <table>
-    <tr><th>名称</th><th class="num">标高（mm）</th><th>含义</th></tr>
-    <tr><td><b>3G</b></td><td class="num">-2900</td><td>地下一层（车库、工作室、棋牌室、视听室）</td></tr>
-    <tr><td><b>1F</b></td><td class="num">0</td><td>一层地面（±0.000，门厅、会客厅、餐厅、厨房）</td></tr>
-    <tr><td><b>2F</b></td><td class="num">3300</td><td>二层地面（主卧套间、次卧、衣帽间）</td></tr>
-    <tr><td><b>3H</b></td><td class="num">6550</td><td>屋面标高（屋顶起点参考）</td></tr>
+    <thead><tr><th>标高名称</th><th class="num">标高值</th><th class="num">层高</th><th>是什么</th></tr></thead>
+    <tbody>
+      <tr><td>3G</td><td class="num">-2900</td><td class="num">2900</td><td>地下室地面（负一层）</td></tr>
+      <tr><td>1F</td><td class="num">0</td><td class="num">2900</td><td>一层地面，±0.000</td></tr>
+      <tr><td>2F</td><td class="num">3300</td><td class="num">3300</td><td>二层地面</td></tr>
+      <tr><td>3H</td><td class="num">6550</td><td class="num">3250</td><td>三层地面（屋顶层）</td></tr>
+    </tbody>
   </table>
-  <p class="small">层高 3.3m。3H 比 2F 高 3250mm，是屋面控制标高，不是"第三层楼板"。</p>
 
-  <h4>轴网（纵向 1–8，横向 A–J）</h4>
-  <table>
-    <tr><th>纵向轴号</th><th class="num">X 坐标（mm）</th><th class="num">相邻间距</th><th>横向轴号</th><th class="num">Y 坐标（mm）</th><th class="num">相邻间距</th></tr>
-    <tr><td>1</td><td class="num">5177</td><td class="num">—</td><td>A</td><td class="num">6630</td><td class="num">—</td></tr>
-    <tr><td>2</td><td class="num">6677</td><td class="num">1500</td><td>B</td><td class="num">8130</td><td class="num">1500</td></tr>
-    <tr><td>3</td><td class="num">10677</td><td class="num">4000</td><td>C</td><td class="num">8730</td><td class="num">600</td></tr>
-    <tr><td>4</td><td class="num">15477</td><td class="num">4800</td><td>D</td><td class="num">12030</td><td class="num">3300</td></tr>
-    <tr><td>5</td><td class="num">16677</td><td class="num">1200</td><td>E</td><td class="num">13530</td><td class="num">1500</td></tr>
-    <tr><td>6</td><td class="num">18777</td><td class="num">2100</td><td>F</td><td class="num">14030</td><td class="num">500</td></tr>
-    <tr><td>7</td><td class="num">20677</td><td class="num">1900</td><td>G</td><td class="num">16030</td><td class="num">2000</td></tr>
-    <tr><td>8</td><td class="num">22677</td><td class="num">2000</td><td>H</td><td class="num">19630</td><td class="num">3600</td></tr>
-    <tr><td colspan="3">总长 17500</td><td>J</td><td class="num">22030</td><td class="num">2400</td></tr>
-    <tr><td colspan="3"></td><td colspan="3">总长 15400</td></tr>
-  </table>
   <div class="callout tip">
-    <b>为什么横轴没有 I？</b>建筑制图惯例里 <b>I 和 O 容易被看成 1 和 0</b>，所以轴号跳过 I，直接从 H 跳到 J。这不是软件限制，是行业习惯，照着做就对了。
+    <b>为什么地下室叫 3G、三层叫 3H？</b>这是这个项目原有的命名习惯（3G = 地下三层地面，这里只有一层；3H = 三层标高）。名字<b>随便叫</b>，但建议照抄，因为项目浏览器里的视图名、明细表的排序都按这个名字走，抄了才不会对不上。
   </div>
 
-  <h3 id="c1-3">1.3 四个阶段的路线图</h3>
-  <p>整个建模过程分成 4 个阶段，每个阶段结束你都有一个"可以看见"的成果。不要跳阶段，Revit 是"后面的构件依赖前面的构件"。</p>
+  <h3>1.3 轴网的尺寸（全部实测）</h3>
+  <p>横向 1–8 共 8 根，纵向 A–J 共 9 根（<b>跳过 I</b>，因为 I 和 1 容易看错，这是行业惯例）。总尺寸 17.5 m × 15.4 m。</p>
 
-  <div class="phase"><div class="dot">1</div><div>
-    <h4>第 1 阶段：搭骨架（第 3–5 章）</h4>
-    <p>新建项目 → 建 4 个标高 → 建 8×9 轴网。<b>成果：一张只有红线和层高的空图。</b>这是最容易放弃、也最不能省的一步。</p>
-  </div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h4>横向轴 1–8（X 方向）</h4>
+      <table>
+        <thead><tr><th>轴号</th><th class="num">坐标 (mm)</th><th class="num">轴距 (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">5177</td><td class="num">—</td></tr>
+          <tr><td>2</td><td class="num">6677</td><td class="num">1500</td></tr>
+          <tr><td>3</td><td class="num">10677</td><td class="num">4000</td></tr>
+          <tr><td>4</td><td class="num">15477</td><td class="num">4800</td></tr>
+          <tr><td>5</td><td class="num">16677</td><td class="num">1200</td></tr>
+          <tr><td>6</td><td class="num">18777</td><td class="num">2100</td></tr>
+          <tr><td>7</td><td class="num">20677</td><td class="num">1900</td></tr>
+          <tr><td>8</td><td class="num">22677</td><td class="num">2000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>纵向轴 A–J（Y 方向）</h4>
+      <table>
+        <thead><tr><th>轴号</th><th class="num">坐标 (mm)</th><th class="num">轴距 (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td class="num">6630</td><td class="num">—</td></tr>
+          <tr><td>B</td><td class="num">8130</td><td class="num">1500</td></tr>
+          <tr><td>C</td><td class="num">8730</td><td class="num">600</td></tr>
+          <tr><td>D</td><td class="num">12030</td><td class="num">3300</td></tr>
+          <tr><td>E</td><td class="num">13530</td><td class="num">1500</td></tr>
+          <tr><td>F</td><td class="num">14030</td><td class="num">500</td></tr>
+          <tr><td>G</td><td class="num">16030</td><td class="num">2000</td></tr>
+          <tr><td>H</td><td class="num">19630</td><td class="num">3600</td></tr>
+          <tr><td>J</td><td class="num">22030</td><td class="num">2400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-  <div class="phase"><div class="dot">2</div><div>
-    <h4>第 2 阶段：立主体（第 6–12 章）</h4>
-    <p>墙 → 门窗 → 楼板 → 天花 → 屋顶 → 楼梯栏杆 → 家具灯具植物 → 场地。<b>成果：一个能在三维里旋转、有颜色、有阴影的房子。</b>这一段最长，占全部工作量 60%。</p>
-  </div></div>
-
-  <div class="phase"><div class="dot">3</div><div>
-    <h4>第 3 阶段：填信息（第 13–14 章）</h4>
-    <p>房间与面积 → 尺寸标注 → 门窗标记 → 轴号。<b>成果：一张能拿给老师看的平面图。</b>BIM 的价值从这里开始体现：房间面积是自动算的，不是手填的。</p>
-  </div></div>
-
-  <div class="phase"><div class="dot">4</div><div>
-    <h4>第 4 阶段：出成果（第 15–18 章）</h4>
-    <p>立面/剖面/三维视图 → 明细表 → 6 张 A1 图纸 → 自检导出。<b>成果：一套完整的建筑图纸 + 一个可交付的 rvt 文件。</b></p>
-  </div></div>
+  <p class="small">注：坐标是模型里的绝对坐标，画图时不必从 0 开始，只要<b>轴距</b>对就行——第 5 章会教你用「偏移量」一根一根往外画。</p>
 </section>
 
 <section id="c2">
-  <h2 class="chap"><span class="num">第 2 章</span>零基础必须懂的 8 个概念</h2>
-  <p class="lead">这一章是全篇唯一"纯理论"的地方。别跳过——这 8 个概念听不懂，后面每一步你都会疑惑"为什么它不让我这么干"。</p>
+  <h2 class="chap"><span class="num">第 2 章</span>开工前 30 分钟：新建项目、设环境、定规矩</h2>
 
-  <h3 id="c2-1">2.1 BIM 和 Revit 到底是什么</h3>
-  <p><b>CAD</b>（比如 AutoCAD）画的是"线"：一条线就是一个线段，它不知道自己是一面墙。<br>
-  <b>BIM</b> 建的是"构件"：你放一面墙，软件知道它是墙、厚 200mm、材质是混凝土砌块、从 1F 到 2F、面积多少、用多少块砖。<br>
-  <b>Revit</b> 是目前最主流的 BIM 软件，属于 Autodesk。它的核心逻辑是：<b>你在平面上放一个真实构件，它自动在立面、剖面、三维、明细表里同步出现。</b></p>
-  <div class="callout info">
-    <b>一句话记忆：</b>CAD 是"画出来像"，Revit 是"造出来是"。所以在 Revit 里，你几乎不用"画立面图"——立面是模型自动投影出来的。
+  <h3 id="c2-1">2.1 新建项目（用「建筑样板」）</h3>
+
+  <div class="step">
+    <div class="sh">步骤 2.1.1 打开 Revit 并新建<em>不要用「打开」旧文件</em></div>
+    <ol>
+      <li>双击桌面 Revit 2021 图标，等它把启动界面加载完（第一次启动较慢，可能要 1～3 分钟）。</li>
+      <li>在开始页左侧点 <span class="path">新建…</span>（英文 New）。</li>
+      <li>弹出「新建项目」对话框，<b>样板文件</b>下拉里选 <span class="path">建筑样板</span>（Chinese 样板库里的 Architectural Template）。</li>
+      <li>「创建新」选 <b>项目</b>，点 <b>确定</b>。</li>
+    </ol>
+    <p><b>怎么验：</b>标题栏变成 <code>项目1 - 项目</code>，画布上出现一张带 4 个立面符号的平面图，左侧属性栏显示「楼层平面 / 标高 1」。这就对了。</p>
+    <p><b>易错点：</b>样板选成「构造样板」或「结构样板」也能画墙，但门窗族、房间标记不全，后面载入族会缺东西。<b>一定要选建筑样板</b>。</p>
   </div>
 
-  <h3 id="c2-2">2.2 族（Family）、类型（Type）、实例（Instance）</h3>
-  <p>这是 Revit 最核心的三层结构，用"买车"打比方：</p>
-  <table>
-    <tr><th>层级</th><th>类比</th><th>在 Revit 里</th><th>例子（本模型）</th></tr>
-    <tr><td><b>族</b> Family</td><td>车型</td><td>一类构件的"模板文件"（.rfa）</td><td>"单嵌板镶玻璃门 11"、"双扇平开 - 带贴面"</td></tr>
-    <tr><td><b>类型</b> Type</td><td>配置版本</td><td>同一个族里的不同尺寸/规格</td><td>M0921（900×2100）、M0821（800×2100）</td></tr>
-    <tr><td><b>实例</b> Instance</td><td>具体某一辆车</td><td>你放在图上的那一个</td><td>2F 主卧那扇 900 宽的门</td></tr>
-  </table>
-  <p>所以你放门的时候，实际动作是：<b>选族 → 选类型 → 点位置</b>。改一个类型的所有实例会一起变；改某个实例的位置只影响它自己。</p>
+  <h3 id="c2-2">2.2 单位与捕捉（一次设好，后面省一半力气）</h3>
 
-  <h3 id="c2-3">2.3 标高、轴网、视图：Revit 的三根支柱</h3>
-  <ul>
-    <li><b>标高（Level）</b>：水平的"楼层线"。所有构件都要"挂在"某个标高上（这面墙从 1F 到 2F）。</li>
-    <li><b>轴网（Grid）</b>：垂直的"定位线"。墙、柱、门窗都靠轴号定位（"3 轴到 4 轴之间"）。</li>
-    <li><b>视图（View）</b>：同一个模型的"不同看法的窗口"。平面视图、立面视图、剖面视图、三维视图、明细表——它们不是不同的图，是同一个模型的不同投影。</li>
-  </ul>
-  <div class="callout warn">
-    <b>新手最容易犯的错：</b>在"三维视图"里直接画墙。三维视图里能画，但极难对位。正确做法永远是：<b>在平面视图里画平面构件，在立面视图里调高度。</b>
+  <div class="step">
+    <div class="sh">步骤 2.2.1 确认单位是毫米</div>
+    <ol>
+      <li>点左上角 <span class="path">文件</span> → 右下角 <span class="path">选项</span>。</li>
+      <li>左侧选 <b>用户界面</b>，右侧勾上「启用临时尺寸标注」（很重要，画墙时会显示长度）。</li>
+      <li>左侧选 <b>图形</b>，把「颜色」设为 <b>反转背景</b> 或白底（截图出图更清楚）。</li>
+      <li>左侧选 <b>文件位置</b>，不用改。点 <b>确定</b>。</li>
+    </ol>
+    <p><b>怎么验：</b>随手画一段墙，临时尺寸显示 <code>2000</code> 而不是 <code>2' - 0"</code>，说明单位是毫米。</p>
   </div>
 
-  <h3 id="c2-4">2.4 界面五个区域（打开 Revit 后照着认）</h3>
-  <table>
-    <tr><th style="width:18%">区域</th><th>位置</th><th>你会用它做什么</th></tr>
-    <tr><td><b>功能区</b> Ribbon</td><td>最上方一整条</td><td>所有命令都在这。本教程 90% 的操作从"建筑"选项卡开始</td></tr>
-    <tr><td><b>属性面板</b> Properties</td><td>默认左侧</td><td>选中任何东西后，在这里改它的类型、标高、尺寸、材质。<b>这是 Revit 最重要的面板</b></td></tr>
-    <tr><td><b>项目浏览器</b> Project Browser</td><td>默认左侧（属性面板下方或并排）</td><td>所有视图、图纸、族、明细表都在这。找不到某张平面图就来这里双击</td></tr>
-    <tr><td><b>绘图区</b></td><td>中间</td><td>你画图的地方。左下角有"视图控制栏"（比例、视觉样式、阴影、裁剪）</td></tr>
-    <tr><td><b>选项栏</b> Options Bar</td><td>功能区下方</td><td>画墙时在这里选"定位线""高度""链"等，随命令变化</td></tr>
-  </table>
-  <div class="callout tip">
-    <b>如果属性面板或项目浏览器不见了：</b>点功能区"视图"→"用户界面"，把"属性""项目浏览器"勾上即可。这是新手第一天最常见的"软件坏了"。
-  </div>
-</section>
-
-<section id="c2v">
-  <h2 class="chap"><span class="num">第 2 章附</span>界面图解：哪一步点哪里</h2>
-  <p class="lead">这一节全部是图。图片来自本机 Revit 2021 中文版的实际界面（打开 13.rvt 截的），红圈数字对应下方图例。看图的顺序建议：先看 2.5 认界面，再看 2.6 认按钮，最后看 2.8 学"改厚度、改材质"。</p>
-
-  <div class="callout info">
-    <b>先说清楚：</b>图里带编号的截图是<b>真实界面截图</b>；纯线条的方框图是<b>流程示意</b>（用于说明判断顺序，不是软件原图）。两者在你的学习里分工不同：截图告诉你"按钮在哪"，流程图告诉你"下一步该干什么"。
+  <div class="step">
+    <div class="sh">步骤 2.2.2 设捕捉</div>
+    <ol>
+      <li>在画布空白处点右键 → <b>捕捉</b> → <b>捕捉设置</b>（或点「管理」选项卡 → 设置 → 捕捉）。</li>
+      <li>勾选：<b>端点、中点、交点、垂足、最近点、轴网</b>。取消「网格」。</li>
+      <li>勾选「关闭捕捉」的快捷键保持不变（默认 <kbd>SO</kbd>），临时要关就按它。</li>
+    </ol>
+    <p><b>易错点：</b>不勾「轴网」，画墙时鼠标不会吸附到轴线交点，墙就会画歪 1～2 mm，后面门窗全对不上。</p>
   </div>
 
-  <h3 id="c2v-1">2.5 你要建成的样子（参考图）</h3>
-  <figure class="fig">
-    <div class="shot"><img src="images/fig_3d.jpg" alt="13.rvt 三维视图实拍"></div>
-    <figcaption><b>图 1｜13.rvt 的真实三维视图。</b>这就是第 6–12 章全部做完之后的效果：三层体量、四坡屋顶、门窗洞口、草地与植物。你现在是从零开始，最后要做到和它一致——不是"看起来像"，而是数量、尺寸、材质都对得上。</figcaption>
-  </figure>
+  <h3 id="c2-3">2.3 文件与备份的规矩（新手最该养成的习惯）</h3>
+  <div class="card">
+    <ul>
+      <li>文件命名：<code>别墅-01.rvt</code>、<code>别墅-02.rvt</code>……每完成一章另存一次，编号递增。</li>
+      <li>保存：<kbd>Ctrl</kbd>+<kbd>S</kbd>；另存：<span class="path">文件</span> → <span class="path">另存为</span> → <span class="path">项目</span>。</li>
+      <li>Revit 每个文件旁边会自动生成 <code>文件名.0001.rvt</code> 之类的备份和 <code>_backup</code> 文件夹，<b>不要删</b>。</li>
+      <li>撤销是 <kbd>Ctrl</kbd>+<kbd>Z</kbd>，但<b>保存过之后撤销不了保存前的操作</b>——这就是为什么要多存编号版本。</li>
+      <li>不要在 U 盘、网络盘上直接编辑，容易损坏文件；先复制到本地硬盘再开。</li>
+    </ul>
+  </div>
 
-  <h3 id="c2v-2">2.6 一张图认清三个区域</h3>
-  <figure class="fig">
-    <div class="shot">
-      <img src="images/fig_wall_cmd.jpg" alt="Revit 画墙状态界面">
-      <span class="n" style="left:60%;top:4%">1</span>
-      <span class="n" style="left:30%;top:13%">2</span>
-      <span class="n" style="left:7%;top:42%">3</span>
-    </div>
-    <figcaption><b>图 2｜刚点下"墙"命令时的完整界面</b>（真实截图，鼠标停在墙按钮上时出现了工具提示）。项目浏览器在本例中被折叠在属性面板下方，第 4 章起会常用。</figcaption>
-    <div class="legend">
-      <div><i>1</i><span><b>修改 | 放置墙</b>：功能区最右侧变成这个"上下文选项卡"，说明你已经进入画墙状态。面板里绿勾是"完成"，红叉是"取消"。</span></div>
-      <div><i>2</i><span><b>选项栏</b>：画墙时才会出现。左边"标高:2F / 无连接 / 高度 3000.0"，中间是<b>定位线</b>（墙中心线），右边是偏移量。第 6 章要求你在这里改。</span></div>
-      <div><i>3</i><span><b>属性面板</b>：上面是类型选择器（基本墙 / 常规-200mm），下面是"约束""尺寸标注""标识数据"三组参数。所有"改数据"都在这里。</span></div>
-    </div>
-  </figure>
-
-  <h3 id="c2v-3">2.7 建筑选项卡：最常用的 9 个按钮</h3>
-  <figure class="fig">
-    <div class="shot">
-      <img src="images/fig_ribbon_arch.png" alt="建筑选项卡按钮">
-      <span class="n" style="left:5%;top:20%">1</span>
-      <span class="n" style="left:7.6%;top:63%">2</span>
-      <span class="n" style="left:11.4%;top:63%">3</span>
-      <span class="n" style="left:15%;top:63%">4</span>
-      <span class="n" style="left:25.2%;top:63%">5</span>
-      <span class="n" style="left:32.2%;top:63%">6</span>
-      <span class="n" style="left:53%;top:63%">7</span>
-      <span class="n" style="left:74.5%;top:63%">8</span>
-      <span class="n" style="left:85.5%;top:63%">9</span>    </div>
-    <figcaption><b>图 3｜"建筑"选项卡的真实按钮布局</b>（真实截图）。你 80% 的时间都花在这一排上。</figcaption>
-    <div class="legend">
-      <div><i>1</i><span><b>建筑</b>选项卡本身。如果功能区显示的是"修改 | xxx"，先按一次 <kbd>Esc</kbd> 退出当前命令，再点"建筑"。</span></div>
-      <div><i>2</i><span><b>墙</b>（快捷键 <kbd>WA</kbd>）→ 第 6 章。</span></div>
-      <div><i>3</i><span><b>门</b>（<kbd>DR</kbd>）→ 第 7 章。它必须点在墙上。</span></div>
-      <div><i>4</i><span><b>窗</b>（<kbd>WN</kbd>）→ 第 7 章。同样必须宿主在墙上。</span></div>
-      <div><i>5</i><span><b>屋顶</b> → 下拉里选"迹线屋顶"→ 第 9 章。</span></div>
-      <div><i>6</i><span><b>楼板</b> → 第 8 章。旁边的"天花板"是另一个按钮，别点错。</span></div>
-      <div><i>7</i><span><b>楼梯</b> → 下拉里选"楼梯（按构件）"→ 第 10 章；同一组里还有"栏杆扶手"。</span></div>
-      <div><i>8</i><span><b>房间</b>（<kbd>RT</kbd>）→ 第 13 章。"房间分隔"用于临时划分，"标记房间"用来放房间标签。</span></div>
-      <div><i>9</i><span><b>标记</b> → 第 14 章。左边那个"尺寸标注"按钮也在这一组，快捷键 <kbd>DI</kbd>。</span></div>
-    </div>
-  </figure>
-
-  <h3 id="c2v-4">2.8 属性面板：改类型、改高度、改标记都在这</h3>
-  <figure class="fig">
-    <div class="shot">
-      <img src="images/fig_props_wall.png" alt="墙的属性面板">
-      <span class="n" style="left:52%;top:9%">1</span>
-      <span class="n" style="left:60%;top:13.5%">2</span>
-      <span class="n" style="left:46%;top:22%">3</span>
-      <span class="n" style="left:46%;top:34%">4</span>
-      <span class="n" style="left:46%;top:66.5%">5</span>
-      <span class="n" style="left:46%;top:80%">6</span>
-    </div>
-    <figcaption><b>图 4｜选中一面墙后，属性面板显示的内容</b>（真实截图，墙类型"常规-200mm"，长 8000，标记 W-090）。</figcaption>
-    <div class="legend">
-      <div><i>1</i><span><b>类型选择器</b>：显示"基本墙 / 常规 - 200mm"。点它右侧的箭头可以换成别的墙类型，这是"改尺寸/改构造"的入口前提。</span></div>
-      <div><i>2</i><span><b>编辑类型</b>按钮：点开就是图 5 的"类型属性"对话框，厚度、材质、复制新类型都在里面。</span></div>
-      <div><i>3</i><span><b>底部约束</b>：必须显示本层标高（如 1F）。如果显示别的楼层，墙就长错地方了。</span></div>
-      <div><i>4</i><span><b>顶部约束 / 无连接高度</b>：顶部约束选上一层（如 2F）；显示"未连接"时才会出现"无连接高度"，这时要手动填 3300。</span></div>
-      <div><i>5</i><span><b>尺寸标注 → 长度</b>：只读，用来核对墙长。要改长度得拖端点或改标注，不能在这里输入。</span></div>
-      <div><i>6</i><span><b>标识数据 → 标记</b>：这里填 W-090 这类编号。第 18 章自检会查"标记非空"，空的要一个个补。</span></div>
-    </div>
-  </figure>
-
-  <h3 id="c2v-5">2.9 改墙厚、改材质：两次点击就能到的对话框</h3>
-  <p>这是新手问得最多的一步：<b>怎么把墙从 200 改成 124？怎么换材质？</b>路径只有一条：选中墙 → 属性面板"编辑类型"→ 类型属性里点"结构"右边的"编辑"→ 在"编辑部件"里改厚度和材质。</p>
-
-  <figure class="fig">
-    <div class="shot">
-      <img src="images/d_type2.png" alt="类型属性对话框">
-      <span class="n" style="left:12%;top:8.5%">1</span>
-      <span class="n" style="left:12%;top:13%">2</span>
-      <span class="n" style="left:89%;top:13%">3</span>
-      <span class="n" style="left:70%;top:35%">4</span>
-      <span class="n" style="left:52%;top:50%">5</span>
-      <span class="n" style="left:57%;top:68.5%">6</span>
-    </div>
-    <figcaption><b>图 5｜类型属性对话框</b>（真实截图）。注意"族"是<b>系统族:基本墙</b>，说明墙是软件自带的系统族，不能删、也不该另存。</figcaption>
-    <div class="legend">
-      <div><i>1</i><span><b>族</b>：系统族:基本墙。墙、楼板、屋顶、天花板都是系统族。</span></div>
-      <div><i>2</i><span><b>类型</b>：当前是"常规 - 200mm"。这是默认名，交付时你要改成"WALL_外墙_200_砌块"这种可读名。</span></div>
-      <div><i>3</i><span><b>复制(D)…</b>：点它 → 输入新名字 → 生成一个新类型。改类型前<b>先复制</b>，否则会把模型里所有同类墙一起改掉。</span></div>
-      <div><i>4</i><span><b>结构 → 编辑…</b>：点这里进入图 6 的"编辑部件"，层数、厚度、材质都在那里改。</span></div>
-      <div><i>5</i><span><b>厚度</b>：200.0，是各层厚度之和，只读。想改必须进"编辑部件"。</span></div>
-      <div><i>6</i><span><b>结构材质</b>：混凝土砌块。点这一格右侧的小按钮可以换材质（也可以整体用"管理→材质"改）。</span></div>
-    </div>
-  </figure>
-
-  <figure class="fig">
-    <div class="shot">
-      <img src="images/d_layers.png" alt="编辑部件对话框">
-      <span class="n" style="left:8%;top:31%">1</span>
-      <span class="n" style="left:42%;top:31%">2</span>
-      <span class="n" style="left:62%;top:31%">3</span>
-      <span class="n" style="left:10%;top:63%">4</span>
-      <span class="n" style="left:68%;top:83%">5</span>
-    </div>
-    <figcaption><b>图 6｜编辑部件（墙体分层）</b>（真实截图）。这张图就是"墙里面到底有什么"的答案：核心边界 / 结构[1] 200mm 混凝土砌块 / 核心边界。</figcaption>
-    <div class="legend">
-      <div><i>1</i><span><b>功能列</b>：结构、面层1、面层2、保温层… 结构层只能有一层，且必须在核心。</span></div>
-      <div><i>2</i><span><b>材质列</b>：点单元格右侧的"…"按钮打开材质浏览器选材质。这就是"改材质"的正规入口。</span></div>
-      <div><i>3</i><span><b>厚度列</b>：直接输数字，单位毫米。图里是 200。</span></div>
-      <div><i>4</i><span><b>插入(I)</b>：加一层。做内墙"12+100+12"就是插入两次再改厚度和功能。</span></div>
-      <div><i>5</i><span><b>确定</b>：改完一定要点确定，退回"类型属性"再点一次确定，否则不生效。<b>想放弃就点取消</b>，别点右上角 ×。</span></div>
-    </div>
-  </figure>
-
-  <h3 id="c2v-6">2.10 四个高频菜单路径（流程图）</h3>
-  <p>下面这张图解决"我知道要做，但不知道在哪"的问题：载入族、明细表、图纸、材质、可见性，全部标出了"选项卡 → 按钮"的完整路径。</p>
-  <figure class="flow">
-    <svg viewBox="0 0 1040 360" role="img" aria-label="四个高频菜单路径示意">
-      <defs>
-        <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#0f766e"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif">
-        <text x="20" y="34" font-size="15" font-weight="700" fill="#1b2430">① 载入门窗族</text>
-        <rect x="20" y="46" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="68" y="70" font-size="14" text-anchor="middle" fill="#0b4f4a">插入 选项卡</text>
-        <line x1="118" y1="65" x2="152" y2="65" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="156" y="46" width="110" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="211" y="70" font-size="14" text-anchor="middle" fill="#0b4f4a">载入族</text>
-        <line x1="268" y1="65" x2="302" y2="65" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="306" y="46" width="300" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="456" y="70" font-size="13" text-anchor="middle" fill="#9a3412">族库 → 门 / 窗 → 选中 rfa → 打开</text>
-
-        <text x="20" y="140" font-size="15" font-weight="700" fill="#1b2430">② 打开门窗明细表</text>
-        <rect x="20" y="152" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="68" y="176" font-size="14" text-anchor="middle" fill="#0b4f4a">视图 选项卡</text>
-        <line x1="118" y1="171" x2="152" y2="171" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="156" y="152" width="110" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="211" y="176" font-size="14" text-anchor="middle" fill="#0b4f4a">明细表</text>
-        <line x1="268" y1="171" x2="302" y2="171" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="306" y="152" width="300" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="456" y="176" font-size="13" text-anchor="middle" fill="#9a3412">明细表/数量 → 类别选 门/窗 → 确定</text>
-
-        <text x="20" y="246" font-size="15" font-weight="700" fill="#1b2430">③ 新建图纸并放视图</text>
-        <rect x="20" y="258" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="68" y="282" font-size="14" text-anchor="middle" fill="#0b4f4a">视图 选项卡</text>
-        <line x1="118" y1="277" x2="152" y2="277" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="156" y="258" width="110" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="211" y="282" font-size="14" text-anchor="middle" fill="#0b4f4a">图纸</text>
-        <line x1="268" y1="277" x2="302" y2="277" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="306" y="258" width="300" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="456" y="282" font-size="13" text-anchor="middle" fill="#9a3412">新建图纸 → A1 公制 → 拖入平面视图</text>
-
-        <text x="640" y="34" font-size="15" font-weight="700" fill="#1b2430">④ 改材质</text>
-        <rect x="640" y="46" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="688" y="70" font-size="14" text-anchor="middle" fill="#0b4f4a">管理 选项卡</text>
-        <line x1="738" y1="65" x2="772" y2="65" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="776" y="46" width="86" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="819" y="70" font-size="14" text-anchor="middle" fill="#0b4f4a">材质</text>
-        <line x1="864" y1="65" x2="898" y2="65" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="902" y="46" width="118" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="961" y="70" font-size="13" text-anchor="middle" fill="#9a3412">材质浏览器</text>
-
-        <text x="640" y="140" font-size="15" font-weight="700" fill="#1b2430">⑤ 隐藏轴网 / 植物</text>
-        <rect x="640" y="152" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="688" y="176" font-size="14" text-anchor="middle" fill="#0b4f4a">视图 选项卡</text>
-        <line x1="738" y1="171" x2="772" y2="171" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="776" y="152" width="124" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="838" y="176" font-size="14" text-anchor="middle" fill="#0b4f4a">可见性/图形</text>
-        <line x1="902" y1="171" x2="936" y2="171" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="940" y="152" width="80" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="980" y="176" font-size="13" text-anchor="middle" fill="#9a3412">取消勾选</text>
-
-        <text x="640" y="246" font-size="15" font-weight="700" fill="#1b2430">⑥ 导出 PDF</text>
-        <rect x="640" y="258" width="96" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="688" y="282" font-size="14" text-anchor="middle" fill="#0b4f4a">文件 菜单</text>
-        <line x1="738" y1="277" x2="772" y2="277" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="776" y="258" width="86" height="38" rx="8" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="819" y="282" font-size="14" text-anchor="middle" fill="#0b4f4a">打印</text>
-        <line x1="864" y1="277" x2="898" y2="277" stroke="#0f766e" stroke-width="2" marker-end="url(#arw)"/>
-        <rect x="902" y="258" width="118" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="961" y="282" font-size="13" text-anchor="middle" fill="#9a3412">Microsoft Print to PDF</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 7｜六个高频菜单路径。<b>注意：</b>Revit 2021 没有"文件→导出→PDF"，PDF 只能走"打印 + 虚拟打印机"。</div>
-  </figure>
-
-  <h3 id="c2v-7">2.11 整体流程与两个关键判断</h3>
-  <figure class="flow">
-    <svg viewBox="0 0 1040 210" role="img" aria-label="整体建模流程">
-      <defs>
-        <marker id="arw2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#0f766e"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#0b4f4a">
-        <rect x="18" y="60" width="180" height="82" rx="12" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="108" y="90" text-anchor="middle" font-weight="700">① 骨架</text>
-        <text x="108" y="112" text-anchor="middle">标高 4 个 + 轴网 17 条</text>
-        <text x="108" y="130" text-anchor="middle" font-size="12" fill="#6b7a8c">第 3–5 章</text>
-
-        <line x1="202" y1="101" x2="236" y2="101" stroke="#0f766e" stroke-width="2" marker-end="url(#arw2)"/>
-
-        <rect x="240" y="60" width="190" height="82" rx="12" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="335" y="90" text-anchor="middle" font-weight="700">② 主体</text>
-        <text x="335" y="112" text-anchor="middle">墙 163 / 门窗 / 板 / 屋顶</text>
-        <text x="335" y="130" text-anchor="middle" font-size="12" fill="#6b7a8c">第 6–9 章</text>
-
-        <line x1="434" y1="101" x2="468" y2="101" stroke="#0f766e" stroke-width="2" marker-end="url(#arw2)"/>
-
-        <rect x="472" y="60" width="180" height="82" rx="12" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="562" y="90" text-anchor="middle" font-weight="700">③ 内容</text>
-        <text x="562" y="112" text-anchor="middle">楼梯 / 家具 / 场地</text>
-        <text x="562" y="130" text-anchor="middle" font-size="12" fill="#6b7a8c">第 10–12 章</text>
-
-        <line x1="656" y1="101" x2="690" y2="101" stroke="#0f766e" stroke-width="2" marker-end="url(#arw2)"/>
-
-        <rect x="694" y="60" width="160" height="82" rx="12" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="774" y="90" text-anchor="middle" font-weight="700">④ 信息</text>
-        <text x="774" y="112" text-anchor="middle">房间 / 尺寸 / 标记</text>
-        <text x="774" y="130" text-anchor="middle" font-size="12" fill="#6b7a8c">第 13–14 章</text>
-
-        <line x1="858" y1="101" x2="892" y2="101" stroke="#0f766e" stroke-width="2" marker-end="url(#arw2)"/>
-
-        <rect x="896" y="60" width="126" height="82" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="959" y="90" text-anchor="middle" font-weight="700" fill="#9a3412">⑤ 出图</text>
-        <text x="959" y="112" text-anchor="middle" fill="#9a3412">6 张 A1 + PDF</text>
-        <text x="959" y="130" text-anchor="middle" font-size="12" fill="#b45309">第 15–18 章</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 8｜四阶段 + 出图，共 19 章。每一阶段结束都有可验收的成果，不要跳阶段。</div>
-  </figure>
-
-  <figure class="flow">
-    <svg viewBox="0 0 1040 240" role="img" aria-label="画墙六步流程">
-      <defs>
-        <marker id="arw3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#0f766e"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif">
-        <text x="18" y="30" font-size="15" font-weight="700" fill="#1b2430">画一面墙的六步标准动作（第 6.2 节）</text>
-        <g font-size="13" fill="#0b4f4a">
-          <rect x="18" y="52" width="150" height="62" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-          <text x="93" y="78" text-anchor="middle" font-weight="700">① 切平面</text>
-          <text x="93" y="99" text-anchor="middle" font-size="12">1F / 2F 楼层平面</text>
-
-          <rect x="186" y="52" width="150" height="62" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-          <text x="261" y="78" text-anchor="middle" font-weight="700">② 选类型</text>
-          <text x="261" y="99" text-anchor="middle" font-size="12">外墙 200 / 内墙 124</text>
-
-          <rect x="354" y="52" width="150" height="62" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-          <text x="429" y="78" text-anchor="middle" font-weight="700">③ 设约束</text>
-          <text x="429" y="99" text-anchor="middle" font-size="12">底 1F / 顶 2F</text>
-
-          <rect x="522" y="52" width="150" height="62" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-          <text x="597" y="78" text-anchor="middle" font-weight="700">④ 选定位线</text>
-          <text x="597" y="99" text-anchor="middle" font-size="12">外墙面 / 核心层中心</text>
-
-          <rect x="690" y="52" width="150" height="62" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-          <text x="765" y="78" text-anchor="middle" font-weight="700">⑤ 沿轴网画</text>
-          <text x="765" y="99" text-anchor="middle" font-size="12">点交点→点交点</text>
-
-          <rect x="858" y="52" width="164" height="62" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
-          <text x="940" y="78" text-anchor="middle" font-weight="700" fill="#9a3412">⑥ 检查三件事</text>
-          <text x="940" y="99" text-anchor="middle" font-size="12" fill="#b45309">标高 / 警告 / 穿层</text>
-        </g>
-        <line x1="170" y1="83" x2="182" y2="83" stroke="#0f766e" stroke-width="2" marker-end="url(#arw3)"/>
-        <line x1="338" y1="83" x2="350" y2="83" stroke="#0f766e" stroke-width="2" marker-end="url(#arw3)"/>
-        <line x1="506" y1="83" x2="518" y2="83" stroke="#0f766e" stroke-width="2" marker-end="url(#arw3)"/>
-        <line x1="674" y1="83" x2="686" y2="83" stroke="#0f766e" stroke-width="2" marker-end="url(#arw3)"/>
-        <line x1="842" y1="83" x2="854" y2="83" stroke="#0f766e" stroke-width="2" marker-end="url(#arw3)"/>
-
-        <rect x="18" y="150" width="1004" height="70" rx="10" fill="#f8fafc" stroke="#dde4ec" stroke-dasharray="5 4"/>
-        <text x="36" y="176" font-size="13" fill="#465464">③④ 是最容易漏的两步：漏 ③，墙变成固定 3000 的孤立块；漏 ④，外墙会整体偏移半个墙厚，门窗和面积全错。</text>
-        <text x="36" y="200" font-size="13" fill="#465464">画完一面就按 Ctrl+S，不要一口气画 163 面再存——Revit 崩溃时你只损失一面墙。</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 9｜画墙六步。把这六步背下来，第 6 章的 163 面墙就是重复劳动。</div>
-  </figure>
-
-  <figure class="flow">
-    <svg viewBox="0 0 1040 300" role="img" aria-label="门窗放不上的排查流程">
-      <defs>
-        <marker id="arw4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif">
-        <text x="18" y="30" font-size="15" font-weight="700" fill="#1b2430">门窗"放不上去"的排查顺序（第 7 章）</text>
-        <rect x="18" y="48" width="230" height="52" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-        <text x="133" y="70" text-anchor="middle" font-size="13" fill="#7f1d1d">① 是不是在三维视图里？</text>
-        <text x="133" y="89" text-anchor="middle" font-size="12" fill="#b91c1c">是 → 切回对应楼层平面</text>
-
-        <rect x="18" y="114" width="230" height="52" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-        <text x="133" y="136" text-anchor="middle" font-size="13" fill="#7f1d1d">② 墙的顶部约束设了吗？</text>
-        <text x="133" y="155" text-anchor="middle" font-size="12" fill="#b91c1c">没设 → 墙高 0，没有面可挂</text>
-
-        <rect x="18" y="180" width="230" height="52" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-        <text x="133" y="202" text-anchor="middle" font-size="13" fill="#7f1d1d">③ 门宽 > 这段墙长？</text>
-        <text x="133" y="221" text-anchor="middle" font-size="12" fill="#b91c1c">是 → 换小一号或先补墙</text>
-
-        <rect x="18" y="246" width="230" height="44" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-        <text x="133" y="273" text-anchor="middle" font-size="13" fill="#7f1d1d">④ 墙其实是幕墙 / 模型线？</text>
-
-        <line x1="133" y1="100" x2="133" y2="110" stroke="#b91c1c" stroke-width="2" marker-end="url(#arw4)"/>
-        <line x1="133" y1="166" x2="133" y2="176" stroke="#b91c1c" stroke-width="2" marker-end="url(#arw4)"/>
-        <line x1="133" y1="232" x2="133" y2="242" stroke="#b91c1c" stroke-width="2" marker-end="url(#arw4)"/>
-
-        <rect x="300" y="48" width="330" height="242" rx="12" fill="#effaf6" stroke="#b7e4d5"/>
-        <text x="320" y="76" font-size="14" font-weight="700" fill="#14532d">正确的放置动作</text>
-        <text x="320" y="104" font-size="13" fill="#14532d">1. 平面视图里按 DR（门）或 WN（窗）</text>
-        <text x="320" y="130" font-size="13" fill="#14532d">2. 属性面板选对类型（M0921 / C0915）</text>
-        <text x="320" y="156" font-size="13" fill="#14532d">3. 鼠标移到墙上 → 墙变蓝 → 点一下</text>
-        <text x="320" y="182" font-size="13" fill="#14532d">4. 按空格翻转开向，Esc 退出</text>
-        <text x="320" y="208" font-size="13" fill="#14532d">5. 点临时尺寸数字精确定位</text>
-        <text x="320" y="234" font-size="13" fill="#14532d">6. 属性 → 标识数据 → 标记 填编号</text>
-        <text x="320" y="268" font-size="12" fill="#6b7a8c">门 C 窗编号规则：M/C + 宽(cm) + 高(cm)</text>
-
-        <rect x="660" y="48" width="362" height="242" rx="12" fill="#f8fafc" stroke="#dde4ec"/>
-        <text x="680" y="76" font-size="14" font-weight="700" fill="#1b2430">放上去但"不对"的三种情况</text>
-        <text x="680" y="106" font-size="13" fill="#465464">· 门陷进墙里 → 定位线选"面层面：外部"</text>
-        <text x="680" y="134" font-size="13" fill="#465464">· 窗台贴地 → 改"底高度"为 900</text>
-        <text x="680" y="162" font-size="13" fill="#465464">· 一移动墙门就飞 → 别用拖动，用临时尺寸</text>
-        <text x="680" y="190" font-size="13" fill="#465464">· 门开了但墙没洞 → 检查是否放在"叠层墙"上</text>
-        <text x="680" y="226" font-size="12" fill="#6b7a8c">门窗是宿主构件，先有墙，后有门窗。</text>
-        <text x="680" y="250" font-size="12" fill="#6b7a8c">顺序反了，怎么点都放不上。</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 10｜门窗排查树。90% 的"放不上"都是 ① 和 ② 两条。</div>
-  </figure>
+  <div class="callout danger">
+    <b>别做这件事：</b>打开别人的 <code>13.rvt</code> 边看边改再保存。要么另存一份副本再动手，要么只看不改。模型是别人的成果，改坏了很难恢复。
+  </div>
 </section>
 
 <section id="c3">
-  <h2 class="chap"><span class="num">第 3 章</span>开工前的准备（30 分钟）</h2>
+  <h2 class="chap"><span class="num">第 3 章</span>认识界面：五个区域 + 一张按钮全表</h2>
 
-  <h3 id="c3-1">3.1 新建项目与单位设置</h3>
-  <div class="step">
-    <div class="sh">第 1 步 新建项目 <em>约 2 分钟</em></div>
-    <div class="kv"><b>操作：</b>打开 Revit 2021 → 首页"新建"→ 选择 <b>"项目"</b> → 样板选 <b>"建筑样板"</b>（英文版为 Architectural Template）→ 确定。</div>
-    <div class="kv"><b>你会看到：</b>项目浏览器里出现"楼层平面 / 天花板平面 / 三维视图 / 立面 / 剖面 / 明细表/数量 / 图纸"等分组，绘图区显示"标高 1"的平面。</div>
-    <div class="kv"><b>为什么用建筑样板：</b>它自带墙、门、窗、文字、尺寸、标高轴网等基础族。用"构造样板"或空白样板，你后面会不断遇到"找不到类型"。</div>
-    <div class="kv"><b>验收：</b>项浏览器 → 楼层平面 → 能看到"标高 1"。</div>
-  </div>
+  <p class="lead">Revit 的界面信息量很大，但新手只需要认识五个区域。先花 10 分钟把这一章看完，后面所有操作都会用到。</p>
 
-  <div class="step">
-    <div class="sh">第 2 步 设置单位为毫米 <em>约 1 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">管理 → 项目单位</span> → 长度 → 单位选 <b>毫米</b>，小数点后 0 位 → 确定。</div>
-    <div class="kv"><b>为什么：</b>中国建筑图全部用 mm。Revit 内部其实用英尺存储，显示单位只是"翻译"，但你必须让所有输入框都显示 mm，否则 3300 会被理解成 3300 英尺。</div>
-    <div class="kv"><b>验收：</b>随便点一面墙，属性里"长度"显示为类似 4800 的整数，而不是 15' 9"。</div>
-  </div>
+  <h3 id="c3-1">3.1 五个区域</h3>
 
-  <div class="step">
-    <div class="sh">第 3 步 项目信息填一遍 <em>约 3 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">管理 → 项目信息</span>，填：项目名称"别墅项目"、项目编号"BIM-2026-13"、客户名称"业主（示例）"、项目地址"中国 · 别墅区"、项目状态"施工图深化"。</div>
-    <div class="kv"><b>为什么：</b>这些字段会自动进图签（第 17 章）。现在填一次，后面 6 张图纸不用重复填。</div>
-    <div class="kv"><b>验收：</b>属性面板显示项目信息各字段已填。</div>
-  </div>
+  <figure class="fig">
+    <div class="shot"><img src="images/fig_wall_cmd.jpg" alt="Revit 主界面：功能区、选项栏、属性面板、项目浏览器、画布"></div>
+    <figcaption><b>图 3-1</b> 一个正在「放置墙」的 Revit 界面全貌：① 顶部功能区（选项卡 + 按钮）　② 选项卡下面的选项栏（画墙时填标高、高度、定位线）　③ 左侧属性面板（改这个构件的所有参数）　④ 右侧项目浏览器（所有视图的目录）　⑤ 中间画布（建模的地方）。</figcaption>
+  </figure>
 
-  <h3 id="c3-2">3.2 文件与备份规矩（很重要，能救你的命）</h3>
-  <p>Revit 崩溃过一次的人都懂。请从第一天就养成这三条习惯：</p>
-  <ul>
-    <li><b>立刻另存为</b>：<span class="path">文件 → 另存为 → 项目</span>，存到 <span class="path">D:\UserFiles\Desktop\Revit练习\别墅_你的名字_日期.rvt</span>。不要留在"项目1"。</li>
-    <li><b>每完成一章，手动 Ctrl+S 一次</b>，并在文件名后加版本号（_v01、_v02）。Revit 的自动保存（.0001.rvt）不靠谱。</li>
-    <li><b>桌面只留最终一个 rvt</b>：这是你之前定的规矩。过程版本挪进 `99_归档` 文件夹，不要摊在桌面。</li>
-  </ul>
-  <div class="callout danger">
-    <b>三条铁律：</b>① 不要在 U 盘或网络盘上直接编辑 rvt（极易损坏）；② 不要用中文特殊符号命名（用下划线）；③ 不要两个人同时开同一个 rvt 改（会锁文件，除非启用工作共享）。
+  <div class="grid g2">
+    <div class="card">
+      <h4>① 功能区（Ribbon）</h4>
+      <p>最上面一排文字：建筑、结构、钢、预制、系统、插入、注释、分析、体量和场地、协作、视图、管理、附加模块……点一下切换。</p>
+      <p>下面的图标按「面板」分组，面板名字在小字上，例如 <b>构建</b>、<b>楼梯坡道</b>、<b>房间和面积</b>、<b>洞口</b>、<b>基准</b>、<b>工作平面</b>。</p>
+      <p class="small">建筑专业 90% 的时间只在<b>「建筑」</b>和<b>「注释」</b>两个选项卡里。</p>
+    </div>
+    <div class="card">
+      <h4>② 选项栏（Options Bar）</h4>
+      <p>选项卡下面那一条。它<b>随命令变化</b>：平时只有「选择」，一进入画墙就变成「标高 / 高度 / 定位线 / 偏移 / 链」。</p>
+      <p>新手 80% 的错误出在这里——<b>画墙前忘了看「标高」是不是当前楼层</b>，结果墙画到了别的层。</p>
+    </div>
   </div>
 
-  <h3 id="c3-3">3.3 第一次练手：画一面墙、放一扇门（15 分钟）</h3>
-  <p>正式开工前，先用 15 分钟把"画墙—放门—看三维"这条链路走通。走通了，你后面就不会卡在"为什么我的门放不上去"。</p>
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_wall_optbar.png" alt="放置墙时的选项栏"></div>
+    <figcaption><b>图 3-2</b> 放置墙时的选项栏（真实截图）：<b>标高</b> 决定墙画在哪个楼层，<b>高度</b> 决定墙往上长到哪，<b>定位线</b> 决定画线是墙中心还是墙面，<b>偏移</b> 在定位线基础上再平移。</figcaption>
+  </figure>
+
+  <h3 id="c3-2">3.2 「建筑」选项卡按钮全表（照着这张表找按钮）</h3>
+  <p>下面四张图是从真实功能区裁下来的，放大后按钮名字很清楚。新手经常找不到按钮，先在这里对一遍名字。</p>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_build.png" alt="建筑选项卡-构建面板"></div>
+    <figcaption><b>图 3-3</b> 构建面板：<b>墙 门 窗 构件 柱 屋顶 天花板 楼板</b>。这是整份教程用得最多的八个按钮，第 4～12 章反复用。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_stair.png" alt="建筑选项卡-楼梯坡道面板"></div>
+    <figcaption><b>图 3-4</b> 楼梯坡道面板：<b>栏杆扶手 坡道 楼梯</b>。第 14 章和第 16 章用。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_room.png" alt="建筑选项卡-房间和面积面板"></div>
+    <figcaption><b>图 3-5</b> 房间和面积面板：<b>房间 房间分隔 标记房间 面积 面积边界 标记面积</b>。第 18 章用。注意：这一组按钮<b>在三维视图里是灰的</b>，必须切到楼层平面才亮——这是 Revit 的规矩，不是坏了。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_base.png" alt="建筑选项卡-洞口与基准面板"></div>
+    <figcaption><b>图 3-6</b> 洞口面板（垂直 / 老虎窗）+ <b>基准面板（标高 / 轴网）</b> + 工作平面（设置 / 显示）。<b>标高和轴网就在这里</b>，它们是第 4、5 章的主角。同样：在三维视图里灰显，切到立面（标高）或平面（轴网）才亮。</figcaption>
+  </figure>
+
+  <div class="callout info">
+    <b>为什么有些按钮是灰的？</b>Revit 的按钮跟着当前视图走：<br>
+    · <b>标高</b> → 只在「立面视图」「剖面视图」里亮；<br>
+    · <b>轴网 / 房间 / 楼板 / 楼梯 / 屋顶</b> → 只在「楼层平面」里亮；<br>
+    · <b>门窗</b> → 平面、三维、立面都亮，但必须在有墙的地方才能放。<br>
+    所以第 4 章第一步要先学「怎么切换视图」，这是新手第一个卡点。
+  </div>
+
+  <h3 id="c3-3">3.3 属性面板：改参数只需要认三个位置</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/fig_props_wall.png" alt="墙的属性面板"></div>
+    <figcaption><b>图 3-7</b> 选中一段墙后，左侧属性面板长这样。三个关键位置：<b>顶部类型选择器</b>（当前是「基本墙 / 内墙 200」，点下拉可换墙类型）　<b>「约束」组</b>（定位线、底部约束、底部偏移、顶部约束、无连接高度）　<b>「尺寸标注」组</b>（面积、体积等只读数据）。</figcaption>
+  </figure>
+
+  <h3 id="c3-4">3.4 右侧项目浏览器：所有视图的目录</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_browser.png" alt="项目浏览器"></div>
+    <figcaption><b>图 3-8</b> 项目浏览器（真实截图）：展开「楼层平面」能看到 <b>1F、2F、RB2_1F、RB2_2F、RB2_B1、场地、屋面平面</b>；展开「三维视图」能看到很多预设视角（V3_东立面、V3_轴测、别墅_外观_东南……）；「立面（建筑立面）」下面是 <b>东 / 北 / 南 / 西</b>。<b>双击其中任何一个名字，就能打开那个视图</b>——这就是切换视图的方法。</figcaption>
+  </figure>
+
   <div class="step">
-    <div class="sh">练习 1：画一面 5 米长的墙</div>
-    <div class="kv"><b>操作：</b>双击项目浏览器里的"标高 1" → 按 <kbd>WA</kbd>（或 建筑 → 墙）→ 在类型选择器里选"常规 - 200mm"→ 在绘图区点一下，向右移动，输入 <b>5000</b>，回车 → 再点一下结束。</div>
-    <div class="kv"><b>验收：</b>平面上出现一条双线（墙有厚度），选中它，属性里长度 ≈ 5000。</div>
+    <div class="sh">练习 3.1 学会切换视图（后面每一步都要用）</div>
+    <ol>
+      <li>在项目浏览器里找到「楼层平面」→ 双击 <b>1F</b>：画布变成一层平面图，标题栏显示 <code>1F</code>。</li>
+      <li>展开「立面（建筑立面）」→ 双击 <b>南</b>：画布变成南立面，能看到几条横线（那是标高）。</li>
+      <li>展开「三维视图」→ 双击 <b>{三维}</b>：回到三维。</li>
+      <li>万一浏览器不见了：点「视图」选项卡 → <b>用户界面</b> → 勾上「项目浏览器」。</li>
+    </ol>
+    <p><b>怎么验：</b>标题栏的名字跟着变，就说明切对了。<b>永远先看标题栏确认自己在哪个视图</b>，这是新手最有效的防错手段。</p>
   </div>
-  <div class="step">
-    <div class="sh">练习 2：在墙上放一扇门</div>
-    <div class="kv"><b>操作：</b>按 <kbd>DR</kbd>（建筑 → 门）→ 类型选"单嵌板镶玻璃门 11 / M0921"→ 把鼠标移到墙上，出现蓝色高亮时点一下 → 按 <kbd>Esc</kbd> 退出。</div>
-    <div class="kv"><b>为什么会失败：</b>门只能"宿主在墙上"。如果你点在空白处，会提示"无法放置"。这不是 bug，是 BIM 的规则：门是墙的一部分。</div>
-    <div class="kv"><b>验收：</b>墙上出现门洞和门扇；点三维视图（项目浏览器 → 三维视图 → {三维}），能看到墙和门立起来了。</div>
-  </div>
-  <div class="callout tip">
-    <b>练完就删掉</b>这面练习墙（选中 → Delete），然后重新"另存为"一个干净文件，进入第 4 章。别把练习墙留在正式模型里，后面数墙数量会对不上。
-  </div>
+
+  <h3 id="c3-5">3.5 最下面那条状态栏</h3>
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/s_status.jpg" alt="Revit 状态栏"></div>
+    <figcaption><b>图 3-9</b> 状态栏：左边提示「下一步该点什么」（例如「点击以放置墙」），中间是比例 1:100，右边是选择过滤器。卡住的时候先看这里，Revit 常常已经告诉你下一步动作了。</figcaption>
+  </figure>
 </section>
 
 <section id="c4">
-  <h2 class="chap"><span class="num">第 4 章</span>建标高（楼的层）</h2>
-  <p class="lead">标高是模型的地基逻辑。4 个标高建错一个，上面所有构件都会挂错层。这一步看起来简单，但必须精确到毫米。</p>
+  <h2 class="chap"><span class="num">第 4 章 · 第 1 步</span>建标高：把「几个楼层」立起来</h2>
 
-  <div class="step">
-    <div class="sh">第 1 步 打开立面视图 <em>1 分钟</em></div>
-    <div class="kv"><b>操作：</b>项目浏览器 → 立面（Elevations）→ 双击 <b>"南"</b>（任意一个立面都行，南立面最常用）。</div>
-    <div class="kv"><b>你会看到：</b>两条水平线，一条写着"标高 1"，一条写着"标高 2"，右边有三角形标头。</div>
+  <p class="lead">标高（Level）就是水平参考面。你告诉 Revit「这栋楼有 -2.9 m、0、3.3 m、6.55 m 四个地面」，之后画墙只要选「底部约束 = 2F」，墙就自动贴到 3.3 m 的高度上。<b>标高不建，墙就没地方站。</b></p>
+
+  <div class="flow">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四个标高与层高关系">
+      <g font-family="Microsoft YaHei, sans-serif" font-size="12.5">
+        <rect x="120" y="40" width="330" height="52" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="120" y="92" width="330" height="60" fill="#e6f4f1" stroke="#cbd5e1"/>
+        <rect x="120" y="152" width="330" height="58" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="120" y="210" width="330" height="52" fill="#e2e8f0" stroke="#cbd5e1"/>
+
+        <g stroke="#0f766e" stroke-width="1.4" stroke-dasharray="6 4">
+          <line x1="60" y1="40" x2="500" y2="40"/>
+          <line x1="60" y1="92" x2="500" y2="92"/>
+          <line x1="60" y1="152" x2="500" y2="152"/>
+          <line x1="60" y1="210" x2="500" y2="210"/>
+          <line x1="60" y1="262" x2="500" y2="262"/>
+        </g>
+
+        <text x="56" y="36" text-anchor="end" fill="#0f766e" font-weight="700">3H</text>
+        <text x="56" y="88" text-anchor="end" fill="#0f766e" font-weight="700">2F</text>
+        <text x="56" y="148" text-anchor="end" fill="#0f766e" font-weight="700">1F</text>
+        <text x="56" y="206" text-anchor="end" fill="#0f766e" font-weight="700">3G</text>
+
+        <text x="128" y="72" fill="#334155">三层（屋顶层）</text>
+        <text x="128" y="128" fill="#0f766e" font-weight="700">二层</text>
+        <text x="128" y="188" fill="#334155">一层</text>
+        <text x="128" y="242" fill="#334155">地下室</text>
+
+        <g stroke="#94a3b8" stroke-width="1.2">
+          <line x1="470" y1="40" x2="470" y2="92"/>
+          <line x1="470" y1="92" x2="470" y2="152"/>
+          <line x1="470" y1="152" x2="470" y2="210"/>
+          <line x1="470" y1="210" x2="470" y2="262"/>
+        </g>
+        <text x="478" y="70" fill="#475569">6550</text>
+        <text x="478" y="126" fill="#475569">3300</text>
+        <text x="478" y="186" fill="#475569">0</text>
+        <text x="478" y="240" fill="#475569">-2900</text>
+
+        <text x="128" y="296" fill="#64748b" font-size="12">层高：3H–2F = 3250　2F–1F = 3300　1F–3G = 2900　总高 6.55 m</text>
+      </g>
+    </svg>
+    <div class="flowcap">图 4-1 四个标高和三条层高的关系。画墙时「底部约束」选哪一层，墙就站在哪个面上。</div>
   </div>
 
   <div class="step">
-    <div class="sh">第 2 步 改名：标高 1 → 3G，标高 2 → 1F <em>3 分钟</em></div>
-    <div class="kv"><b>操作：</b>双击"标高 1"文字 → 改成 <b>3G</b> → 回车。双击"标高 2" → 改成 <b>1F</b>。</div>
-    <div class="kv"><b>为什么叫 3G：</b>这是原模型的命名习惯（地下层叫 3G，屋面叫 3H）。你当然可以叫"地下一层"，但如果想和 13.rvt 一模一样，就照抄。</div>
+    <div class="sh">步骤 4.1 切到南立面<em>标高只能在立面 / 剖面视图里画</em></div>
+    <ol>
+      <li>在右侧项目浏览器里展开 <b>立面（建筑立面）</b>。</li>
+      <li>双击 <b>南</b>。</li>
+      <li>标题栏变成「南」，画布上出现一整片空白加几条横线（那就是样板自带的标高）。</li>
+    </ol>
+    <p><b>怎么验：</b>标题栏写「南」，左侧属性面板最上面显示「视图」「立面」，就对了。</p>
+    <p><b>易错点：</b>在三维视图里点「标高」会一直是灰的。这不是软件坏了，是视图不对。</p>
   </div>
 
   <div class="step">
-    <div class="sh">第 3 步 把 3G 的高程改成 -2900 <em>1 分钟</em></div>
-    <div class="kv"><b>操作：</b>选中"3G"这条线 → 属性面板 → 高程 → 输入 <b>-2900</b> → 回车。</div>
-    <div class="kv"><b>注意：</b>是 <b>负</b> 2900。地下一层在地面以下。输入后线会跳到 1F 下方。</div>
+    <div class="sh">步骤 4.2 改出 1F 和 2F</div>
+    <ol>
+      <li>画布上已经有两根横线（样板默认的「标高 1」「标高 2」）。<b>点一下标高 1 的横线</b>（线变蓝）。</li>
+      <li>看左侧属性面板 → <b>「标识数据」组 → 名称</b>，把 <code>标高 1</code> 改成 <code>1F</code>，回车。</li>
+      <li>看 <b>「图形」组 → 高程</b>，确认是 <code>0</code>；不是就改成 0。</li>
+      <li>用同样办法把「标高 2」改名为 <code>2F</code>，高点击进去改 <code>3300</code>。</li>
+    </ol>
+    <p><b>怎么验：</b>两根线之间的竖直距离应该变长；在线上双击数字，应该显示 3300。</p>
   </div>
 
   <div class="step">
-    <div class="sh">第 4 步 复制出 2F 和 3H <em>5 分钟</em></div>
-    <div class="kv"><b>操作：</b>选中"1F"→ 按 <kbd>CO</kbd>（复制）→ 勾选选项栏的"约束""多个"→ 向上点一下 → 输入 <b>3300</b> → 回车 → 再输入 <b>6550</b> → 回车 → <kbd>Esc</kbd> 结束。</div>
-    <div class="kv"><b>然后改名：</b>新复制的两条分别双击改成 <b>2F</b> 和 <b>3H</b>。</div>
-    <div class="kv"><b>验收：</b>立面里从上到下依次是 3H(6550)、2F(3300)、1F(0)、3G(-2900)，四条线间距均匀。</div>
+    <div class="sh">步骤 4.3 复制出 3H（6550）和 3G（-2900）<em>用复制最不容易错</em></div>
+    <ol>
+      <li>选中 <b>2F</b> 这根线。</li>
+      <li>输入 <kbd>CO</kbd>（复制）或点「修改」面板的 <b>复制</b>。</li>
+      <li>在画布上点一下作为基点，然后<b>往上</b>移动鼠标，直接键盘输入 <code>3250</code>，回车。</li>
+      <li>新出现的线改名为 <code>3H</code>，确认高程 = <code>6550</code>。</li>
+      <li>选中 <b>1F</b>，同样复制，<b>往下</b>输入 <code>2900</code>，新线改名 <code>3G</code>，确认高程 = <code>-2900</code>。</li>
+    </ol>
+    <p><b>怎么验：</b>四条线从上到下依次 6550 / 3300 / 0 / -2900；在三维视图里能看到四个淡淡的水平参考面。</p>
+    <p><b>易错点：</b>复制时如果没开「约束」（选项栏里的「约束」勾选），线可能画成斜的，高程就不对。复制完一定点开属性面板核对「高程」这个数字。</p>
   </div>
 
-  <div class="step">
-    <div class="sh">第 5 步 让楼层平面同步 <em>2 分钟</em></div>
-    <div class="kv"><b>操作：</b>项目浏览器 → 楼层平面，应该自动出现 3G、1F、2F、3H 四个平面（Revit 会自动为每个标高生成平面视图）。如果没有，右键"楼层平面"→"新建平面"，选对应标高。</div>
-    <div class="kv"><b>验收：</b>四个平面都能双击打开，且是空白的。</div>
-  </div>
-
-  <div class="callout warn">
-    <b>常见错误：</b>① 把标高建成"参照平面"（参照平面不会被识别为楼层，构件挂不上去）；② 直接拖动线改高度（会有小数误差），<b>一定要在属性里输入数字</b>；③ 改了标高名字但平面视图名字没变——视图名和标高名是两回事，平面视图要单独改名（或建完后统一在项目浏览器里改）。
-  </div>
   <div class="callout tip">
-    <b>专业习惯：</b>建完后锁定标高（选中 → 图钉图标"锁定"），防止后面误拖。真要改再解锁。
+    <b>标高建完之后会发生什么：</b>打开项目浏览器的「楼层平面」，你会看到多出 3G、3H 对应的平面视图（如果没有，去「视图」选项卡 → <b>平面视图</b> → <b>楼层平面</b>，把这几个标高勾上，确定）。<b>一个标高 = 一个平面视图</b>，这是 Revit 的基本对应关系。
   </div>
 </section>
 
 <section id="c5">
-  <h2 class="chap"><span class="num">第 5 章</span>建轴网（定位的尺子）</h2>
-  <p class="lead">轴网是整栋楼的坐标系。17 条轴线（8 纵 + 9 横），全部要精确到毫米。这一章是纯体力活，但做完之后，后面每一面墙都只需要"点轴网交点"就能定位。</p>
+  <h2 class="chap"><span class="num">第 5 章 · 第 2 步</span>建轴网：给房子装上「坐标尺」</h2>
 
-  <div class="step">
-    <div class="sh">第 1 步 在 1F 平面开始画 <em>1 分钟</em></div>
-    <div class="kv"><b>操作：</b>双击项目浏览器"楼层平面 → 1F" → 按 <kbd>GR</kbd>（建筑 → 基准 → 轴网）。</div>
-    <div class="kv"><b>选项栏：</b>确认勾选"链"关闭（画单根线不需要链）。</div>
+  <p class="lead">轴网（Grid）就是建筑图上的 1、2、3… 和 A、B、C…。它有两个作用：<b>定位</b>（墙画在轴 3 和轴 4 之间）和<b>对齐</b>（画墙时自动吸附，不会歪）。</p>
+
+  <div class="flow">
+    <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="轴网平面示意">
+      <g font-family="Microsoft YaHei, sans-serif" font-size="11.5">
+        <rect x="70" y="40" width="560" height="250" fill="#fbfdfd" stroke="#e2e8f0"/>
+        <g stroke="#0e7490" stroke-width="1.1">
+          <line x1="100" y1="30" x2="100" y2="300"/>
+          <line x1="148" y1="30" x2="148" y2="300"/>
+          <line x1="276" y1="30" x2="276" y2="300"/>
+          <line x1="430" y1="30" x2="430" y2="300"/>
+          <line x1="468" y1="30" x2="468" y2="300"/>
+          <line x1="535" y1="30" x2="535" y2="300"/>
+          <line x1="596" y1="30" x2="596" y2="300"/>
+          <line x1="660" y1="30" x2="660" y2="300"/>
+        </g>
+        <g stroke="#b45309" stroke-width="1.1">
+          <line x1="60" y1="58" x2="676" y2="58"/>
+          <line x1="60" y1="115" x2="676" y2="115"/>
+          <line x1="60" y1="139" x2="676" y2="139"/>
+          <line x1="60" y1="202" x2="676" y2="202"/>
+          <line x1="60" y1="236" x2="676" y2="236"/>
+          <line x1="60" y1="256" x2="676" y2="256"/>
+          <line x1="60" y1="300" x2="676" y2="300"/>
+        </g>
+        <g fill="#0e7490" font-weight="700" text-anchor="middle">
+          <text x="100" y="24">1</text><text x="148" y="24">2</text><text x="276" y="24">3</text>
+          <text x="430" y="24">4</text><text x="468" y="24">5</text><text x="535" y="24">6</text>
+          <text x="596" y="24">7</text><text x="660" y="24">8</text>
+        </g>
+        <g fill="#b45309" font-weight="700" text-anchor="end">
+          <text x="54" y="62">A</text><text x="54" y="119">B</text><text x="54" y="143">C</text>
+          <text x="54" y="206">D</text><text x="54" y="240">E</text><text x="54" y="260">F</text>
+          <text x="54" y="304">G</text><text x="54" y="318">H</text>
+        </g>
+        <text x="70" y="330" fill="#64748b">纵向轴 A–J 共 9 根（跳过 I）；横向轴 1–8 共 8 根；总尺寸 17.5 m × 15.4 m</text>
+        <g stroke="#94a3b8" stroke-width="1" fill="none">
+          <path d="M100,312 H148"/><path d="M148,312 H276"/><path d="M276,312 H430"/>
+        </g>
+        <text x="124" y="310" text-anchor="middle" fill="#475569">1500</text>
+        <text x="212" y="310" text-anchor="middle" fill="#475569">4000</text>
+        <text x="353" y="310" text-anchor="middle" fill="#475569">4800</text>
+      </g>
+    </svg>
+    <div class="flowcap">图 5-1 轴网示意（按真实轴距等比例简化）。青色竖线是 1–8 轴，橙色横线是 A–J 轴。</div>
   </div>
 
   <div class="step">
-    <div class="sh">第 2 步 画第一根纵轴（1 轴）<em>3 分钟</em></div>
-    <div class="kv"><b>操作：</b>在绘图区任意位置垂直方向点一下 → 再点一下画出一条竖线 → <kbd>Esc</kbd>。</div>
-    <div class="kv"><b>然后精确对位：</b>选中这根轴网 → 属性面板 → 在"尺寸标注"里看不到坐标，所以用另一种办法：选中轴网 → 看它两端的<b>临时尺寸</b>，或者直接拖动到任意位置后，用"移动"<kbd>MV</kbd>配合输入的绝对距离校准。</div>
-    <div class="kv"><b>更稳的做法（推荐）：</b>先随便画，再用<b>对齐尺寸 + 移动</b>逐根校准。第一根定在 X=5177，后面每根用它复制。</div>
-  </div>
-
-  <div class="callout info">
-    <b>为什么不用"输入坐标"？</b>Revit 的轴网没有"X 坐标"属性，它只有位置。准确的定位方法是：<b>画一根 → 用移动/复制输入相对距离 → 用对齐尺寸标注复核</b>。下面的步骤就是这么做的。
-  </div>
-
-  <div class="step">
-    <div class="sh">第 3 步 复制出 2–8 轴（用相对间距，不要用坐标）<em>10 分钟</em></div>
-    <div class="kv"><b>操作：</b>选中 1 轴 → <kbd>CO</kbd> → 勾"约束""多个"→ 向右点一下 → 依次输入 <b>1500 → 回车 → 4000 → 回车 → 4800 → 回车 → 1200 → 回车 → 2100 → 回车 → 1900 → 回车 → 2000 → 回车</b> → <kbd>Esc</kbd>。</div>
-    <div class="kv"><b>结果：</b>出现 8 根竖轴，自动编号 1–8（Revit 会自动递增）。</div>
-    <div class="kv"><b>验收：</b>用 <kbd>DI</kbd>（对齐尺寸）量 1 轴到 8 轴，应显示 <b>17500</b>。差 1mm 都要找出来。</div>
+    <div class="sh">步骤 5.1 切到 1F 平面，进入轴网命令</div>
+    <ol>
+      <li>项目浏览器 → 楼层平面 → 双击 <b>1F</b>。</li>
+      <li>点 <b>建筑</b> 选项卡 → 最右边 <b>基准</b> 面板 → <b>轴网</b>（就是图 3-6 里那个「轴网」按钮）。</li>
+      <li>鼠标变成一支笔，状态栏提示「点击以放置轴网线」。</li>
+    </ol>
+    <p><b>怎么验：</b>功能区长出 <b>修改 | 放置轴网</b> 的绿色上下文选项卡，选项栏出现「绘制 / 对齐 / 偏移」等。</p>
   </div>
 
   <div class="step">
-    <div class="sh">第 4 步 画横向轴 A–J <em>10 分钟</em></div>
-    <div class="kv"><b>操作：</b>同样方法画一根水平线，编号改成 <b>A</b>（双击轴号改）→ 然后 <kbd>CO</kbd> 向上复制，依次输入 <b>1500 → 600 → 3300 → 1500 → 500 → 2000 → 3600 → 2400</b>。</div>
-    <div class="kv"><b>改编号：</b>Revit 默认可能继续给 9、10…，你需要手动改成 B、C、D、E、F、G、H、J（跳过 I）。</div>
-    <div class="kv"><b>验收：</b>A 到 J 的总距离是 <b>15400</b>。</div>
+    <div class="sh">步骤 5.2 画第 1 根竖向轴（轴 1）</div>
+    <ol>
+      <li>在画布左侧<b>竖直</b>画一条线：点一下起点，再点一下终点（长度随便，比房子高就行）。</li>
+      <li>按 <kbd>Esc</kbd> 两次退出绘制。</li>
+      <li>点一下这根线，属性面板 → <b>名称</b> 改成 <code>1</code>。</li>
+    </ol>
+    <p><b>易错点：</b>轴网默认是「竖直」的；要画横向轴，进入命令前先在选项栏把「绘制」模式点成横向，或者直接用竖向轴 + 旋转。新手建议：<b>竖向和横向分两次画</b>，别一次画完。</p>
   </div>
 
   <div class="step">
-    <div class="sh">第 5 步 调整轴网长度与标头 <em>5 分钟</em></div>
-    <div class="kv"><b>操作：</b>全选所有竖轴（框选或按住 Ctrl 点）→ 拖动端点，让它们上下都超出建筑轮廓约 2000mm。横轴同理左右拉长。</div>
-    <div class="kv"><b>为什么：</b>轴号要露在建筑外面才看得见。原模型里竖轴从 Y=5700 到 23500，横轴从 X=4300 到 23700。</div>
-    <div class="kv"><b>标头：</b>选中轴网 → 属性 → 编辑类型 → 符号选"符号单圈轴号"（原模型用的就是它）→ 确定。</div>
+    <div class="sh">步骤 5.3 用复制把 2–8 轴一根根做出来<em>照下表输入偏移量</em></div>
+    <ol>
+      <li>选中轴 <b>1</b>，输入 <kbd>CO</kbd>（复制），点一下基点。</li>
+      <li><b>往右</b>移动鼠标 → 键盘输入 <code>1500</code> → 回车。得到轴 2（自动可能叫「2」，改一下名）。</li>
+      <li>继续复制：以「上一个」为基准，依次输入下表每一格的<b>轴距</b>。</li>
+    </ol>
+
+    <table>
+      <thead><tr><th>从哪根</th><th>复制到</th><th class="num">往右偏移 (mm)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>2</td><td class="num">1500</td></tr>
+        <tr><td>2</td><td>3</td><td class="num">4000</td></tr>
+        <tr><td>3</td><td>4</td><td class="num">4800</td></tr>
+        <tr><td>4</td><td>5</td><td class="num">1200</td></tr>
+        <tr><td>5</td><td>6</td><td class="num">2100</td></tr>
+        <tr><td>6</td><td>7</td><td class="num">1900</td></tr>
+        <tr><td>7</td><td>8</td><td class="num">2000</td></tr>
+      </tbody>
+    </table>
+
+    <p>横向轴 A–J 同理，先画 A 再往上复制（跳过 I）：</p>
+    <table>
+      <thead><tr><th>从哪根</th><th>复制到</th><th class="num">往上偏移 (mm)</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>B</td><td class="num">1500</td></tr>
+        <tr><td>B</td><td>C</td><td class="num">600</td></tr>
+        <tr><td>C</td><td>D</td><td class="num">3300</td></tr>
+        <tr><td>D</td><td>E</td><td class="num">1500</td></tr>
+        <tr><td>E</td><td>F</td><td class="num">500</td></tr>
+        <tr><td>F</td><td>G</td><td class="num">2000</td></tr>
+        <tr><td>G</td><td>H</td><td class="num">3600</td></tr>
+        <tr><td>H</td><td>J</td><td class="num">2400</td></tr>
+      </tbody>
+    </table>
+
+    <p><b>怎么验：</b>用 <b>注释</b> 选项卡 → <b>对齐</b> 尺寸标注，量轴 1 到轴 8 应该是 <code>17500</code>；量 A 到 J 应该是 <code>15400</code>。差 1 mm 都不要凑合，现在就改——墙一旦按错轴画上去，后面整套门窗全要重来。</p>
   </div>
 
-  <div class="step">
-    <div class="sh">第 6 步 检查轴网是否贯穿所有楼层 <em>2 分钟</em></div>
-    <div class="kv"><b>操作：</b>切到 3G / 2F 平面，看轴网是否都在。如果某层没有，选中轴网 → 属性 → "范围"或右键"最大化三维范围"。</div>
-    <div class="kv"><b>验收：</b>四个平面视图都能看到完整的 8+9 条轴线。</div>
+  <div class="callout warn">
+    <b>轴网要不要每层都画？</b>不用。轴网是<b>全楼共用</b>的，在 1F 画好，2F、3F 自动能看到（如果某层看不到，去「视图」→「可见性/图形」→ 注释类别里勾「轴网」）。
   </div>
-
-  <div class="callout danger">
-    <b>三个高频错误：</b><br>
-    ① <b>把轴网画成了"参照平面"</b>——参照平面是虚线且不能被墙自动捕捉，画墙时会一直对不准。<br>
-    ② <b>用拖动改间距</b>——肉眼对齐，误差几毫米，最后总长不是 17500。必须用 <kbd>CO</kbd> 输入数字。<br>
-    ③ <b>轴号重复</b>——手动改编号时改漏，出现两个 5 轴。建完用"轴网"明细表或肉眼扫一遍。
-  </div>
-  <div class="callout tip">
-    <b>省力技巧：</b>如果你有 CAD 底图，第 3–4 步可以完全跳过：<span class="path">插入 → 链接 CAD</span> → 选中轴网命令 → 选项栏点"拾取线" → 逐根点 CAD 上的轴线，Revit 会自动生成轴网。这是行业内最快的做法，第 5.1 节单独讲。
-  </div>
-
-  <h3 id="c5-1">5.1 附：如果有 dwg 图纸，怎么当底图用</h3>
-  <ol>
-    <li><span class="path">插入 → 链接 CAD</span>（不要用"导入"，链接可随时卸载），选 dwg，颜色选"黑白"，定位选"自动 - 中心到中心"。</li>
-    <li>选中链接的 CAD → 属性里把它移到 1F 标高、原点对齐。</li>
-    <li>用 <kbd>GR</kbd> 轴网 → 选项栏"拾取线" → 点 CAD 轴线。8+9 根几分钟搞定。</li>
-    <li>画墙时同样用"拾取线"沿 CAD 墙线生成墙。</li>
-    <li>建完后 <span class="path">管理 → 管理链接 → 卸载</span>，不要留在交付文件里（会让文件变大、打开变慢）。</li>
-  </ol>
 </section>
 
 <section id="c6">
-  <h2 class="chap"><span class="num">第 6 章</span>画墙（模型的主体）</h2>
-  <p class="lead">163 面墙，占全部构件数量的一半以上。但好消息是：<b>你只需要造 2 种墙类型，然后重复 163 次"点轴网"的动作。</b></p>
+  <h2 class="chap"><span class="num">第 6 章 · 第 3 步</span>造两种墙类型：外墙 200、内墙 200</h2>
 
-  <div class="callout info">
-    <b>先看图：</b>墙按钮在哪 → <a href="#c2v-3">图 3</a>；选中墙后哪些字段要核 → <a href="#c2v-4">图 4</a>；改厚度和材质点两次哪 → <a href="#c2v-5">图 5 / 图 6</a>；画墙的六步标准动作 → <a href="#c2v-7">图 9</a>。
-  </div>
-
-  <h3 id="c6-1">6.1 先造两种墙类型（这一步决定模型"专业不专业"）</h3>
-  <p>原模型只有两种墙：<b>外墙 200mm（132 面）</b>和<b>内墙 100mm（31 面）</b>。不要直接改"常规 - 200mm"这个默认类型，要"复制"出新类型并改成可读名字——这是交付规范里的硬要求（禁止使用"常规 - xxx"这类占位名）。</p>
+  <p class="lead">不要直接拿样板里的墙就画。先花 5 分钟造出两个自己的类型，后面画 163 段墙时只用这两个，模型才会干净、明细表才算得清。</p>
 
   <div class="step">
-    <div class="sh">第 1 步 造外墙类型：WALL_外墙_200_砌块 <em>6 分钟</em></div>
-    <div class="kv"><b>操作：</b><kbd>WA</kbd> 进入画墙 → 属性面板类型选择器选"常规 - 200mm"→ 点"编辑类型"→ 点"复制"→ 名称输入 <b>WALL_外墙_200_砌块</b> → 确定。</div>
-    <div class="kv"><b>改构造：</b>在类型属性里点"结构"旁的<b>"编辑"</b>→ 你会看到一层结构层，厚度 200，材质"混凝土砌块"→ 保持不变（原模型就是单层 200 砌块）。</div>
-    <div class="kv"><b>验收：</b>类型属性里"厚度"= 200，"结构"里材质显示"混凝土砌块"。</div>
+    <div class="sh">步骤 6.1 进入墙命令，打开类型属性</div>
+    <ol>
+      <li>切到 <b>1F</b> 平面（画墙一般在平面里画）。</li>
+      <li><b>建筑</b> → <b>墙</b>（图 3-3 第一个按钮）→ 下拉选 <b>墙: 建筑</b>。</li>
+      <li>不要急着画。看左侧属性面板，点面板上方的 <b>「编辑类型」</b>（一支笔的图标）——或者点类型选择器右边的 <b>…</b>。</li>
+      <li>弹出 <b>类型属性</b> 对话框。</li>
+    </ol>
+  </div>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/d_type2.png" alt="墙的类型属性对话框"></div>
+    <figcaption><b>图 6-1</b> 墙的类型属性（真实截图）。从上到下要看四个地方：<b>族</b>「系统族: 基本墙」　<b>类型</b>「常规 - 200mm」　<b>「构造 → 结构」右边点「编辑…」</b>（最重要，进去改厚度和材质）　<b>「材质和装饰 → 结构材质」</b>当前是「混凝土砌块」。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 6.2 复制一个类型，命名为「外墙 200」</div>
+    <ol>
+      <li>在类型属性对话框右上角点 <b>复制(D)…</b>。</li>
+      <li>名字输入 <code>外墙 200</code>，确定。</li>
+      <li>把 <b>「构造」组 → 厚度</b> 改为 <code>200.0</code>。</li>
+      <li>把 <b>「构造」组 → 功能</b> 改为 <code>外部</code>（这样明细表能区分内外墙）。</li>
+      <li>点「结构」右边的 <b>编辑…</b>，进入「编辑部件」。</li>
+    </ol>
+  </div>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/d_layers.png" alt="编辑部件对话框：层、材质、厚度"></div>
+    <figcaption><b>图 6-2</b> 编辑部件（真实截图）。这张表就是墙的「剖面配方」，从上到下三层：<b>核心边界 / 结构[1] / 核心边界</b>。真正有厚度的是中间那行「结构[1]」：材质「混凝土砌块」、厚度 200.0。右边「结构材质」那一列打了勾，表示这一层决定墙的结构属性。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 6.3 改墙的厚度和材质（在编辑部件里改）</div>
+    <ol>
+      <li>点中间那一行 <b>结构[1]</b>。</li>
+      <li>点「材质」列右边的 <b>…</b>，弹出材质浏览器，选 <b>混凝土砌块</b>（找不到就搜「砌块」），确定。</li>
+      <li>点「厚度」列，输入 <code>200.0</code>。</li>
+      <li>看对话框顶部 <b>厚度总计</b> 应该变成 <code>200.0</code>；<b>样本高度</b> 保持 5096 不用动。</li>
+      <li>点两次 <b>确定</b>，回到画布。</li>
+    </ol>
+    <p><b>怎么验：</b>属性面板顶部的类型选择器现在显示 <code>基本墙 / 外墙 200</code>。随手画 1 米墙，按 <kbd>F8</kbd> 切三维看，墙体厚度目测约 0.2 m。</p>
+    <p><b>易错点：</b>只在「厚度」栏改数字、不点进「编辑部件」，会出现「类型属性说 200、实际墙只有 100」的矛盾——因为编辑部件里的层厚度才是最终值。<b>两个地方要一致。</b></p>
   </div>
 
   <div class="step">
-    <div class="sh">第 2 步 造内墙类型：WALL_内墙_100_双面石膏板 <em>8 分钟</em></div>
-    <div class="kv"><b>操作：</b>再复制一个，命名 <b>WALL_内墙_100_双面石膏板</b> → 编辑结构。</div>
-    <div class="kv"><b>三层构造（从外到内）：</b><br>
-      ① 12mm，功能"面层2"，材质"松散 - 石膏板"<br>
-      ② 100mm，功能"结构"，材质"混凝土砌块"<br>
-      ③ 12mm，功能"面层2"，材质"松散 - 石膏板"<br>
-      总厚度 <b>124mm</b>——这就是原模型里内墙宽度显示 124 而不是 100 的原因。</div>
-    <div class="kv"><b>怎么加层：</b>在"编辑部件"对话框里点"插入"添加层，用"向上/向下"调顺序，厚度和材质在下面表格里改。</div>
-    <div class="kv"><b>验收：</b>类型属性"厚度"显示 124。</div>
+    <div class="sh">步骤 6.4 用同样办法做「内墙 200」</div>
+    <ol>
+      <li>把当前类型再 <b>复制</b> 一次，命名 <code>内墙 200</code>。</li>
+      <li>「功能」改成 <code>内部</code>。</li>
+      <li>材质可以换 <b>石膏板</b> 或 <b>普通砖</b>，厚度同样 200。</li>
+      <li>确定退出。</li>
+    </ol>
+    <p><b>为什么内墙也做 200？</b>这个项目的内墙和外面墙都是 200 厚的砌块墙（163 段墙里 31 段内墙），厚度一致，画起来不用想。你自己做住宅可以改 100 或 120。</p>
   </div>
 
   <div class="callout tip">
-    <b>为什么要做复合墙？</b>因为明细表要算材料、立面要显示分层、剖面要能看出墙的构造。单层墙也能出图，但明细表里"石膏板用了多少平米"就算不出来。你现在多花 8 分钟，第 16 章会省 1 小时。
-  </div>
-
-  <h3 id="c6-2">6.2 画墙的六步标准动作（每一面墙都这么干）</h3>
-  <div class="step">
-    <div class="sh">第 1 步 在正确的平面视图里 <em>每面墙 2 秒</em></div>
-    <div class="kv">画 1F 的墙，就在"1F"平面；画 2F 的墙，就在"2F"平面。不要在三维视图里画。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 选对类型 <em>2 秒</em></div>
-    <div class="kv">属性面板类型选择器 → 外墙用 WALL_外墙_200_砌块，内墙用 WALL_内墙_100_双面石膏板。选错会导致后面门窗放不上、面积算错。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 设好"限制条件" <em>每面墙 5 秒，最容易漏</em></div>
-    <div class="kv"><b>属性面板 → 限制条件：</b><br>
-      底部标高 = <b>1F</b>，底部偏移 = <b>0</b><br>
-      顶部标高 = <b>2F</b>（一层墙到二层地面），顶部偏移 = <b>0</b><br>
-      <b>如果这面墙只到梁底：</b>顶部偏移输入负数，比如 -600。</div>
-    <div class="kv"><b>为什么关键：</b>默认顶部标高可能是"未连接"，墙会变成一个固定 3000 高的孤立块，上层墙接不上，剖面会出现缝。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 选定位线 <em>2 秒</em></div>
-    <div class="kv"><b>选项栏"定位线"：</b>外墙选<b>"面层面：外部"</b>（保证外皮对齐轴网），内墙选<b>"核心层中心线"</b>（保证墙中心在轴网上）。</div>
-    <div class="kv">这是新手最容易忽略、又最容易造成"墙看起来差 100mm"的设置。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 5 步 沿轴网画 <em>每面墙 10–30 秒</em></div>
-    <div class="kv">点第一个轴网交点 → 点第二个交点 → 墙会自动"捕捉"到轴线并显示临时尺寸。<br>
-      <b>快捷键：</b>画墙时按 <kbd>空格</kbd> 可以翻转墙的内外面（外墙尤其要检查，否则门窗会朝里开）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 6 步 检查三件事 <em>每面墙 5 秒</em></div>
-    <div class="kv">① 属性里"底部/顶部标高"对不对；② 墙上有没有"未连接高度"警告（黄色三角）；③ 三维里看一眼这面墙有没有穿到别的楼层。</div>
-  </div>
-
-  <h3 id="c6-3">6.3 三个楼层怎么排墙</h3>
-  <p>下面是按 1F 平面图整理出的墙体分区。你不需要一次画完，<b>按"外墙一圈 → 内墙一区 → 下一区"的顺序</b>，每画完一个区就 Save 一次。</p>
-
-  <h4>3G（地下一层，-2900 ~ 0）</h4>
-  <table>
-    <tr><th style="width:30%">区域</th><th>墙体</th><th>要点</th></tr>
-    <tr><td>外围挡土墙</td><td>沿 1–8 轴 / A–J 轴的外圈</td><td>用 200 外墙；底部标高 3G，顶部标高 1F</td></tr>
-    <tr><td>工作室（33.1㎡）</td><td>1–2 轴之间 + A–C 轴</td><td>内墙 100；留门洞给 M0921</td></tr>
-    <tr><td>棋牌室（14.08㎡）</td><td>2–3 轴 + C–E 轴</td><td>与视听室之间加一道隔墙</td></tr>
-    <tr><td>视听室（20.15㎡）</td><td>3–4 轴 + C–E 轴</td><td>注意留出楼梯间通道</td></tr>
-    <tr><td>佣人房（6.87㎡）+ 储藏室×2</td><td>5–7 轴 + A–C 轴</td><td>储藏室面积在源图里为 0（无闭合墙），照图建，不要自己补墙</td></tr>
-  </table>
-
-  <h4>1F（±0.000 ~ 3300）</h4>
-  <table>
-    <tr><th style="width:30%">区域</th><th>墙体</th><th>要点</th></tr>
-    <tr><td>外墙一圈</td><td>1–8 轴 × A–J 轴</td><td>200 外墙，定位线"面层面：外部"；<b>门窗洞靠门窗族开，不要手动拆墙</b></td></tr>
-    <tr><td>会客厅（32.96㎡）</td><td>3–5 轴 × A–C 轴</td><td>1F 最大的房间，注意朝向门廊一侧要留 C3423 组合窗</td></tr>
-    <tr><td>客房（18.29㎡）</td><td>1–2 轴 × D–F 轴</td><td>与楼梯间相邻，墙要贴齐梯段</td></tr>
-    <tr><td>餐厅（14.08㎡）</td><td>6–7 轴 × A–C 轴</td><td>与厨房之间用半墙或门洞分隔</td></tr>
-    <tr><td>厨房（6.70㎡）</td><td>7–8 轴 × A–B 轴</td><td>留门给 M0821</td></tr>
-    <tr><td>门厅 / 门廊 / 车库 / 家庭室</td><td>沿 D–J 轴一侧</td><td>这 4 间在源图里也是 0 面积（墙不闭合），如实照建，不补墙</td></tr>
-  </table>
-
-  <h4>2F（3300 ~ 6550）</h4>
-  <table>
-    <tr><th style="width:30%">区域</th><th>墙体</th><th>要点</th></tr>
-    <tr><td>外墙一圈</td><td>1–8 轴 × A–J 轴</td><td>2F 外墙比 1F 略退，形成露台；退让距离按平面图</td></tr>
-    <tr><td>主卧室（77.57㎡ 套间）</td><td>4–7 轴 × D–H 轴</td><td>内含衣帽间（58.75㎡），墙要留出门洞</td></tr>
-    <tr><td>卧室（77.57㎡ 区域）/ 次卧（14.32㎡）</td><td>1–3 轴 × D–G 轴</td><td>次卧与衣帽间（6.53㎡）相邻</td></tr>
-    <tr><td>休息室</td><td>7–8 轴 × H–J 轴</td><td>0 面积，照图</td></tr>
-  </table>
-
-  <div class="callout warn">
-    <b>墙画完必须做数量核对：</b>选中任意一面墙 → 右键"选择全部实例"→ 看状态栏或明细表统计。<b>目标：163 面</b>。差太多说明漏了整片区域；差几面是正常的（你可能把一段墙画成了两段）。<br>
-    <b>不要为了凑数乱加墙。</b>数量是用来找漏项的，不是目标。
-  </div>
-  <div class="callout danger">
-    <b>绝对不要做的事：</b><br>
-    ① 用"模型线"当墙（线的属性里没有厚度、没有材料，明细表里查不到）；<br>
-    ② 用"楼板"立起来当墙（垂直楼板在 2021 里会报错）；<br>
-    ③ 用"导入的 CAD 线"当墙（那只是背景图，删掉链接就没了）；<br>
-    ④ 用"体量"做墙（体量是方案推敲工具，不是交付构件）。
+    <b>墙类型的命名建议：</b>「外墙 200」「内墙 200」这种带厚度数字的名字最好用。因为三个月后你回来看模型，看到「外墙 200」立刻知道厚度，看到「常规」就得一个个点开查。
   </div>
 </section>
 
 <section id="c7">
-  <h2 class="chap"><span class="num">第 7 章</span>门和窗（在墙上开洞）</h2>
-  <p class="lead">门窗是"宿主构件"：它们不能独立存在，必须长在墙上。这也是新手最容易卡住的一章——放不上，90% 是类型不对或墙的标高不对。</p>
+  <h2 class="chap"><span class="num">第 7 章 · 第 4 步</span>画地下室墙体（3G → 1F）</h2>
+
+  <p class="lead">从最下面那层开始画。地下室墙高 2900，从 3G（-2900）长到 1F（0）。</p>
+
+  <div class="step">
+    <div class="sh">步骤 7.1 打开 3G 平面<em>如果浏览器里没有 3G，先建这个平面视图</em></div>
+    <ol>
+      <li>项目浏览器 → 楼层平面 → 双击 <b>3G</b>（初期可能叫「标高 3G」或「RB2_B1」之类，认标高值 -2900 就对了）。</li>
+      <li>看不到轴网：点 <b>视图</b> 选项卡 → <b>可见性/图形</b>（<kbd>VV</kbd>）→ 「注释类别」里勾上 <b>轴网</b> → 确定。</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <div class="sh">步骤 7.2 画地下室外墙：沿轴 1、8、A、J 一圈</div>
+    <ol>
+      <li><b>建筑</b> → <b>墙</b> → 类型选 <b>外墙 200</b>。</li>
+      <li>看<b>选项栏</b>：<b>标高</b> = <code>3G</code>；<b>高度</b> = 选 <b>未连接</b>，数值填 <code>2900</code>；<b>定位线</b> = <code>墙中心线</code>；<b>链</b> 打勾。</li>
+      <li>从轴 1 与轴 A 的交点开始，沿 A 轴往右画到轴 8，再往上沿轴 8 画到 J，再往左沿 J 到 1，最后往下回到起点。<b>「链」打勾的作用就是一笔连画不断开</b>。</li>
+      <li><kbd>Esc</kbd> 两次结束。</li>
+    </ol>
+    <p><b>怎么验：</b>按 <kbd>F8</kbd> 或双击项目浏览器的 <b>{三维}</b>，能看到一圈闭合的墙，高度正好在 3G 和 1F 之间。点中任意一段墙，属性面板「底部约束」应为 <code>3G</code>、「无连接高度」应为 <code>2900</code>。</p>
+  </div>
+
+  <div class="step">
+    <div class="sh">步骤 7.3 画地下室内部隔墙</div>
+    <ol>
+      <li>类型换成 <b>内墙 200</b>，标高仍然 3G、高度 2900。</li>
+      <li>按平面图上的分户位置，沿轴 3、轴 D 等位置画，每段都从轴线交点起、到交点止（吸附会帮你对齐）。</li>
+      <li>画错了不要硬改：选中 → <kbd>Delete</kbd> 删掉重画，比拖着端点修快得多。</li>
+    </ol>
+    <p><b>易错点：</b>墙画完发现「怎么多出一个小尖角」——那是两段墙在端点没对齐。选中两段墙 → 点「修改」面板的 <b>修剪/延伸为角</b>，分别点两段墙靠角的那一半，就自动接成直角。</p>
+  </div>
 
   <div class="callout info">
-    <b>放不上去先别乱试：</b>按 <a href="#c2v-7">图 10</a> 的排查顺序走一遍（① 是否在平面视图 → ② 墙的顶部约束 → ③ 门宽是否超过墙长）。载入族的菜单路径见 <a href="#c2v-6">图 7 第 ① 行</a>。
-  </div>
-
-  <h3 id="c7-1">7.1 先载入族（不载入 = 找不到类型）</h3>
-  <div class="step">
-    <div class="sh">第 1 步 打开载入族对话框</div>
-    <div class="kv"><b>操作：</b><span class="path">插入 → 载入族</span>，会打开 Autodesk 族库目录（默认在 <span class="path">C:\ProgramData\Autodesk\RVT 2021\Libraries\China</span>）。</div>
-    <div class="kv"><b>如果这里为空：</b>说明安装时没勾"内容库"。解决办法：控制面板 → 卸载程序 → Revit 2021 → 修改 → 勾选"Content Libraries"，或去 Autodesk 官网单独下载 China 族库。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 载入门族</div>
-    <div class="kv"><b>路径：</b>族库 → <b>门</b> → 选"单嵌板镶玻璃门.rfa"、"双面嵌板格栅门.rfa"、"单嵌板木门.rfa"等，多选后点"打开"。</div>
-    <div class="kv"><b>原模型用到的门族：</b>单嵌板镶玻璃门 11、双面嵌板格栅门 1、单嵌板木门 12、单嵌板木门 5、双扇推拉门2、四扇推拉门 3、水平卷帘门。你至少要载入"单嵌板镶玻璃门"和"双面嵌板格栅门"。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 载入窗族</div>
-    <div class="kv"><b>路径：</b>族库 → <b>窗</b> → 载入"固定.rfa"、"双扇平开 - 带贴面.rfa"、"上下拉窗.rfa"、"立转窗.rfa"、"组合窗 - 双层四列(两侧平开) - 下部固定.rfa"。</div>
-    <div class="kv"><b>注意：</b>族库里的文件名可能和类型名不完全一致（比如"上下拉窗1"是族里的类型名）。载入后在类型选择器里能看到具体类型。</div>
-  </div>
-
-  <h3 id="c7-2">7.2 放门的步骤（照着做，一次成功）</h3>
-  <div class="step">
-    <div class="sh">第 1 步 切到正确平面 + 按 DR</div>
-    <div class="kv">1F 的门在 1F 平面放；3G 的门在 3G 平面放。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 选对类型</div>
-    <div class="kv">属性面板类型选择器 → 选"单嵌板镶玻璃门 11 : M0921"。<b>M0921 = 门宽 900 × 门高 2100</b>，这是门窗编号规则（M=门，C=窗，前两位宽，后两位高，单位 cm）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 在墙上点一下</div>
-    <div class="kv">鼠标移到墙上 → 墙变成蓝色高亮 → 点一下 → 门放上去了 → <kbd>Esc</kbd> 退出。</div>
-    <div class="kv"><b>方向：</b>放置时按 <kbd>空格</kbd> 可以翻转开向（左开/右开、内开/外开）。放完还能点门上的双箭头翻转。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 精确定位</div>
-    <div class="kv">点选这扇门 → 出现临时尺寸（离墙端/轴线的距离）→ 直接点尺寸数字改成你要的值（比如门边离 3 轴 200）。</div>
-    <div class="kv"><b>不要用拖动微调</b>——拖出来的位置带小数，后面标注会是 199.8 这种怪数字。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 5 步 填编号（Mark）</div>
-    <div class="kv">选中门 → 属性面板"标识数据 → 标记"→ 输入 <b>M0921</b>（或 M-01、M-02 顺序号）。这一栏非空，是交付硬性要求，也是门窗表能列出来的前提。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 6 步 同样方法放窗，注意窗台高度</div>
-    <div class="kv">窗的"底高度"在属性里（默认"从房间"或"标高"）。普通窗窗台 <b>900mm</b>，落地窗/组合窗（C3423）窗台 <b>0</b> 或 <b>100mm</b>，卫生间高窗 <b>1500mm</b>。<br>原模型的窗类型已经自带默认高度，放上去后核对一下即可。</div>
-  </div>
-
-  <h3 id="c7-3">7.3 门窗清单（照着这张表放，数量就对得上）</h3>
-  <h4>门：共 18 樘，5 种</h4>
-  <table>
-    <tr><th>族</th><th>类型</th><th class="num">尺寸（mm）</th><th class="num">数量</th></tr>
-    <tr><td>单嵌板镶玻璃门 11</td><td>M0921</td><td class="num">900 × 2100</td><td class="num">7</td></tr>
-    <tr><td>单嵌板镶玻璃门 11</td><td>M0821</td><td class="num">800 × 2100</td><td class="num">7</td></tr>
-    <tr><td>单嵌板镶玻璃门 11</td><td>VILLA_门_M0921</td><td class="num">900 × 2100</td><td class="num">2</td></tr>
-    <tr><td>双面嵌板格栅门 1</td><td>M1221</td><td class="num">1200 × 2100</td><td class="num">1</td></tr>
-    <tr><td>双面嵌板格栅门 1</td><td>VILLA_门_M1221</td><td class="num">1200 × 2100</td><td class="num">1</td></tr>
-  </table>
-  <h4>窗：共 26 樘，9 种</h4>
-  <table>
-    <tr><th>族</th><th>类型</th><th class="num">尺寸（mm）</th><th class="num">数量</th></tr>
-    <tr><td>固定</td><td>1200 × 1500mm</td><td class="num">1200 × 1500</td><td class="num">5</td></tr>
-    <tr><td>固定</td><td>1500 × 1500mm</td><td class="num">1500 × 1500</td><td class="num">5</td></tr>
-    <tr><td>双扇平开 - 带贴面</td><td>C0915</td><td class="num">900 × 1500</td><td class="num">4</td></tr>
-    <tr><td>上下拉窗1</td><td>C1023</td><td class="num">1000 × 2300</td><td class="num">3</td></tr>
-    <tr><td>立转窗</td><td>900 × 900mm</td><td class="num">900 × 900</td><td class="num">3</td></tr>
-    <tr><td>组合窗 - 双层四列(两侧平开) - 下部固定</td><td>C3423</td><td class="num">3400 × 2300</td><td class="num">2</td></tr>
-    <tr><td>双扇平开 - 带贴面</td><td>1200 × 1200mm</td><td class="num">1200 × 1200</td><td class="num">2</td></tr>
-    <tr><td>双扇平开 - 带贴面</td><td>1800 × 900mm</td><td class="num">1800 × 900</td><td class="num">1</td></tr>
-    <tr><td>双扇平开 - 带贴面</td><td>C1206</td><td class="num">1200 × 600</td><td class="num">1</td></tr>
-  </table>
-
-  <div class="callout warn">
-    <b>放不上去？按这个顺序排查：</b><br>
-    ① 是不是在三维视图里？→ 换平面视图；<br>
-    ② 墙的"顶部标高"是不是没设？→ 墙高为 0，没有面可宿主；<br>
-    ③ 门宽是不是比墙段长？→ 换小一号门，或先把墙补齐；<br>
-    ④ 是不是放到了"幕墙"上？→ 幕墙要用幕墙嵌板/门，不能放普通门；<br>
-    ⑤ 是不是"墙"其实是"楼板边缘/模型线"？→ 看属性里的类别。
-  </div>
-  <div class="callout tip">
-    <b>批量改名技巧：</b>门窗放完后，用"门明细表"（第 16 章）一次性看到所有门，直接在明细表里改"标记"字段，比一个个点快 10 倍。
+    <b>这一步的成果：</b>地下室四面外墙 + 内部隔墙。数量上：全套 163 段墙里，地下室的墙大约占 1/4。你现在可以打开明细表数一数（第 20 章教怎么建墙明细表），也可以肉眼数。
   </div>
 </section>
 
 <section id="c8">
-  <h2 class="chap"><span class="num">第 8 章</span>楼板与天花板</h2>
-  <p class="lead">楼板是"水平构件"，天花是"楼板下面的装饰面"。原模型 9 块楼板、9 块天花。它们看起来像，但在 Revit 里是两个不同类别，不能互相替代。</p>
+  <h2 class="chap"><span class="num">第 8 章 · 第 5 步</span>画一层墙体（1F → 2F）</h2>
 
-  <h3>8.1 楼板：9 块，150mm 厚</h3>
+  <p class="lead">方法和第 7 章一模一样，只改两个数字：标高 <b>1F</b>，高度 <b>3300</b>。这就是为什么第 6 章要把墙类型先做好——后面每一层都是「选类型 → 对选项栏 → 沿轴画」。</p>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/cr_wall_optbar.png" alt="画墙时的选项栏"></div>
+    <figcaption><b>图 8-1</b> 每画一层墙之前，先盯住这一行：<b>标高</b>（3G / 1F / 2F / 3H）+ <b>高度</b>（未连接 2900 / 3300 / 3250）。画墙出错，90% 是这两个值没改。</figcaption>
+  </figure>
+
   <div class="step">
-    <div class="sh">第 1 步 造楼板类型 <em>5 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">建筑 → 楼板</span> → 属性类型选"常规 - 150mm"→ 编辑类型 → 复制 → 命名 <b>FLOOR_室内_150</b> → 结构里确认厚度 150、材质"混凝土"或"默认楼板"。</div>
-    <div class="kv"><b>原模型的两个场地楼板：</b>"场地 - 草地 150mm"和"场地 - 沥青 150mm"——这两个是室外场地，第 12 章单独做。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 用"拾取墙"快速生成边界 <em>每块 2 分钟</em></div>
-    <div class="kv"><b>操作：</b>在 1F 平面 → 建筑 → 楼板 → 选项栏选"拾取墙"→ 鼠标沿外墙内圈逐段点一圈 → 自动生成闭合边界 → 点"完成编辑模式"（绿色对勾）。</div>
-    <div class="kv"><b>为什么用拾取墙：</b>楼板边界会自动贴住墙的核心层，不会出现"楼板和墙之间漏一条缝"。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 设置标高偏移 <em>每块 10 秒</em></div>
-    <div class="kv">选中楼板 → 属性"标高"= 1F，"自标高的高度偏移"= <b>0</b>（楼板顶面与地面齐平）。<br>二层楼板：标高 2F，偏移 <b>0</b>。<br>地下室顶板：标高 1F，偏移 <b>-150</b>（让楼板顶面在 1F 地面下 150，避免和面层打架）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 补齐 9 块</div>
-    <div class="kv">3G 地面 1 块 + 3G 顶板 1 块 + 1F 地面 1 块 + 1F 顶板（2F 楼板）1 块 + 2F 地面 1 块 + 2F 顶板 1 块 + 室外平台/台阶 3 块 = <b>9 块</b>。</div>
-    <div class="kv"><b>验收：</b>明细表或"选择全部实例"显示 9 块，总面积约 4338㎡（含场地，所以偏大）。</div>
+    <div class="sh">步骤 8.1 一层外墙与内墙</div>
+    <ol>
+      <li>项目浏览器 → 楼层平面 → 双击 <b>1F</b>。</li>
+      <li><b>建筑</b> → <b>墙</b> → <b>外墙 200</b>。</li>
+      <li>选项栏：标高 <code>1F</code>，高度 <b>未连接</b> <code>3300</code>，定位线 <b>墙中心线</b>，链 <b>勾上</b>。</li>
+      <li>沿轴 1–8 / A–J 外围画一圈（和地下室一个走法）。</li>
+      <li>换 <b>内墙 200</b>，按房间布局画内部隔墙。</li>
+    </ol>
+    <p><b>怎么验：</b>切到三维，一层墙正好从 0 长到 3.3 m，且和地下室墙上下对得上。</p>
+    <p><b>易错点：</b>画完发现一层墙跑到地下室去了 → 选项栏「标高」还停在 3G。删掉重画，别想着「移动」——移动会丢掉和轴网的关联，后面加门窗容易错位。</p>
   </div>
 
-  <h3>8.2 天花板：9 块，贴楼板底面 20mm</h3>
   <div class="step">
-    <div class="sh">第 1 步 自动创建天花板</div>
-    <div class="kv"><b>操作：</b>切到"1F"的<b>天花板平面</b>（项目浏览器 → 天花板平面 → 1F）→ <span class="path">建筑 → 天花</span> → 选项栏"自动创建天花板"→ 点房间内部 → 自动铺满。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 设高度</div>
-    <div class="kv">选中天花 → 属性"标高"= 2F，"自标高的高度偏移"= <b>-20</b>（贴住 2F 楼板底面）。</div>
-    <div class="kv"><b>原模型：</b>9 块天花，全部"常规"类型，按楼板底面 20mm 布置。<b>注意：不要用楼板冒充天花</b>，天花在明细表里是独立类别。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 检查天花是否被墙切断</div>
-    <div class="kv">如果天花穿过墙，选中天花 → 编辑边界 → 用"拾取墙"重新描一圈；也可以在"修改 | 天花板"里用"修剪"处理。</div>
+    <div class="sh">步骤 8.2 把墙「对齐」到轴线外侧<em>本模型用的是墙中心线定位，这一步可选</em></div>
+    <p>如果你希望外墙外皮正好压在轴线上（很多施工图是这么画的）：</p>
+    <ol>
+      <li>选中外墙 → 属性面板 <b>「约束」→ 定位线</b> 从 <b>墙中心线</b> 改成 <b>面层面: 外部</b>。</li>
+      <li>墙会整体偏移 100（半个墙厚），这时再用选项栏的 <b>偏移</b> 补 <code>-100</code> 微调。</li>
+    </ol>
+    <p class="small">本模型 13.rvt 用的是「墙中心线」定位，偏移 0，所以你照抄默认值最省事。</p>
   </div>
 
   <div class="callout tip">
-    <b>楼板 vs 天花，一句话分清：</b>楼板站在上面（结构），天花贴在下面（装修）。同一个位置可以既有楼板又有天花，中间夹的是净高。
+    <b>进度检查点：</b>到这里你应该有：4 个标高、17 根轴网、2 个墙类型、地下室和一层两套墙。切到三维看，房子已经有「下面两层」的轮廓了。这时候一定要 <kbd>Ctrl</kbd>+<kbd>S</kbd> 另存成 <code>别墅-02.rvt</code>。
   </div>
 </section>
 
 <section id="c9">
-  <h2 class="chap"><span class="num">第 9 章</span>屋顶（最难也最出效果）</h2>
-  <p class="lead">原模型是 1 个四坡屋顶，投影面积 174.71㎡，坡度 42.4°，类型名"VILLA_屋顶_DS_深灰瓦屋面着色"，构造 4 层，面层材质"瓦片 - 筒瓦"。这一章学会，你的模型就"像房子"了。</p>
+  <h2 class="chap"><span class="num">第 9 章 · 第 6 步</span>放门：18 樘（先在墙上开洞，再放门）</h2>
+
+  <p class="lead">门和窗都是「族（Family）」构件。放门这个动作 Revit 会自动在墙上开洞——所以你<b>不需要自己切墙</b>，只要把门放在墙上正确的位置。</p>
 
   <div class="step">
-    <div class="sh">第 1 步 造屋顶类型 <em>10 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">建筑 → 屋顶 → 迹线屋顶</span> → 属性类型选"常规 - 150mm"→ 编辑类型 → 复制 → 命名 <b>ROOF_四坡_深灰瓦_300</b>。</div>
-    <div class="kv"><b>构造 4 层（从下到上）：</b><br>
-      ① 结构层 200mm，材质"结构 - 木托梁/椽层"<br>
-      ② 保温层 50mm，材质"刚性隔热层"<br>
-      ③ 防水层 2mm，材质"EPDM 薄膜"（或"卷材_重复_防水卷材"）<br>
-      ④ 面层 50mm，材质 <b>"瓦片 - 筒瓦"</b><br>
-      总厚约 300mm。</div>
-    <div class="kv"><b>为什么必须做构造：</b>交付规范要求"屋顶必须有屋面层材质（瓦/卷材/保温）、厚度、坡度参数"，空壳屋顶会被判不合格。</div>
+    <div class="sh">步骤 9.1 载入门族（样板里没有你要的门就必须先载入）</div>
+    <ol>
+      <li>点 <b>插入</b> 选项卡 → <b>载入族</b>。</li>
+      <li>弹出文件浏览器，进 <span class="path">Chinese 库 → 建筑 → 门</span>。</li>
+      <li>选 <b>单嵌板木门 5.rfa</b>（或者按你需要的样式选），点 <b>打开</b>。</li>
+      <li>载入后它会出现在属性面板的类型选择器里。</li>
+    </ol>
   </div>
 
-  <div class="step">
-    <div class="sh">第 2 步 画屋顶边界 <em>10 分钟</em></div>
-    <div class="kv"><b>操作：</b>在 2F 平面（或 3H 平面）→ 迹线屋顶 → 选项栏"拾取墙"→ 沿 2F 外墙外圈点一圈 → 闭合。</div>
-    <div class="kv"><b>注意：</b>四坡屋顶的边界要落在墙外皮，向外挑出 <b>400–600mm</b>（原模型有挑檐）。拾取墙后可以用"偏移"把边界向外移 500。</div>
-  </div>
+  <figure class="fig">
+    <div class="shot"><img src="images/s_loadfamily.png" alt="载入族对话框"></div>
+    <figcaption><b>图 9-1</b> 载入族对话框（真实截图）：左边是族库分类（MEP / 标题栏 / 建筑 / 结构 / 轮廓 / 详图项目 / 注释……），<b>门窗都在「建筑」里</b>。上方「文件名」可以直接敲拼音或英文名快速定位，比一层层点文件夹快。</figcaption>
+  </figure>
 
   <div class="step">
-    <div class="sh">第 3 步 设坡度：42.4° <em>5 分钟</em></div>
-    <div class="kv"><b>操作：</b>选中屋顶的一条边界线 → 属性或选项栏勾选"定义坡度"→ 坡度值输入 <b>42.4</b>（角度制）。四条边都勾。</div>
-    <div class="kv"><b>如果输入的是比值：</b>42.4° ≈ 1:1.09。Revit 的坡度可以按"角度"或"比值"显示，在类型属性/项目单位里切换。</div>
-    <div class="kv"><b>四坡怎么做：</b>四条边都定义坡度 = 四坡（庑殿）；只定义两条长边 = 双坡（悬山）；不定义 = 平屋顶。</div>
+    <div class="sh">步骤 9.2 放门：六步标准动作</div>
+    <ol>
+      <li>项目浏览器 → 双击 <b>1F</b> 平面。</li>
+      <li><b>建筑</b> → <b>门</b>（图 3-3 第二个按钮）。</li>
+      <li>类型选择器选 <b>单嵌板木门 5</b>，规格 <b>M0921</b>（900 宽 × 2100 高）。</li>
+      <li>鼠标移到墙上：墙会亮起一条，<b>门会自动吸附到墙上并显示开启方向</b>。</li>
+      <li>在正确位置点一下 → 门放下。此时<b>按 <kbd>空格</kbd> 可以翻转开启方向</b>，放之前按更方便。</li>
+      <li>继续点下一扇。<kbd>Esc</kbd> 两次结束。</li>
+    </ol>
+    <p><b>怎么验：</b>切三维，门上应该有洞口、门扇、门框；平面图上门的开启弧线朝向房间内。</p>
   </div>
 
-  <div class="step">
-    <div class="sh">第 4 步 设底部偏移 -400 <em>2 分钟</em></div>
-    <div class="kv">选中屋顶 → 属性"自标高的底部偏移"= <b>-400</b>，让屋檐压在墙顶下 400mm，形成厚度感。</div>
-    <div class="kv"><b>标高：</b>底部标高 = <b>3H（6550）</b>。</div>
-  </div>
+  <figure class="fig">
+    <div class="shot"><img src="images/s_door_ribbon.jpg" alt="放置门时的上下文选项卡和选项栏"></div>
+    <figcaption><b>图 9-2</b> 一进入「门」命令，功能区长出 <b>修改 | 放置门</b>，选项栏出现「在放置时进行标记 / 标记 / 尺寸」等。新手注意：<b>「在放置时进行标记」勾上，每放一扇门会自动生成编号标记</b>，出图时省一遍手工。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_door_props.jpg" alt="门的实例属性"></div>
+    <figcaption><b>图 9-3</b> 选中一扇门后的属性面板（真实截图）：顶部是类型（单嵌板木门 5 / M0921），下面 <b>「尺寸标注」→ 底高度 0、顶高度 2100</b>。这两个数字是门相对所在楼层标高的高度：<b>门永远是从地面 0 长到 2100</b>。</figcaption>
+  </figure>
 
   <div class="step">
-    <div class="sh">第 5 步 完成并检查 <em>3 分钟</em></div>
-    <div class="kv">点"完成编辑模式"→ 切三维视图看：应该是一个完整的四坡屋顶，四个坡面交于屋脊，没有破面、没有黑洞。</div>
-    <div class="kv"><b>常见问题：</b>坡面交叉处有缺口 → 边界没闭合；屋顶跑到墙里面 → 底部偏移设错；只有一个坡 → 其他三条边没勾"定义坡度"。</div>
+    <div class="sh">步骤 9.3 用「复制 + 对齐」批量放门</div>
+    <ol>
+      <li>放好第一扇后，选中它 → <kbd>CO</kbd> 复制 → 沿墙复制到其他位置（比一扇扇点快）。</li>
+      <li>精确位置：用 <b>注释</b> → <b>对齐</b> 标注门边到轴线的距离，再选中门 → 属性面板改 <b>「尺寸标注」里的宽度或位置</b>；或者直接用 <b>移动</b>（<kbd>MV</kbd>）+ 输入距离。</li>
+      <li>全部放完数一下：<b>1F 应放 18 樘门里的大部分</b>（其余在地下室和二层）。</li>
+    </ol>
   </div>
 
   <div class="callout warn">
-    <b>不要用这几种"假屋顶"：</b>① 用楼板倾斜 45° 拼四块（接缝处永远对不齐）；② 用"体量"做屋顶（属性里没有屋面构造）；③ 用 DirectShape / 导入的 SAT 模型（不能改坡度、不能算面积）。
+    <b>门放不上去？</b>三个原因：① 点在了墙上但因为墙太短，门比墙还宽；② 当前视图不是平面，三维里放门位置很难控制；③ 类型的高度 2100 超过了墙高。检查墙高，或换小一号的门。
   </div>
 </section>
 
 <section id="c10">
-  <h2 class="chap"><span class="num">第 10 章</span>楼梯与栏杆</h2>
-  <p class="lead">原模型 5 部楼梯、10 段栏杆。楼梯是 Revit 里参数最多、最容易出错的构件，但只要记住"总高、踢面数、踏面深、梯段宽"四个数，就不会乱。</p>
+  <h2 class="chap"><span class="num">第 10 章 · 第 7 步</span>放窗：26 樘</h2>
 
-  <h3>10.1 楼梯的四个关键参数（原模型数据）</h3>
-  <table>
-    <tr><th>参数</th><th class="num">数值</th><th>说明</th></tr>
-    <tr><td>总高</td><td class="num">3300mm</td><td>一层到二层，正好一个层高</td></tr>
-    <tr><td>踢面数</td><td class="num">19</td><td>18 个踏面 + 1 个楼面</td></tr>
-    <tr><td>踢面高</td><td class="num">174mm</td><td>3300 ÷ 19 ≈ 173.7，取 174</td></tr>
-    <tr><td>踏面深</td><td class="num">168mm</td><td>原模型数据（偏窄，实际项目常用 260–280）</td></tr>
-    <tr><td>梯段宽</td><td class="num">1200mm</td><td>单人通行标准宽度</td></tr>
-  </table>
-  <p class="small">踏面 168mm 偏窄，是因为原模型按源 CAD 图还原。你做练习时如果觉得太陡，可以改成 260，但要同步改踢面数，保证 踢面数 × 踢面高 = 3300。</p>
+  <p class="lead">窗和门几乎一样，区别只有两个参数：<b>底高度</b>（窗台离地多高）和<b>顶高度</b>。本模型用「组合窗-三层三列 C3423」，参数是底 300、顶 3300。</p>
 
   <div class="step">
-    <div class="sh">第 1 步 用"按构件"建楼梯 <em>每部 10 分钟</em></div>
-    <div class="kv"><b>操作：</b>切到 1F 平面 → <span class="path">建筑 → 楼梯坡道 → 楼梯（按构件）</span> → 属性里设：底部标高 1F、顶部标高 2F、梯段类型"楼梯 - 整体浇筑"、栏杆类型选一个圆管栏杆。</div>
-    <div class="kv"><b>画梯段：</b>在平面上从起点拖到终点（画出梯段长度方向）→ 软件自动生成踏步 → 点"完成编辑模式"。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 改踏步数 <em>3 分钟</em></div>
-    <div class="kv">选中楼梯 → 属性"踢面数"= <b>19</b> → "踏板深度"= <b>168</b> → 应用。踏步会自动重排。</div>
-    <div class="kv"><b>如果踏步数改了楼梯长度不够：</b>Revit 会提示"梯段太长/太短"，这时拖梯段端点，或改用"绘制"模式自己画边界。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 加平台（转角楼梯） <em>5 分钟</em></div>
-    <div class="kv">原模型的 5 部楼梯里有带休息平台的。做法：在"楼梯（按构件）"模式下点"平台"→ 在转角处画矩形 → 完成。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 栏杆：绘制路径 <em>每段 5 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">建筑 → 栏杆扶手 → 绘制路径</span> → 沿梯段边/露台边画线 → 完成。<br>
-      属性：栏杆类型选"栏杆 - 圆形"（900mm 高圆管），或"栏杆 - 扁钢立杆"。</div>
-    <div class="kv"><b>原模型 10 段栏杆：</b>5 部楼梯各 1 段 + 雨篷南/东/西 3 段 + 东露台东/南 2 段。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 5 步 检查栏杆是否"悬空"</div>
-    <div class="kv">栏杆必须贴着楼板/梯段边。如果悬空，检查"底部标高"和"偏移"；如果穿进墙里，把路径往里收 50mm。</div>
+    <div class="sh">步骤 10.1 放窗</div>
+    <ol>
+      <li>切到 <b>1F</b> 平面。</li>
+      <li><b>建筑</b> → <b>窗</b>。</li>
+      <li>类型选 <b>组合窗-三层三列</b>，规格 <b>C3423</b>。</li>
+      <li>鼠标移到外墙外侧（窗一般朝外），点一下放下。<kbd>Esc</kbd> 两次。</li>
+      <li>需要时按 <kbd>空格</kbd> 翻转里外方向。</li>
+    </ol>
   </div>
 
-  <div class="callout danger">
-    <b>楼梯最容易出的事故：</b>梯段总高和层高不匹配（3300 的层高做了 3000 的楼梯，差 300 会踩空）。<br>
-    <b>自检公式：</b>踢面数 × 踢面高 = 层高。<b>19 × 174 = 3306 ≈ 3300</b>，差 6mm 是允许的（踏步高可以有小数）。
+  <figure class="fig">
+    <div class="shot"><img src="images/s_window_ribbon.jpg" alt="放置窗的上下文选项卡"></div>
+    <figcaption><b>图 10-1</b> 放置窗时功能区变成 <b>修改 | 放置窗</b>，选项栏和放门几乎一样（标记、尺寸）。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_window_props.jpg" alt="窗的实例属性：底高度与顶高度"></div>
+    <figcaption><b>图 10-2</b> 窗的属性面板（真实截图）：<b>底高度 300、顶高度 3300</b>。这就是「窗台距楼面 300，窗顶到 3300」——这种大窗通常是把整个开间做成通高窗。你自己做普通住宅，改成「底 900 / 顶 2400」也一样操作，只是数字不同。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 10.2 通高窗怎么调</div>
+    <ol>
+      <li>选中窗 → 属性面板改 <b>底高度</b> 和 <b>顶高度</b>。</li>
+      <li>注意：<b>顶高度 − 底高度 必须等于族的类型高度</b>，否则 Revit 会把窗拉伸变形（或者弹提示）。</li>
+      <li>要改窗的宽高本身，就得进 <b>编辑类型</b> 改类型参数，而不是改实例的高度。</li>
+    </ol>
+    <p><b>易错点：</b>新手常把「顶高度」理解成「绝对高度」。它是<b>相对当前楼层标高</b>的距离：在 2F 放窗，顶高度 3300 意味着窗顶在 2F+3.3 m。</p>
+  </div>
+
+  <div class="callout tip">
+    <b>门窗总数核对：</b>18 樘门 + 26 樘窗。放完后用第 20 章的方法建「门明细表」「窗明细表」，一眼就能数出个数和规格，不用在图上一个个数。
   </div>
 </section>
 
 <section id="c11">
-  <h2 class="chap"><span class="num">第 11 章</span>柱、家具、洁具、灯具、植物</h2>
-  <p class="lead">这些叫"可载入族构件"，做法都一样：<b>载入族 → 选类型 → 放置 → 改标高</b>。它们不影响结构，但决定模型"像不像有人住"。</p>
+  <h2 class="chap"><span class="num">第 11 章 · 第 8 步</span>二层、三层墙体（2F→3H）</h2>
 
-  <h3>11.1 柱（6 根）</h3>
-  <div class="step">
-    <div class="sh">放置建筑柱</div>
-    <div class="kv"><b>操作：</b>载入"矩形柱.rfa"（族库 → 柱）→ <span class="path">建筑 → 柱 → 建筑柱</span> → 在轴网交点放置 6 根 → 属性里设"底部标高 1F / 顶部标高 2F"。</div>
-    <div class="kv"><b>注意：</b>建筑柱是装饰柱，结构柱是承重柱。这栋别墅的 6 根是建筑柱（原模型"柱"类别 6 个）。</div>
-  </div>
+  <p class="lead">这两层墙的做法和第 8 章完全一样，只是把选项栏的两个值改掉。做完这步，房子的「壳」就完整了。</p>
 
-  <h3>11.2 家具（31 件）</h3>
   <table>
-    <tr><th>家具族</th><th class="num">数量</th><th>放在哪</th></tr>
-    <tr><td>双人床 - 标准</td><td class="num">4</td><td>2F 主卧、卧室、次卧</td></tr>
-    <tr><td>衣柜 1</td><td class="num">1</td><td>2F 衣帽间（<b>标高务必 3.3m，不要放到 6.6m</b>）</td></tr>
-    <tr><td>三人沙发1 / 茶几 - 方形 / 茶几 - 矩形 1</td><td class="num">5</td><td>1F 会客厅</td></tr>
-    <tr><td>餐桌 - 矩形 / 餐椅 1</td><td class="num">5</td><td>1F 餐厅</td></tr>
-    <tr><td>橱柜1 / 电冰箱</td><td class="num">2</td><td>1F 厨房</td></tr>
-    <tr><td>桌</td><td class="num">3</td><td>3G 工作室、2F 休息室</td></tr>
-    <tr><td>其余（边柜、文件柜、书架等）</td><td class="num">11</td><td>各房间</td></tr>
+    <thead><tr><th>楼层</th><th>在哪个平面画</th><th>底部标高</th><th class="num">高度 (未连接)</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>地下室</td><td>3G 平面</td><td>3G</td><td class="num">2900</td><td>已做（第 7 章）</td></tr>
+      <tr><td>一层</td><td>1F 平面</td><td>1F</td><td class="num">3300</td><td>已做（第 8 章）</td></tr>
+      <tr><td>二层</td><td>2F 平面</td><td>2F</td><td class="num">3250</td><td>2F=3300，3H=6550，差 3250</td></tr>
+      <tr><td>三层（屋顶层）</td><td>3H 平面</td><td>3H</td><td class="num">按屋顶需要定</td><td>这一层墙通常只做女儿墙 / 山墙</td></tr>
+    </tbody>
   </table>
+
   <div class="step">
-    <div class="sh">放置三原则</div>
-    <div class="kv">① <b>标高正确</b>：1F 家具在 1F，2F 家具在 2F（原模型曾出现"衣柜跑到屋顶"的事故，就是标高叠错）；<br>
-      ② <b>不穿墙</b>：床/柜离墙留 50–100mm；<br>
-      ③ <b>不挡门</b>：门口 600mm 范围内不放家具。</div>
+    <div class="sh">步骤 11.1 二层墙体 + 二层门窗</div>
+    <ol>
+      <li>双击 <b>2F</b> 平面 → <b>建筑</b> → <b>墙</b> → <b>外墙 200</b>。</li>
+      <li>选项栏：标高 <code>2F</code>，高度 <b>未连接</b> <code>3250</code>。</li>
+      <li>沿轴网画外墙一圈，再换 <b>内墙 200</b> 画隔墙。</li>
+      <li>画完后<b>在二层补门窗</b>：门、窗命令，注意属性里的底/顶高度是相对 2F 的。</li>
+    </ol>
+    <p><b>怎么验：</b>三维里三层墙应该一层压一层，中间没有缝、没有重叠。</p>
   </div>
 
-  <h3>11.3 洁具（3 件）</h3>
-  <div class="kv">载入"连体式座便器"、"立柱式洗脸盆"、"淋浴柱"→ 放在 2F 卫生间隔间（原模型放在主卧套内，标注"待建筑专业确认"）。<b>洁具必须落在有防水/瓷砖材质的房间里</b>，放到衣帽间是错的。</div>
-
-  <h3>11.4 灯具（12 盏）</h3>
-  <div class="kv">载入"吸顶灯 - 扁圆"→ 按房间中心放置 → 属性"偏移"= <b>2750mm</b>（吸顶在天花下）。<br>
-    <b>新手坑：</b>把 2.75m 当成 2.75 英尺输入，灯会掉到 +838mm 的高度——这是原模型真实踩过的坑。</div>
-
-  <h3>11.5 植物（19 株：14 乔木 + 5 灌木）</h3>
-  <div class="kv">载入"RPC 树 - 落叶树"、"乔木1 3D"、"榕树 3D"、"松木 3D"、"灌木1 3D"→ 在草地/前场放置。<br>
-    <b>显示控制：</b>植物在平面/立面会遮挡线条，用 <kbd>VV</kbd>（可见性/图形）→"植物"类别取消勾选，只在三维视图显示。</div>
-
-  <div class="callout tip">
-    <b>统一的做法（省时间）：</b>把同一房间的家具先放一件 → 选中 → <kbd>CS</kbd>（创建类似）连续点，比每次从类型选择器里找快得多。
+  <div class="step">
+    <div class="sh">步骤 11.2 三层（3H）山墙</div>
+    <ol>
+      <li>双击 <b>3H</b>（或「屋面平面」）。</li>
+      <li>画外墙，高度按屋顶起坡需要给（本模型屋顶坡度 42.4°，山墙会比较高）。</li>
+      <li>画完先不管屋顶形状——第 15 章的「迹线屋顶」会自动切出坡面，山墙多余的三角形可以用「修改 → 附着顶部/底部」让它跟着屋顶走。</li>
+    </ol>
+    <p><b>技巧：</b>选中墙 → 点功能区 <b>「附着顶部/底部」</b> → 点屋顶，墙会自动长到屋顶底面。这是让山墙贴合坡屋顶的标准做法，比手动改高度快得多。</p>
   </div>
 </section>
 
 <section id="c12">
-  <h2 class="chap"><span class="num">第 12 章</span>场地：草地、沥青、树</h2>
-  <p class="lead">没有场地的模型像"飘在空中"。原模型有一块 60m×60m 的草地、一块 7m×6.4m 的沥青前场，以及 19 株植物。</p>
+  <h2 class="chap"><span class="num">第 12 章 · 第 9 步</span>楼板：9 块</h2>
+
+  <p class="lead">楼板是水平构件，<b>必须在楼层平面里画</b>（三维视图里会提示「无法使用工作平面」）。做法是「画一条闭合轮廓线 + 指定厚度」。</p>
 
   <div class="step">
-    <div class="sh">第 1 步 建草地 <em>10 分钟</em></div>
-    <div class="kv"><b>操作：</b>在"场地"平面（项目浏览器 → 楼层平面 → 场地）→ <span class="path">建筑 → 楼板</span> → 类型复制为 <b>SITE_草地_150</b>，材质"草地 - 景观"→ 画一个 60000×60000 的矩形 → 完成。</div>
-    <div class="kv"><b>标高：</b>底部标高 1F，偏移 <b>-150</b>（草地比室内地面低 150，形成高差）。</div>
-    <div class="kv"><b>为什么用楼板而不用"地形表面"：</b>平地用楼板更简单、材质更可控；只有起伏地形才需要"地形表面"。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 建沥青前场 <em>8 分钟</em></div>
-    <div class="kv">同样用楼板，类型 <b>SITE_沥青_150</b>，材质"沥青"，尺寸 <b>7000×6400</b>，放在建筑南侧入口前，标高 1F / 偏移 -20（比草地高一点，形成路缘）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 种树 <em>10 分钟</em></div>
-    <div class="kv">切到"场地"平面 → 载入植物族 → <span class="path">建筑 → 构件 → 放置构件</span> → 沿建筑四周点 14 棵乔木 + 5 丛灌木。</div>
-    <div class="kv"><b>注意：</b>不要为了"好看"多加树——交付规范要求"图纸上没有的一件都不加"。原模型就是 19 株，多了少了都要写原因。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 隐藏植物的平面显示 <em>2 分钟</em></div>
-    <div class="kv"><b>操作：</b>在 1F/2F 平面视图按 <kbd>VV</kbd> → "植物"类别 → 取消"可见性"→ 确定。三维视图保持不变。</div>
+    <div class="sh">步骤 12.1 建一个自己的楼板类型</div>
+    <ol>
+      <li>双击 <b>1F</b> 平面（要画二层楼板，就在 1F 画，因为它是一层的顶）。</li>
+      <li><b>建筑</b> → <b>楼板</b>（图 3-3 最后一个按钮）→ 下拉选 <b>楼板: 建筑</b>。</li>
+      <li>左侧属性面板 → <b>编辑类型</b> → <b>复制</b> → 命名 <code>楼板 100</code>。</li>
+      <li>「结构」右边 <b>编辑…</b> → 把结构层厚度改成 <code>100</code> → 确定。</li>
+    </ol>
+    <p class="small">本模型的楼板按常规现浇板取 100～120 厚；如果你要算混凝土量，厚度就按设计值填。</p>
   </div>
 
-  <div class="callout warn">
-    <b>场地边界不要无限大：</b>草地做成 60m×60m 是因为原模型这样，实际项目按红线。做太大，三维视图会缩得很小、文件也变大。
+  <div class="step">
+    <div class="sh">步骤 12.2 画楼板边界：三种画法选一种</div>
+    <ol>
+      <li>进入楼板命令后，功能区长出 <b>修改 | 创建楼层边界</b>，画布上出现绿色高亮的「绘制」面板。</li>
+      <li><b>画法 A（推荐新手）：拾取墙</b>——点「拾取墙」，然后依次点房间四周的墙，Revit 自动沿着墙内边生成边界。</li>
+      <li><b>画法 B：矩形</b>——点「矩形」，拉一个框把整个户型框住，再把多余的边拖回去。</li>
+      <li><b>画法 C：直线</b>——沿轴线一根根画，最慢但最准。</li>
+      <li>轮廓必须<b>闭合</b>（起点回到终点），点功能区的 <b>绿色对勾（完成编辑模式）</b>。</li>
+    </ol>
+    <p><b>怎么验：</b>切三维，楼板应该是一块平板，四周正好落在墙内侧，没有缝也没有多出来的角。</p>
+    <p><b>易错点：</b>① 轮廓没闭合 → 提示「楼层边界不闭合」；② 在三维视图里点楼板 → 提示「无法使用工作平面」，切回平面即可；③ 楼板跑到了墙上面而不是墙里面，是「拾取墙」时点到了墙外侧。</p>
+  </div>
+
+  <div class="step">
+    <div class="sh">步骤 12.3 把 9 块楼板补齐</div>
+    <table>
+      <thead><tr><th>在哪个平面画</th><th>这块板是什么</th><th class="num">大概块数</th></tr></thead>
+      <tbody>
+        <tr><td>3G 平面</td><td>地下室地面 / 底板</td><td class="num">1～2</td></tr>
+        <tr><td>1F 平面</td><td>一层顶（=二层地面）</td><td class="num">2～3</td></tr>
+        <tr><td>2F 平面</td><td>二层顶（=三层地面）</td><td class="num">2</td></tr>
+        <tr><td>1F 平面（室外）</td><td>室外平台、门廊地面</td><td class="num">2～3</td></tr>
+      </tbody>
+    </table>
+    <p class="small">合计 9 块。块数不必强求一致——房间被墙分成几块、有没有挑空，都会让块数变化。<b>关键是每块板的边界都闭合、都在正确的标高上。</b></p>
   </div>
 </section>
 
 <section id="c13">
-  <h2 class="chap"><span class="num">第 13 章</span>房间与面积</h2>
-  <p class="lead">房间是 BIM 最"值钱"的功能：你只要在闭合的墙里点一下，它自动算出面积、周长、体积，还能进明细表。手绘 CAD 永远做不到这一点。</p>
+  <h2 class="chap"><span class="num">第 13 章 · 第 10 步</span>天花板：9 块</h2>
+
+  <p class="lead">天花板和楼板长得像，但它们是<b>两种不同的构件</b>：楼板是结构板，天花板是室内顶面装饰层。分层建的好处是——楼板厚度可以改，天花标高可以单独调，互不影响。</p>
 
   <div class="step">
-    <div class="sh">第 1 步 放房间 <em>每个 10 秒</em></div>
-    <div class="kv"><b>操作：</b>在 1F 平面 → <kbd>RT</kbd>（建筑 → 房间）→ 在封闭区域内点一下 → 出现房间名和面积 → <kbd>Esc</kbd>。</div>
-    <div class="kv"><b>如果提示"房间不在封闭区域内"：</b>说明墙没闭合。检查墙角是否有缺口（用 <kbd>TR</kbd> 修剪让墙相交），或临时用"房间分隔线"补一条（但分隔线不算墙，面积会提示"未封闭"）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 改名改编号 <em>每个 15 秒</em></div>
-    <div class="kv">选中房间 → 属性"名称"改成实际用途、"编号"改成图纸编号（101、102…）。<br>
-      <b>原模型的编号规则：</b>3G 用 1–6，1F 用 9–14 和 101–104，2F 用 19–20 和 205–208。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 调面积计算规则 <em>3 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">建筑 → 房间和面积 → 面积和体积设置</span> → 选"在楼层平面（面积）"或"在楼层平面（边界）"。<br>
-      差别：按"墙核心层"算面积会小一点，按"墙内表面"算会大一点。原模型用的是默认规则。</div>
+    <div class="sh">步骤 13.1 画天花板</div>
+    <ol>
+      <li>在需要吊顶的楼层平面里（一般是 1F、2F）。</li>
+      <li><b>建筑</b> → <b>天花板</b>（图 3-3 里「屋顶」右边那个）。</li>
+      <li>属性面板「编辑类型」→ 复制一个 <code>天花板 120</code>，结构厚度 120。</li>
+      <li>选项栏注意 <b>「标高」</b>和 <b>「目标高度」</b>：默认是「当前标高 + 0」，如果要做 2.8 m 吊顶，就把这里改成 <code>2800</code> 之类。</li>
+      <li>和楼板一样：拾取墙 / 矩形画闭合轮廓 → 完成编辑模式。</li>
+    </ol>
+    <p><b>怎么验：</b>切到天花板平面视图（项目浏览器「天花板平面」），能看到画好的顶；在三维里从下往上看能看到顶面。</p>
+    <p><b>易错点：</b>天花板画完「看不见」——因为你人在三维里从上往下看，顶被挡住了。切到「天花板平面」或剖面视图才看得到。</p>
   </div>
 
-  <h3>13.1 20 个房间清单（建完逐个核对）</h3>
-  <table>
-    <tr><th>楼层</th><th>编号</th><th>名称</th><th class="num">面积（㎡）</th><th>备注</th></tr>
-    <tr><td rowspan="6">3G</td><td>1</td><td>工作室_B1 1</td><td class="num">33.10</td><td></td></tr>
-    <tr><td>2</td><td>棋牌室_B1 2</td><td class="num">14.08</td><td></td></tr>
-    <tr><td>3</td><td>视听室_B1 3</td><td class="num">20.15</td><td></td></tr>
-    <tr><td>4</td><td>佣人房_B1 4</td><td class="num">6.87</td><td></td></tr>
-    <tr><td>5</td><td>储藏室_B1 5</td><td class="num">0</td><td>墙不闭合，如实为 0</td></tr>
-    <tr><td>6</td><td>储藏室_B1 6</td><td class="num">0</td><td>同上</td></tr>
-    <tr><td rowspan="8">1F</td><td>101</td><td>客房_1F 101</td><td class="num">18.29</td><td></td></tr>
-    <tr><td>102</td><td>餐厅_1F 102</td><td class="num">14.08</td><td></td></tr>
-    <tr><td>103</td><td>会客厅_1F 103</td><td class="num">32.96</td><td>最大房间</td></tr>
-    <tr><td>104</td><td>厨房_1F 104</td><td class="num">6.70</td><td></td></tr>
-    <tr><td>9</td><td>车库_1F 9</td><td class="num">0</td><td>墙不闭合</td></tr>
-    <tr><td>10</td><td>门廊_1F 10</td><td class="num">0</td><td>墙不闭合</td></tr>
-    <tr><td>11</td><td>门厅_1F 11</td><td class="num">0</td><td>墙不闭合</td></tr>
-    <tr><td>14</td><td>家庭室_1F 14</td><td class="num">0</td><td>墙不闭合</td></tr>
-    <tr><td rowspan="6">2F</td><td>205</td><td>衣帽间_2F 205</td><td class="num">6.53</td><td></td></tr>
-    <tr><td>206</td><td>卧室_2F 206</td><td class="num">77.57</td><td>与衣帽间连通</td></tr>
-    <tr><td>207</td><td>衣帽间_2F 207</td><td class="num">58.75</td><td></td></tr>
-    <tr><td>208</td><td>次卧_2F 208</td><td class="num">14.32</td><td></td></tr>
-    <tr><td>19</td><td>主卧室_2F 19</td><td class="num">0</td><td>墙不闭合</td></tr>
-    <tr><td>20</td><td>休息室_2F 20</td><td class="num">0</td><td>墙不闭合</td></tr>
-  </table>
-
-  <div class="callout warn">
-    <b>8 个房间面积是 0，这是原模型的真实状态，不是你的错误。</b>原因是源 CAD 里这些房间没有闭合墙。正确处理方式：<b>如实留 0，并在房间"注释"里写明"源图墙不闭合，待补"</b>。不要为了好看自己补墙把面积凑出来——那属于伪造。
-  </div>
-  <div class="callout tip">
-    <b>房间标记：</b>放完房间后，<span class="path">注释 → 标记 → 按类别标记</span>，点房间即可标出"名称 + 面积"。原模型共 8 个房间标记（部分房间未标）。
+  <div class="callout info">
+    <b>为什么本模型有 9 块楼板 + 9 块天花板？</b>因为每个有顶的房间区域都单独画了一块（房间被隔墙分开了）。你也可以一块大板铺满，但那样在剖面图里墙和板的交接会不干净，出图不好看。
   </div>
 </section>
 
 <section id="c14">
-  <h2 class="chap"><span class="num">第 14 章</span>标注：尺寸、标记、轴号</h2>
-  <p class="lead">这是"从模型到图纸"的关键一步。原模型只有 8 道尺寸、34 个标记——数量不多，但每一道都要标在正确的位置上。</p>
+  <h2 class="chap"><span class="num">第 14 章 · 第 11 步</span>楼梯：5 部</h2>
 
-  <h3>14.1 尺寸标注（8 道）</h3>
-  <p>1F 四道、2F 四道。每层是"分段尺寸 + 总尺寸"两套：</p>
-  <table>
-    <tr><th>所在视图</th><th>道数</th><th>内容</th></tr>
-    <tr><td>1F 平面</td><td class="num">4</td><td>纵向轴距（1–8，分段）、总长 17500；横向轴距（A–J，分段）、总长 15400</td></tr>
-    <tr><td>2F 平面</td><td class="num">4</td><td>同上</td></tr>
-  </table>
+  <p class="lead">楼梯是新手最怕的部分，其实 Revit 有「按构件」模式，你只要给三个数：<b>层高、踢面数、梯段宽</b>，剩下的它自己算。</p>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_stair.png" alt="建筑选项卡楼梯坡道面板"></div>
+    <figcaption><b>图 14-1</b> 楼梯按钮在这里：<b>建筑 → 楼梯坡道 → 楼梯</b>。点它下面的小三角，会看到「按构件 / 按草图」两个模式，<b>新手一律用「按构件」</b>。</figcaption>
+  </figure>
+
+  <div class="flow">
+    <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="楼梯参数剖面">
+      <g font-family="Microsoft YaHei, sans-serif" font-size="12">
+        <polyline points="60,200 120,200 120,170 180,170 180,140 240,140 240,110 300,110 300,80 360,80 360,50 420,50"
+                  fill="none" stroke="#0f766e" stroke-width="2.4"/>
+        <line x1="60" y1="200" x2="430" y2="200" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <line x1="420" y1="50" x2="420" y2="200" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+        <g stroke="#b45309" stroke-width="1.2" fill="none">
+          <path d="M126,196 V174"/><path d="M186,166 V144"/>
+        </g>
+        <text x="132" y="190" fill="#b45309" font-size="11">踢面 183</text>
+        <text x="192" y="160" fill="#b45309" font-size="11">踢面</text>
+
+        <g stroke="#0e7490" stroke-width="1.2" fill="none">
+          <path d="M126,206 H178"/><path d="M186,206 H238"/>
+        </g>
+        <text x="128" y="222" fill="#0e7490" font-size="11">踏面 280</text>
+
+        <line x1="40" y1="50" x2="40" y2="200" stroke="#475569" stroke-width="1.2"/>
+        <text x="34" y="130" text-anchor="end" fill="#475569" font-size="11.5">层高 3300</text>
+        <text x="452" y="60" fill="#475569" font-size="11.5">18 级踢面</text>
+        <text x="452" y="80" fill="#475569" font-size="11.5">= 3300 / 18 ≈ 183</text>
+        <text x="452" y="104" fill="#475569" font-size="11.5">踏面 280（踏面宽）</text>
+        <text x="452" y="126" fill="#475569" font-size="11.5">梯段宽 1100～1200</text>
+        <text x="60" y="240" fill="#64748b" font-size="11">剖面示意图：踢面高 × 级数 = 层高；踏面宽 × 级数 ≈ 梯段水平长度</text>
+      </g>
+    </svg>
+    <div class="flowcap">图 14-2 楼梯的三个关键数：<b>踢面高</b>（每级多高）、<b>踏面宽</b>（每级踩多深）、<b>梯段宽</b>。层高 3300 用 18 级，踢面就是 183.3 mm，这是最舒服的住宅尺寸。</div>
+  </div>
+
   <div class="step">
-    <div class="sh">标注操作 <em>每道 1 分钟</em></div>
-    <div class="kv"><b>操作：</b><kbd>DI</kbd>（注释 → 对齐）→ 先点第一根轴，再点第二根轴，再点第三根…最后点空白处放置。<b>连续点可以一次标多段</b>，不用一段一段标。</div>
-    <div class="kv"><b>总尺寸：</b>再按一次 <kbd>DI</kbd>，只点最外侧两根轴，拉出来就是总尺寸。</div>
-    <div class="kv"><b>位置：</b>分段尺寸放内侧，总尺寸放外侧，两道间距约 800–1000，不要叠在一起。</div>
+    <div class="sh">步骤 14.1 画 3G→1F 的楼梯</div>
+    <ol>
+      <li>双击 <b>3G</b> 平面（楼梯从下层平面开始画）。</li>
+      <li><b>建筑</b> → <b>楼梯</b> → <b>按构件</b>。</li>
+      <li>功能区长出「修改 | 创建楼梯」+ 左侧的<b>楼梯工具面板</b>（梯段、平台、支撑…）。</li>
+      <li>属性面板「编辑类型」→ 复制一个 <code>室内楼梯 280×183</code>，把<b>最大踢面高度</b>设为 <code>183</code>、<b>最小踏板深度</b>设为 <code>280</code>。</li>
+      <li>选项栏：<b>定位线</b>（梯段边 / 中心）、<b>偏移</b>。</li>
+      <li>在画布上从起点拖到终点：先点梯段起点，再往对面拖，Revit 自动排出一跑 18 级的楼梯，并显示箭头方向。</li>
+      <li>点 <b>完成编辑模式</b>（绿色对勾）。</li>
+    </ol>
+    <p><b>怎么验：</b>切三维，楼梯应该从 3G 地面一级级升到 1F 楼面，最后一级踏面和楼板齐平。</p>
   </div>
+
+  <div class="step">
+    <div class="sh">步骤 14.2 其余 4 部楼梯</div>
+    <ol>
+      <li>1F→2F：在 1F 平面画，层高 3300，同样 18 级。</li>
+      <li>2F→3H：在 2F 平面画，层高 <b>3250</b>，可以取 18 级（踢面 180.6）。</li>
+      <li>室外踏步（2 部）：用 <b>楼板</b> 或 <b>楼梯</b> 都行，室外一般做 3～5 级。</li>
+    </ol>
+    <p><b>易错点：</b>① 楼梯画反了（从上往下走）→ 选中楼梯，属性里改「向上/向下」或直接镜像；② 踢面数不对 → 进类型属性改「最大踢面高度」，Revit 会重新算级数；③ 楼梯跑出墙外 → 用「移动」+ 输入距离把它挪回梯井。</p>
+  </div>
+
   <div class="callout warn">
-    <b>标注要标"轴线"不要标"墙面"。</b>点的时候鼠标要捕捉到轴线（出现蓝色高亮和轴号提示）。标到墙面上，数值会变成 4800 变成 4600 这种，而且墙一动尺寸就失效。
-  </div>
-
-  <h3>14.2 标记（34 个）</h3>
-  <div class="kv">用 <kbd>TG</kbd>（注释 → 标记 → 按类别标记）→ 分别点门、窗、房间。标记会自动读取构件的"标记"字段（你在第 7 章填的 M0921 等）。</div>
-  <table>
-    <tr><th>标记类型</th><th class="num">数量</th><th>显示内容</th></tr>
-    <tr><td>门标记</td><td class="num">12</td><td>M0921 / M0821 / M1221</td></tr>
-    <tr><td>窗标记</td><td class="num">22</td><td>C0915 / C1023 / C3423 / 1200×1500…</td></tr>
-    <tr><td>房间标记</td><td class="num">8</td><td>名称 + 面积（部分房间）</td></tr>
-  </table>
-  <p class="small">三个数字相加是 42，但模型统计的"标记元素总数"是 34——因为部分标记是同一族的多个标签实例，或部分构件未标记。以你实际点出来的数量为准，不要为了凑 34 硬加。</p>
-
-  <h3>14.3 轴号与标高符号</h3>
-  <div class="kv">
-    <b>轴号：</b>建轴网时自动带出（"符号单圈轴号"）。如果显示成方框或空白，选中轴网 → 属性 → 编辑类型 → 符号 → 换一个标头族。<br>
-    <b>标高符号：</b>在立面视图里画 <span class="path">注释 → 高程点</span> 或直接复制标高标头，标出 ±0.000、3.300、6.550、-2.900。
+    <b>楼梯一定要在平面视图里画。</b>在三维视图里点楼梯，多数情况会提示工作平面问题。这是新手最常卡的一步，记住：<b>楼板 / 天花板 / 楼梯 / 房间 → 一律切楼层平面</b>。
   </div>
 </section>
 
 <section id="c15">
-  <h2 class="chap"><span class="num">第 15 章</span>视图：立面、剖面、三维</h2>
-  <p class="lead">Revit 的立面/剖面不是"画"出来的，是"切"出来的。你只要放一个剖面符号，软件自动生成剖面图——这是 BIM 最爽的地方。</p>
+  <h2 class="chap"><span class="num">第 15 章 · 第 12 步</span>屋顶：1 个，174.71 ㎡，坡度 42.4°</h2>
 
-  <figure class="flow">
-    <svg viewBox="0 0 1040 130" role="img" aria-label="视图控制栏示意">
-      <g font-family="Microsoft YaHei, sans-serif">
-        <text x="18" y="26" font-size="15" font-weight="700" fill="#1b2430">视图控制栏：三维视图"好不好看"全靠这一条（第 15.3 节）</text>
-        <rect x="18" y="42" width="1004" height="52" rx="8" fill="#eef1f5" stroke="#dde4ec"/>
-        <g font-size="13" fill="#0b4f4a">
-          <rect x="34" y="55" width="96" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="82" y="73" text-anchor="middle">比例 1:100</text>
-          <rect x="146" y="55" width="112" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="202" y="73" text-anchor="middle">详细程度：中等</text>
-          <rect x="274" y="55" width="120" height="26" rx="5" fill="#fff7ed" stroke="#fed7aa"/><text x="334" y="73" text-anchor="middle" fill="#9a3412">视觉样式：着色</text>
-          <rect x="410" y="55" width="100" height="26" rx="5" fill="#fff7ed" stroke="#fed7aa"/><text x="460" y="73" text-anchor="middle" fill="#9a3412">打开阴影</text>
-          <rect x="526" y="55" width="96" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="574" y="73" text-anchor="middle">裁剪视图</text>
-          <rect x="638" y="55" width="110" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="693" y="73" text-anchor="middle">显示/隐藏</text>
-          <rect x="764" y="55" width="150" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="839" y="73" text-anchor="middle">临时隐藏 / 隔离</text>
-          <rect x="930" y="55" width="76" height="26" rx="5" fill="#fff" stroke="#c9d6d2"/><text x="968" y="73" text-anchor="middle">显示边</text>
-        </g>
-        <text x="18" y="116" font-size="12" fill="#6b7a8c">前四个决定"出效果"：着色 + 阴影 + 抗锯齿；后三个只影响你查看，不影响交付。</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 11｜三维视图左下角的视图控制栏（示意）。找不到某个按钮时，先看这一条是否被折叠或滚动。</div>
-  </figure>
-
-  <h3>15.1 四个立面（东、南、西、北）</h3>
-  <div class="step">
-    <div class="sh">生成立面</div>
-    <div class="kv"><b>操作：</b><span class="path">视图 → 立面 → 立面</span> → 在平面图上建筑四周各点一下 → 自动生成 4 个立面视图（默认东南西北）。</div>
-    <div class="kv"><b>比例：</b>选中立面视图 → 属性"比例"= <b>1:75</b>（原模型立面就是 1:75）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">让立面只显示该显示的东西</div>
-    <div class="kv"><kbd>VV</kbd> → "注释类别"里关掉"轴网"？不对，立面<b>要保留轴号</b>（原模型北立面下方有 1–8 轴号）。要关的是植物、房间标记、家具标记这些不该出现在立面的东西。</div>
-  </div>
-
-  <h3>15.2 两个剖面（A-A、B-B）</h3>
-  <table>
-    <tr><th>剖面</th><th>位置</th><th>方向</th></tr>
-    <tr><td>A-A</td><td>y = 11000（横剖）</td><td>朝南看</td></tr>
-    <tr><td>B-B</td><td>x = 8000（纵剖）</td><td>朝西看</td></tr>
-  </table>
-  <div class="step">
-    <div class="sh">画剖面线</div>
-    <div class="kv"><b>操作：</b><span class="path">视图 → 剖面</span> → 在 1F 平面横着拉一条（A-A）→ 再竖着拉一条（B-B）→ 自动生成两个剖面视图。</div>
-    <div class="kv"><b>方向反了怎么办：</b>选中剖面线 → 点双箭头翻转；或属性里改"视图方向"。</div>
-    <div class="kv"><b>剖面框没框住整栋楼：</b>拖动剖面线的蓝色范围框，让它包住 3G 到屋顶。</div>
-  </div>
-
-  <h3>15.3 三维视图（模型的门面）</h3>
-  <div class="step">
-    <div class="sh">建 4 个评估视图</div>
-    <div class="kv">复制默认"{三维}"视图 4 次，改名：<b>评估_轴测 / 评估_俯视 / 评估_南视 / 评估_东视</b>。<br>
-      <b>轴测：</b>右上角 ViewCube 点"西南等轴测"。<br>
-      <b>俯视：</b>点 ViewCube 顶面。<br>
-      <b>南视/东视：</b>点 ViewCube 对应面，再按住右键旋转到略高于视平线。</div>
-  </div>
-  <div class="step">
-    <div class="sh">让三维"好看"的 4 个开关</div>
-    <div class="kv">
-      ① <b>着色模式：</b>左下角视图控制栏 → 视觉样式 → "着色"或"真实"（不要用"线框"）；<br>
-      ② <b>打开阴影：</b>控制栏的"打开阴影"按钮（太阳图标）；<br>
-      ③ <b>关剖面框：</b>属性里"剖面框"取消勾选（否则模型被切一半）；<br>
-      ④ <b>隐藏轴网标高：</b><kbd>VV</kbd> → 注释类别 → 取消"轴网""标高""参照平面"。
-    </div>
-  </div>
-  <div class="step">
-    <div class="sh">相机视角（做外观透视图）</div>
-    <div class="kv"><span class="path">视图 → 三维视图 → 相机</span> → 在平面上点一个位置（人站的地方）→ 再点一个目标点 → 自动生成透视视图。<br>
-      <b>调高度：</b>选中相机 → 属性"视点高度"= 1600mm（人眼高度）。</div>
-  </div>
-  <h3 id="c15-4">15.4 渲染与"出效果"：三条路线，选一条就行</h3>
-  <p>很多人卡在"渲染"这一步，其实不是不会点，而是<b>不知道 Revit 2021 已经不再本地渲染</b>。下面是三条可用路线，按你手上有多少时间选。</p>
-
-  <figure class="flow">
-    <svg viewBox="0 0 1040 250" role="img" aria-label="三条出效果路线">
-      <defs>
-        <marker id="arw5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#0f766e"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif">
-        <text x="18" y="28" font-size="15" font-weight="700" fill="#1b2430">选路线：先看你要"交作业"还是"做展示"</text>
-
-        <rect x="18" y="46" width="300" height="82" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="34" y="72" font-size="14" font-weight="700" fill="#0b4f4a">A 零成本：着色 + 阴影截图</text>
-        <text x="34" y="96" font-size="12.5" fill="#0b4f4a">视觉样式"着色" → 开阴影 → 抗锯齿</text>
-        <text x="34" y="116" font-size="12.5" fill="#6b7a8c">10 分钟出图，够交作业</text>
-
-        <rect x="356" y="46" width="300" height="82" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="372" y="72" font-size="14" font-weight="700" fill="#9a3412">B 官方：Autodesk 云渲染</text>
-        <text x="372" y="96" font-size="12.5" fill="#9a3412">视图 → 渲染 → 登录账号 → 云端出图</text>
-        <text x="372" y="116" font-size="12.5" fill="#b45309">要账号 + 要等，像素别开太高</text>
-
-        <rect x="694" y="46" width="328" height="82" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
-        <text x="710" y="72" font-size="14" font-weight="700" fill="#3730a3">C 第三方：Enscape / D5 / Lumion</text>
-        <text x="710" y="96" font-size="12.5" fill="#3730a3">装插件 → 一键实时渲染 → 出图/出视频</text>
-        <text x="710" y="116" font-size="12.5" fill="#4338ca">效果最好，需另装软件</text>
-
-        <line x1="170" y1="140" x2="200" y2="170" stroke="#0f766e" stroke-width="2" marker-end="url(#arw5)"/>
-        <text x="18" y="182" font-size="13" font-weight="700" fill="#1b2430">第一步不管选哪条，都先做这 3 件事（否则渲染出来是灰的）：</text>
-        <rect x="18" y="194" width="1004" height="44" rx="10" fill="#f8fafc" stroke="#dde4ec"/>
-        <text x="34" y="222" font-size="13" fill="#465464">① 材质要带"渲染外观"（别只改颜色，见 15.5）　② 每个房间放"灯光"或开"室内日光"　③ 相机高度 1600mm，别用默认轴测硬渲</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 12｜三条渲染路线。绝大多数人的真实需求是 A，10 分钟能出，不用等云。</div>
-  </figure>
+  <p class="lead">屋顶用「迹线屋顶」：在平面里画出屋顶的轮廓（檐口线），给每条边<b>定义坡度</b>，Revit 自己把坡面立起来。</p>
 
   <div class="step">
-    <div class="sh">路线 A 的具体操作（推荐先做这个）</div>
-    <div class="kv">
-      ① 打开"评估_轴测"三维视图；<br>
-      ② 视图控制栏 → 视觉样式 → <b>着色</b>（想更真实选"真实"，但要材质带贴图）；<br>
-      ③ 控制栏 → <b>打开阴影</b> → 再点旁边小箭头选"在任务中打开"；<br>
-      ④ <span class="path">文件 → 导出 → 图像和动画 → 图像</span> → 选 PNG，尺寸设 1920×1080，点"确定"；<br>
-      ⑤ 出来的图就是你的效果图，比截屏清晰得多。
-    </div>
-  </div>
-  <div class="callout warn">
-    <b>渲染出来一片灰的三个原因：</b>① 材质只有颜色没有"渲染外观"；② 用了"线框"视觉样式；③ 打开的是"一致颜色"而不是"着色/真实"。
+    <div class="sh">步骤 15.1 画屋顶轮廓</div>
+    <ol>
+      <li>双击 <b>3H</b> 平面（或「屋面平面」）。</li>
+      <li><b>建筑</b> → <b>屋顶</b> → 下拉选 <b>迹线屋顶</b>。</li>
+      <li>属性面板「编辑类型」→ 复制 <code>坡屋顶 200</code>，结构厚度 200。</li>
+      <li>沿外墙外皮画一圈闭合轮廓（比墙外扩 500～600 做出挑檐）。</li>
+      <li>关键：进入命令后，选项栏有 <b>「定义坡度」</b> 勾选框。勾上之后，<b>每条轮廓线上会出现一个坡度符号</b>。</li>
+    </ol>
   </div>
 
-  <h3 id="c15-5">15.5 材质怎么改"颜色和质感"</h3>
   <div class="step">
-    <div class="sh">改颜色的正确入口（不是改"图形替换"）</div>
-    <div class="kv">
-      <span class="path">管理 → 材质</span> → 打开<b>材质浏览器</b> → 左侧找到要改的材质（如"混凝土砌块"）→ 右侧"图形"选项卡里改<b>着色</b>（视图里的颜色）→ "外观"选项卡里才是<b>渲染外观</b>（质感、贴图、反射）。<br>
-      <b>两个都要改：</b>"着色"决定平面/三维视图里看到的颜色，"外观"决定渲染出来的质感。
-    </div>
+    <div class="sh">步骤 15.2 设置 42.4° 坡度</div>
+    <ol>
+      <li>点中一条轮廓线 → 属性面板出现 <b>「尺寸标注 → 坡度」</b>。</li>
+      <li>输入 <code>42.4</code>（单位是度）。</li>
+      <li>四条边都设成 42.4（做四坡顶），或者只给两条长边设坡度（做双坡顶，两条短边设 0）。</li>
+      <li>点 <b>完成编辑模式</b>。Revit 会把平面轮廓「立」成坡屋顶。</li>
+    </ol>
+    <p><b>怎么验：</b>切三维，屋顶应该是尖的（42.4° 很陡，接近 45°）；属性面板里屋顶的「面积」应该接近 <b>174.71 ㎡</b>。</p>
+    <p><b>易错点：</b>① 轮廓没闭合 → 提示「屋顶迹线不闭合」；② 忘了勾「定义坡度」→ 出来一块平板；③ 坡度给成 42.4 但单位是「比值」→ 屋顶几乎垂直，去「管理」→「项目单位」确认坡度单位是「度」。</p>
   </div>
-  <div class="callout info">
-    <b>另存新材质：</b>材质浏览器里右键材质 → "复制"，改名为 <code>MAT_外墙_砌块</code>，再把它指定给墙类型（<a href="#c2v-5">图 5 第 6 项</a>）。这样既改了颜色，又不会污染项目里其他构件。
+
+  <div class="callout tip">
+    <b>屋顶和墙的收口：</b>屋顶做完后，选中三层的山墙 → 点 <b>「附着顶部/底部」</b> → 点屋顶，墙会自动切到屋顶底面，不会露出一截方方的墙头。这是让模型「看起来像真的」的关键一步。
   </div>
 </section>
 
 <section id="c16">
-  <h2 class="chap"><span class="num">第 16 章</span>明细表（自动算量）</h2>
-  <p class="lead">明细表是 BIM 的"报表系统"。你不用手数门窗，Revit 会自己列出每一樘门的类型、尺寸、数量、所在楼层。</p>
+  <h2 class="chap"><span class="num">第 16 章 · 第 13 步</span>柱（6 根）与栏杆（10 段）</h2>
 
-  <div class="callout info">
-    <b>找不到明细表：</b>路径是 <span class="path">视图 → 明细表 → 明细表/数量</span>（见 <a href="#c2v-6">图 7 第 ② 行</a>）。它不是"表格工具"，所以不在"插入"里。建好后它出现在项目浏览器的"明细表/数量"节点下，双击即可打开。
-  </div>
-
-  <h3>16.1 原模型的 20+ 张明细表</h3>
-  <table>
-    <tr><th>分类</th><th>明细表</th></tr>
-    <tr><td>门窗</td><td>门明细表、窗明细表、窗明细表 2</td></tr>
-    <tr><td>房间面积</td><td>A_房间明细表、A_使用面积明细表、A_总建筑面积明细表、A_防火分区面积明细表、A_面积明细表（人防面积）</td></tr>
-    <tr><td>构件</td><td>B_内墙明细表、B_外墙明细表、B_屋面明细表、B_楼板明细表、B_楼梯明细表、B_栏杆扶手明细表、B_结构柱明细表、B_结构构架明细表、A_幕墙明细表</td></tr>
-    <tr><td>材料设备</td><td>A_材料明细表、家具明细表、卫生洁具明细表、照明设备明细表、家具洁具灯具明细表</td></tr>
-    <tr><td>图纸管理</td><td>A_图纸目录、&lt;修订明细表&gt; ×6</td></tr>
-  </table>
-
+  <h3>16.1 柱</h3>
   <div class="step">
-    <div class="sh">新建一张门明细表 <em>5 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">视图 → 明细表 → 明细表/数量</span> → 类别选"门"→ 名称"门明细表"→ 确定。</div>
-    <div class="kv"><b>选字段：</b>族与类型、类型标记（Mark）、宽度、高度、标高、注释 → 点"添加"。</div>
-    <div class="kv"><b>排序/分组：</b>切到"排序/分组"页 → 按"类型标记"排序 → 勾"总计"和"逐项列举每个实例"。</div>
-    <div class="kv"><b>加计算值：</b>"计算值"按钮 → 名称"面积"→ 公式 <code>宽度 * 高度</code> → 类型"面积"。</div>
+    <div class="sh">步骤 16.1.1 放结构柱</div>
+    <ol>
+      <li>切到 <b>1F</b> 平面。</li>
+      <li><b>建筑</b> → <b>柱</b>（图 3-3 里「构件」右边那个，下拉选 <b>柱: 建筑</b> 或 <b>结构柱</b>）。</li>
+      <li>属性面板选类型（例如 <code>400×400</code> 混凝土柱）；没有就 <b>编辑类型 → 复制</b> 一个，改尺寸。</li>
+      <li>选项栏：<b>高度</b> 选 <b>到标高 2F</b>（或「未连接 + 3300」）；<b>深度</b> 不用管。</li>
+      <li>在轴网交点上点一下就放好一根（吸附到轴线交点，位置绝对准）。</li>
+    </ol>
+    <p><b>怎么验：</b>三维里柱子应该从 1F 长到 2F，落在轴线上。</p>
+    <p><b>易错点：</b>柱有「建筑柱」和「结构柱」两种。建筑柱是装饰性的，不参与结构计算；本模型里 6 根都当结构柱用，画的时候选结构柱更规范。</p>
   </div>
+
+  <h3>16.2 栏杆扶手</h3>
   <div class="step">
-    <div class="sh">新建房间明细表 <em>5 分钟</em></div>
-    <div class="kv">类别选"房间"→ 字段：编号、名称、面积、标高、体积 → 按标高分组 → 勾"总计"。<br>
-      <b>用途：</b>一眼看出哪些房间面积是 0（第 13 章说的 8 间），逐个核对。</div>
-  </div>
-  <div class="callout tip">
-    <b>明细表能直接改模型：</b>在明细表里点"标记"单元格改编号，模型里的门窗会自动同步。这是批量改编号最快的办法。
-  </div>
-  <div class="callout warn">
-    <b>明细表数量对不上？</b>通常三个原因：① 明细表过滤条件排除了某些类型；② 构件在"链接模型"里（明细表不统计链接）；③ 构件被"阶段"过滤掉了。检查"过滤器"和"阶段"两项。
+    <div class="sh">步骤 16.2.1 沿楼梯和挑空边画栏杆</div>
+    <ol>
+      <li>切到有楼梯的平面（如 1F）。</li>
+      <li><b>建筑</b> → <b>栏杆扶手</b> → 下拉 <b>绘制路径</b>。</li>
+      <li>功能区长出「修改 | 创建扶手路径」，沿楼梯边、挑空边画一条线（可以拾取楼梯边缘自动生成）。</li>
+      <li>点 <b>完成编辑模式</b>。</li>
+      <li>改高度：选中栏杆 → 属性面板 <b>「栏杆扶手高度」</b> 改 <code>1000</code>（住宅临空栏杆一般 ≥1050）。</li>
+    </ol>
+    <p><b>怎么验：</b>三维里栏杆应该贴着楼梯斜上去，或沿挑空边围一圈，立柱落地。</p>
+    <p class="small">本模型共 10 段栏杆：楼梯栏杆 5 段左右、二层挑空 2～3 段、室外平台 2 段。</p>
   </div>
 </section>
 
 <section id="c17">
-  <h2 class="chap"><span class="num">第 17 章</span>图纸：6 张 A1 出图</h2>
-  <p class="lead">模型建完只是"有数据"，图纸才是"能交付"。原模型有 6 张 A1 图纸，编号 A-01 到 A-06。</p>
+  <h2 class="chap"><span class="num">第 17 章 · 第 14 步</span>室外构件与场地（家具 / 洁具 / 灯 / 植物 / 场地）</h2>
 
-  <figure class="flow">
-    <svg viewBox="0 0 1040 200" role="img" aria-label="出图流程">
-      <defs>
-        <marker id="arw6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L8,3 L0,6 Z" fill="#0f766e"/>
-        </marker>
-      </defs>
-      <g font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#0b4f4a">
-        <rect x="18" y="46" width="180" height="76" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="108" y="74" text-anchor="middle" font-weight="700">① 视图准备好</text>
-        <text x="108" y="96" text-anchor="middle" font-size="12">平面 + 房间名 + 尺寸</text>
-        <text x="108" y="112" text-anchor="middle" font-size="12">比例调到 1:75</text>
-
-        <line x1="202" y1="84" x2="234" y2="84" stroke="#0f766e" stroke-width="2" marker-end="url(#arw6)"/>
-
-        <rect x="238" y="46" width="180" height="76" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="328" y="74" text-anchor="middle" font-weight="700">② 新建图纸</text>
-        <text x="328" y="96" text-anchor="middle" font-size="12">视图 → 图纸 → 新建</text>
-        <text x="328" y="112" text-anchor="middle" font-size="12">选 A1 公制图框</text>
-
-        <line x1="422" y1="84" x2="454" y2="84" stroke="#0f766e" stroke-width="2" marker-end="url(#arw6)"/>
-
-        <rect x="458" y="46" width="190" height="76" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="553" y="74" text-anchor="middle" font-weight="700">③ 拖视图进图框</text>
-        <text x="553" y="96" text-anchor="middle" font-size="12">项目浏览器拖到图纸上</text>
-        <text x="553" y="112" text-anchor="middle" font-size="12">点空白处先放，再对齐</text>
-
-        <line x1="652" y1="84" x2="684" y2="84" stroke="#0f766e" stroke-width="2" marker-end="url(#arw6)"/>
-
-        <rect x="688" y="46" width="170" height="76" rx="10" fill="#e6f4f1" stroke="#b7d8d2"/>
-        <text x="773" y="74" text-anchor="middle" font-weight="700">④ 填图签信息</text>
-        <text x="773" y="96" text-anchor="middle" font-size="12">图号 A-01 / 图名</text>
-        <text x="773" y="112" text-anchor="middle" font-size="12">比例 / 日期</text>
-
-        <line x1="862" y1="84" x2="894" y2="84" stroke="#0f766e" stroke-width="2" marker-end="url(#arw6)"/>
-
-        <rect x="898" y="46" width="124" height="76" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
-        <text x="960" y="74" text-anchor="middle" font-weight="700" fill="#9a3412">⑤ 打印 PDF</text>
-        <text x="960" y="96" text-anchor="middle" font-size="12" fill="#9a3412">文件 → 打印</text>
-        <text x="960" y="112" text-anchor="middle" font-size="12" fill="#b45309">虚拟打印机</text>
-
-        <rect x="18" y="140" width="1004" height="44" rx="10" fill="#f8fafc" stroke="#dde4ec"/>
-        <text x="34" y="167" font-size="12.5" fill="#465464">图纸上的视图是"引用"，改模型会同步到图纸；要单独标注就在图纸上用"注释"画，不要回模型里改。</text>
-      </g>
-    </svg>
-    <div class="flowcap">图 13｜一张图纸从无到有的五步。6 张图纸就是把这五步重复 6 次。</div>
-  </figure>
+  <p class="lead">这一步是「让模型看起来像真的」的关键，但它<b>不影响建筑本身的正确性</b>。所以放在主体做完之后，做不完也不影响出图。</p>
 
   <table>
-    <tr><th>图号</th><th>图名</th><th>内容</th></tr>
-    <tr><td>A-01</td><td>一层平面图</td><td>1F 平面（1:75）+ 房间名 + 尺寸 + 门窗标记 + 轴号</td></tr>
-    <tr><td>A-02</td><td>二层平面图</td><td>2F 平面（1:75）</td></tr>
-    <tr><td>A-03</td><td>建筑立面图</td><td>东/南/西/北 四个立面（1:75）</td></tr>
-    <tr><td>A-04</td><td>建筑剖面图</td><td>剖面 A-A、B-B（1:75）</td></tr>
-    <tr><td>A-05</td><td>门窗与设备明细表</td><td>门表、窗表、房间表</td></tr>
-    <tr><td>A-06</td><td>家具洁具灯具明细表</td><td>家具、洁具、灯具三张表</td></tr>
+    <thead><tr><th>构件</th><th class="num">数量</th><th>怎么放</th><th>族在哪</th></tr></thead>
+    <tbody>
+      <tr><td>家具</td><td class="num">31</td><td>建筑 → 构件 → 放置构件</td><td>Chinese 库 → 建筑 → 家具（床、沙发、桌椅、橱柜）</td></tr>
+      <tr><td>洁具</td><td class="num">3</td><td>同上，或「管道」选项卡的卫浴装置</td><td>建筑 → 卫浴装置（马桶、洗手盆）</td></tr>
+      <tr><td>灯具</td><td class="num">12</td><td>建筑 → 构件 → 照明设备</td><td>建筑 → 照明设备 → 室内灯</td></tr>
+      <tr><td>植物</td><td class="num">19</td><td>体量和场地 → 场地构件 / 或「放置构件」</td><td>建筑 → 植物 / 场地 → 树木</td></tr>
+    </tbody>
   </table>
 
   <div class="step">
-    <div class="sh">第 1 步 新建图纸 <em>每张 1 分钟</em></div>
-    <div class="kv"><b>操作：</b><span class="path">视图 → 图纸 → 新建图纸</span> → 选 <b>A1 公制</b> 图框 → 确定。<br>
-      <b>如果列表是空的：</b>说明没载入图框族 → 插入 → 载入族 → 族库 → "标题栏" → A1 公制.rfa。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 2 步 把视图拖到图纸上 <em>每张 3 分钟</em></div>
-    <div class="kv">在项目浏览器里把"1F"平面视图<b>拖</b>到图纸中间 → 自动按视图比例放置。<br>
-      比例不对：选中图纸上的视图 → 属性"比例"改 1:75 → 再调位置。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 3 步 对齐与留白</div>
-    <div class="kv">视图边框离图框内边至少 <b>25mm</b>；同一张图上的多个视图要对齐（选中两个视图 → "对齐"）；图名放在视图下方居中。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 4 步 填图签</div>
-    <div class="kv">双击图签里的文字 → 填图名、图号、比例、日期、设计人。<b>项目名称/编号会自动读取"项目信息"</b>（第 3 章填过的那几个字段）。</div>
-  </div>
-  <div class="step">
-    <div class="sh">第 5 步 图纸目录</div>
-    <div class="kv">用"图纸列表"（视图 → 明细表 → 图纸列表）自动生成图纸目录，再拖到 A-05 或单独一张图上。</div>
+    <div class="sh">步骤 17.1 放家具的通用套路（所有「构件」类都一样）</div>
+    <ol>
+      <li><b>插入</b> → <b>载入族</b>，从 Chinese 库挑一个床/沙发，打开。</li>
+      <li><b>建筑</b> → <b>构件</b> → 下拉 <b>放置构件</b>。</li>
+      <li>属性面板选刚载入的族类型。</li>
+      <li>在平面上点一下放置；<b>按 <kbd>空格</kbd> 可以旋转 90°</b>，方向不对就多按几下。</li>
+      <li>位置要精确就用 <b>移动</b>（<kbd>MV</kbd>）+ 输入距离。</li>
+    </ol>
+    <p><b>易错点：</b>家具放在墙上或墙里——因为平面图上墙有厚度，点的时候点在墙线内了。放大再点，或者放完用移动调出来。</p>
   </div>
 
-  <div class="callout warn">
-    <b>图纸上视图"变灰/不能选"？</b>按 <kbd>VV</kbd> 检查是不是在"图纸视图"里误关了类别；或者视图被"锁定"了（右键 → 解锁）。<br>
-    <b>图纸打印出来比例不对？</b>Revit 打印必须选"缩放 100%"、纸张选 A1，不要选"适合页面"。
+  <div class="step">
+    <div class="sh">步骤 17.2 建场地（地形）</div>
+    <ol>
+      <li>打开 <b>场地</b> 平面（项目浏览器「楼层平面 → 场地」）。</li>
+      <li>点 <b>体量和场地</b> 选项卡 → <b>地形表面</b>。</li>
+      <li>用「放置点」在房子四周点一圈，点 <b>完成表面</b>。</li>
+      <li>要让地形有高差：点「编辑表面」→ 选中某个点 → 属性里改「高程」。</li>
+      <li>最后可以把建筑模型「合并」到地形上，或者直接叠着放（出图够用）。</li>
+    </ol>
+    <p class="small">本模型的场地是一块平板，主要作用是把房子「放」在地上，让三维渲染时有地，不悬空。</p>
   </div>
 </section>
 
 <section id="c18">
-  <h2 class="chap"><span class="num">第 18 章</span>自检、导出与交付</h2>
-  <p class="lead">建完不等于交付完。这一章是"最后 10% 的活"，但它决定了你的模型是"能交的作业"还是"看起来像的草稿"。</p>
+  <h2 class="chap"><span class="num">第 18 章 · 第 15 步</span>房间（20 个）与面积</h2>
 
-  <h3>18.1 四类自检（照着打勾）</h3>
-  <div class="grid g2">
-    <div class="card">
-      <h4 style="margin-top:0">A. 数量自检</h4>
-      <ul class="check">
-        <li>墙 163 面</li>
-        <li>门 18 樘 / 窗 26 樘</li>
-        <li>楼板 9 块 / 天花 9 块</li>
-        <li>屋顶 1 个</li>
-        <li>楼梯 5 部 / 栏杆 10 段</li>
-        <li>柱 6 根</li>
-        <li>家具 31 / 洁具 3 / 灯具 12</li>
-        <li>植物 19 株</li>
-        <li>房间 20 间</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">B. 属性自检</h4>
-      <ul class="check">
-        <li>每个构件"标记"非空</li>
-        <li>每个构件"注释"写清用途/位置</li>
-        <li>类型名可读（不出现"常规 - 200mm"这种默认名）</li>
-        <li>每个构件有材质（墙/板/屋顶看构造层，家具看几何材质）</li>
-        <li>门窗宽度/高度/类型名齐全</li>
-        <li>属性面板顶部不空白</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">C. 图纸自检</h4>
-      <ul class="check">
-        <li>6 张图纸齐全，图号连续</li>
-        <li>每张图比例标注正确</li>
-        <li>平面图有房间名、尺寸、门窗标记</li>
-        <li>立面图有标高和轴号</li>
-        <li>剖面图剖切位置合理、没有空图</li>
-        <li>图签填写完整</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">D. 交付整洁</h4>
-      <ul class="check">
-        <li>删除练习用的多余墙/门窗</li>
-        <li>卸载 CAD 链接（不要留底图）</li>
-        <li>删除多余视图（保留 4 立面 + 2 剖面 + 4 三维 + 6 图纸）</li>
-        <li>桌面只留一个最终 rvt</li>
-        <li>文件名规范：别墅_姓名_日期.rvt</li>
-      </ul>
-    </div>
+  <p class="lead">房间是「面的信息」：名称、编号、面积。它<b>不影响几何</b>，但出图、算面积、做明细表全靠它。</p>
+
+  <figure class="fig">
+    <div class="shot"><img class="crop" src="images/cr_group_room.png" alt="房间和面积面板"></div>
+    <figcaption><b>图 18-1</b> 房间按钮在这里：<b>建筑 → 房间和面积 → 房间</b>。同一组里还有「房间分隔」（用一条线分隔没有墙的空间）和「标记房间」（把房间信息标到图上）。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 18.1 放房间</div>
+    <ol>
+      <li>双击 <b>1F</b> 平面。</li>
+      <li><b>建筑</b> → <b>房间</b>。</li>
+      <li>鼠标移到每个封闭空间里，会出现一个蓝色的「房间边界」预预览，点一下就在那里生成房间。</li>
+      <li>点完后 <kbd>Esc</kbd>。这时房间只显示名字（房间 1、房间 2…）。</li>
+    </ol>
+    <p><b>怎么验：</b>每个房间应该被墙围住、面积不为 0。如果面积是 0 或「未放置」，说明墙没有闭合。</p>
   </div>
 
-  <h3>18.2 导出</h3>
-  <table>
-    <tr><th>要什么</th><th>怎么做</th></tr>
-    <tr><td>三维效果图（PNG）</td><td><span class="path">文件 → 导出 → 图像和动画 → 图像</span> → 选视图 → 尺寸 1600×1200 以上</td></tr>
-    <tr><td>PDF 图纸</td><td>Revit 2021 <b>没有原生 PDF 导出</b> → <span class="path">文件 → 打印</span> → 打印机选 "Microsoft Print to PDF" → 纸张 A1 → 缩放 100%</td></tr>
-    <tr><td>DWG 给 CAD 用</td><td><span class="path">文件 → 导出 → CAD 格式 → DWG</span> → 选视图/图纸</td></tr>
-    <tr><td>IFC 给其他 BIM 软件</td><td><span class="path">文件 → 导出 → IFC</span></td></tr>
-    <tr><td>模型文件</td><td>直接交 .rvt（2021 格式，对方用 2021 及以上才能打开）</td></tr>
-  </table>
-  <div class="callout danger">
-    <b>三个交付前必查：</b><br>
-    ① <b>另存为"最终版"</b>：<span class="path">文件 → 另存为</span>，不要直接交工作文件（里面可能有练习残留）；<br>
-    ② <b>检查文件大小</b>：正常这栋别墅 15–30MB。突然变成 200MB，说明有 CAD 链接没卸载或图片没压缩；<br>
-    ③ <b>重新打开一次</b>：关掉 Revit 再打开交付文件，确认没有"找不到族/链接丢失"的警告。
+  <div class="step">
+    <div class="sh">步骤 18.2 改房间名称（命名比建模更花时间）</div>
+    <ol>
+      <li>点中一个房间标记 → 属性面板 <b>「标识数据 → 名称」</b>，改成 <code>客厅</code>、<code>主卧</code>、<code>厨房</code>……</li>
+      <li>「编号」会自动给（1、2、3…），不用改。</li>
+      <li>房间标记显示不全：选中标记 → 属性里勾选要显示的字段（名称、面积、编号），或者拖动标记位置。</li>
+    </ol>
+    <p><b>易错点：</b>放了房间后改了墙的位置，房间不会自动跟着变——选中房间 → 点功能区 <b>「重新放置房间」</b> 或删了重放。</p>
   </div>
 
-  <h3>18.3 你的"结课标准"</h3>
-  <p>能做到下面四条，你就算真的学会了，而不只是"跟着点了一遍"：</p>
-  <ol>
-    <li>给你一张新的平面图，你能独立从标高轴网开始，建到出 4 张图纸；</li>
-    <li>看到一个房间，你能说出它需要哪几样构件（墙、门、窗、楼板、天花、家具、灯）；</li>
-    <li>模型报错时，你能判断是"标高没设""类型不对"还是"没宿主"；</li>
-    <li>别人问你"这面墙多厚、什么材料、算多少平米"，你能在 10 秒内从属性/明细表里查出来。</li>
-  </ol>
+  <div class="step">
+    <div class="sh">步骤 18.3 面积平面（可选）</div>
+    <ol>
+      <li><b>建筑</b> → <b>面积</b> → <b>面积平面</b>。</li>
+      <li>选楼层（如 1F）→ 确定 → Revit 生成一张「面积平面」视图。</li>
+      <li>用 <b>面积边界</b> 画轮廓，再点 <b>面积</b> 生成面积标记。</li>
+    </ol>
+    <p class="small">项目浏览器里那些「面积平面（人防分区面积）」「面积平面（净面积）」就是这一步生成的。</p>
+  </div>
 </section>
 
 <section id="c19">
-  <h2 class="chap"><span class="num">第 19 章</span>14 天训练计划</h2>
-  <p class="lead">每天 1.5–2 小时。不要跳天，Revit 的手感是"连续练"出来的。</p>
-  <table>
-    <tr><th style="width:12%">天数</th><th style="width:34%">任务</th><th>当天验收</th></tr>
-    <tr><td>第 1 天</td><td>读第 1–2 章；新建项目、设单位、填项目信息；画练习墙+门</td><td>能独立画出 5m 墙并放一扇门</td></tr>
-    <tr><td>第 2 天</td><td>第 4 章：建 4 个标高</td><td>立面里 4 条线位置正确（-2900/0/3300/6550）</td></tr>
-    <tr><td>第 3 天</td><td>第 5 章：建 17 条轴网</td><td>总尺寸 17500 × 15400</td></tr>
-    <tr><td>第 4 天</td><td>第 6 章：造 2 种墙类型 + 3G 墙</td><td>3G 墙闭合，无未连接高度</td></tr>
-    <tr><td>第 5 天</td><td>第 6 章：1F 外墙 + 内墙</td><td>1F 平面墙线闭合，能看出房间轮廓</td></tr>
-    <tr><td>第 6 天</td><td>第 6 章：2F 墙</td><td>三层墙都齐，三维里能看出楼的体量</td></tr>
-    <tr><td>第 7 天</td><td>第 7 章：门窗（先放 1F）</td><td>1F 门窗数量对，能开合翻转</td></tr>
-    <tr><td>第 8 天</td><td>第 7–8 章：补齐门窗 + 楼板</td><td>楼板贴墙无缝</td></tr>
-    <tr><td>第 9 天</td><td>第 9 章：屋顶 + 天花</td><td>三维里屋顶完整、四坡</td></tr>
-    <tr><td>第 10 天</td><td>第 10 章：楼梯 + 栏杆</td><td>楼梯从 1F 通到 2F，无踩空</td></tr>
-    <tr><td>第 11 天</td><td>第 11–12 章：家具、洁具、灯具、植物、场地</td><td>房间"有人住"，场地有草地沥青</td></tr>
-    <tr><td>第 12 天</td><td>第 13–14 章：房间、面积、尺寸、标记</td><td>8 道尺寸、房间面积能自动出来</td></tr>
-    <tr><td>第 13 天</td><td>第 15–16 章：立面、剖面、三维、明细表</td><td>4 立面 + 2 剖面 + 门窗表</td></tr>
-    <tr><td>第 14 天</td><td>第 17–18 章：6 张图纸、自检、导出</td><td>PDF 能打印，数量全部对得上</td></tr>
-  </table>
+  <h2 class="chap"><span class="num">第 19 章 · 第 16 步</span>材质：怎么挑、怎么改、怎么让渲染好看</h2>
+
+  <p class="lead">材质决定「看起来是什么东西」——混凝土、涂料、玻璃、木地板，全在这一步。Revit 的材质分两部分：<b>「图形」</b>决定平面/立面图上显示的颜色，<b>「外观」</b>决定渲染出来的质感。</p>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_material.png" alt="材质浏览器"></div>
+    <figcaption><b>图 19-1</b> 材质浏览器（真实截图）：左边是材质库列表（EIFS、EPDM、白色涂料、玻璃、混凝土砌块……），右边是选中材质的属性。看到 <b>RGB 127 127 127</b> 那一栏了吗——那是「图形 → 着色」的颜色，灰色。改这个数字，平面图上这面墙的颜色立刻变。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 19.1 给墙指定材质（最常做的一步）</div>
+    <ol>
+      <li>选中一段外墙 → 属性面板 → <b>编辑类型</b>。</li>
+      <li>「构造 → 结构」右边点 <b>编辑…</b>（回到图 6-2 那个「编辑部件」）。</li>
+      <li>点 <b>结构[1]</b> 那一行的「材质」→ 点右边 <b>…</b> → 打开材质浏览器。</li>
+      <li>在左边列表里找到 <b>混凝土砌块</b>（或你想要的），点中 → 点下方 <b>确定</b>。</li>
+      <li>连点两次确定退出来。</li>
+    </ol>
+    <p><b>怎么验：</b>切三维 → 视图 → 着色模式，墙的颜色变成材质设定的颜色。</p>
+  </div>
+
+  <div class="step">
+    <div class="sh">步骤 19.2 改一个材质的颜色和外观</div>
+    <ol>
+      <li><b>管理</b> 选项卡 → <b>材质</b>（打开材质浏览器）。</li>
+      <li>左边选中一个材质（例如「白色涂料」）。</li>
+      <li>右侧 <b>「图形」</b> 页：改 <b>着色颜色</b>（RGB）和 <b>表面填充图案</b>（平面图上的斜线/网格）。</li>
+      <li>右侧 <b>「外观」</b> 页：改 <b>颜色、反光度、凹凸</b>——这些只在渲染时起作用。</li>
+      <li><b>「物理」</b> 页：混凝土/砌块的密度、导热系数（做能耗分析才用，初学者可以不管）。</li>
+    </ol>
+    <p><b>怎么验：</b>切「着色」模式看图形颜色；点渲染看外观质感，两者互不影响。</p>
+    <p><b>易错点：</b>改了材质但模型没变 —— 你改的是「材质库里的副本」，没应用到这个墙类型上。要回到步骤 19.1 的路径重新指定一次。</p>
+  </div>
+
   <div class="callout tip">
-    <b>如果只有 3 天：</b>按"骨架 → 主体 → 出图"压缩：第 1 天标高轴网 + 全部墙；第 2 天门窗楼板屋顶楼梯；第 3 天房间标注 + 2 张图纸。细节（家具/植物/明细表）先跳过。
+    <b>常用材质对照（本模型用的）：</b>外墙 → <b>混凝土砌块</b>；内墙 → <b>白色涂料</b>；屋顶/防水 → <b>EPDM</b>；外保温 → <b>EIFS</b>；窗玻璃 → <b>玻璃</b>。
   </div>
 </section>
 
-<section id="appA">
-  <h2 class="chap"><span class="num">附录 A</span>快捷键与常用命令</h2>
-  <p class="small">Revit 快捷键可以在 <span class="path">视图 → 用户界面 → 快捷键</span> 里查看和自定义。下面是 2021 中文版默认值中最常用的。</p>
-  <div class="grid g2">
-    <div class="card">
-      <h4 style="margin-top:0">建模</h4>
-      <table>
-        <tr><td><kbd>WA</kbd></td><td>墙 Wall</td></tr>
-        <tr><td><kbd>DR</kbd></td><td>门 Door</td></tr>
-        <tr><td><kbd>WN</kbd></td><td>窗 Window</td></tr>
-        <tr><td><kbd>CM</kbd></td><td>放置构件 Component</td></tr>
-        <tr><td><kbd>GR</kbd></td><td>轴网 Grid</td></tr>
-        <tr><td><kbd>LL</kbd></td><td>标高 Level</td></tr>
-        <tr><td><kbd>RT</kbd></td><td>房间 Room</td></tr>
-        <tr><td><kbd>CS</kbd></td><td>创建类似 Create Similar</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">编辑</h4>
-      <table>
-        <tr><td><kbd>CO</kbd></td><td>复制 Copy</td></tr>
-        <tr><td><kbd>MV</kbd></td><td>移动 Move</td></tr>
-        <tr><td><kbd>RO</kbd></td><td>旋转 Rotate</td></tr>
-        <tr><td><kbd>TR</kbd></td><td>修剪 Trim</td></tr>
-        <tr><td><kbd>OF</kbd></td><td>偏移 Offset</td></tr>
-        <tr><td><kbd>AL</kbd></td><td>对齐 Align</td></tr>
-        <tr><td><kbd>SL</kbd></td><td>拆分 Split</td></tr>
-        <tr><td><kbd>VV</kbd></td><td>可见性/图形</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">注释</h4>
-      <table>
-        <tr><td><kbd>DI</kbd></td><td>对齐尺寸</td></tr>
-        <tr><td><kbd>TG</kbd></td><td>按类别标记 Tag</td></tr>
-        <tr><td><kbd>TX</kbd></td><td>文字 Text</td></tr>
-        <tr><td><kbd>DL</kbd></td><td>详图线</td></tr>
-        <tr><td><kbd>ZA</kbd></td><td>缩放全部</td></tr>
-        <tr><td><kbd>ZF</kbd></td><td>缩放适合</td></tr>
-        <tr><td><kbd>PP</kbd></td><td>属性面板</td></tr>
-        <tr><td><kbd>PR</kbd></td><td>项目浏览器</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">通用</h4>
-      <table>
-        <tr><td><kbd>Ctrl+Z</kbd></td><td>撤销（可连撤 50 步）</td></tr>
-        <tr><td><kbd>Ctrl+S</kbd></td><td>保存</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>退出当前命令</td></tr>
-        <tr><td><kbd>Tab</kbd></td><td>循环选择相邻构件</td></tr>
-        <tr><td><kbd>Shift</kbd></td><td>临时取消捕捉</td></tr>
-        <tr><td><kbd>空格</kbd></td><td>翻转方向（门窗/墙）</td></tr>
-        <tr><td><kbd>Delete</kbd></td><td>删除选中</td></tr>
-        <tr><td><kbd>F1</kbd></td><td>帮助</td></tr>
-      </table>
-    </div>
+<section id="c20">
+  <h2 class="chap"><span class="num">第 20 章 · 第 17 步</span>出图与渲染：从模型到 6 张图纸</h2>
+
+  <h3 id="c20-1">20.1 先控制「显示什么」：可见性/图形（VV）</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_vv.png" alt="可见性/图形替换对话框"></div>
+    <figcaption><b>图 20-1</b> 可见性/图形替换（<kbd>VV</kbd>，真实截图）：三个页签——<b>模型类别</b>（墙、门、窗、楼板这些实体）、<b>注释类别</b>（轴网、标高、尺寸、房间标记）、<b>过滤器</b>（自定义规则）。每个类别前面的勾决定这张图里显不显示它。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 20.1.1 出一张干净的平面图</div>
+    <ol>
+      <li>打开 <b>1F</b> 平面，按 <kbd>VV</kbd>（或 视图 → 可见性/图形）。</li>
+      <li>「模型类别」里：勾上墙、门、窗、楼板、楼梯、家具；关掉「场地」「体量」。</li>
+      <li>「注释类别」里：勾上轴网、尺寸标注、房间标记；按需要关掉「参照平面」「工作平面」。 </li>
+      <li>确定。</li>
+    </ol>
+    <p><b>怎么验：</b>图面变干净，只剩要表达的东西。<b>VV 只影响当前视图</b>，不会改模型。</p>
   </div>
-  <p class="small">不确定某个命令的快捷键：把鼠标悬停在功能区的按钮上，提示框里会显示快捷键。</p>
+
+  <h3 id="c20-2">20.2 尺寸标注（8 处）</h3>
+
+  <div class="step">
+    <div class="sh">步骤 20.2.1 标轴线尺寸</div>
+    <ol>
+      <li>切到 <b>注释</b> 选项卡（功能区会换成尺寸、文字、标记等按钮）。</li>
+      <li>点 <b>对齐</b>（尺寸标注）。</li>
+      <li>依次点轴 1、轴 2 → 拉出尺寸线 → 点一下放置。继续点轴 2、轴 3，Revit 会自动接成连续标注。</li>
+      <li>标完一圈，用 <kbd>Esc</kbd> 结束。</li>
+    </ol>
+    <p><b>怎么验：</b>标出来的数字应该和你第 5 章输入的轴距一致（1500 / 4000 / 4800…）。如果不一样，说明轴网画错了，回去改轴网。<b>尺寸标注是检查模型的免费工具。</b></p>
+  </div>
+
+  <h3 id="c20-3">20.3 明细表（数量、面积自动统计）</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_schedule.png" alt="新建明细表"></div>
+    <figcaption><b>图 20-2</b> 新建明细表（真实截图）：<b>视图</b> 选项卡 → <b>明细表</b> → 选类别（墙 / 门 / 窗 / 房间 / 楼板…）→ 选要显示的字段 → 确定，Revit 自动生成一张统计表。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 20.3.1 建三张明细表核对数量</div>
+    <ol>
+      <li><b>视图</b> → <b>明细表</b> → <b>明细表/数量</b>。</li>
+      <li>类别选 <b>墙</b> → 字段勾「类型、长度、面积、体积」→ 确定。</li>
+      <li>重复一次，类别选 <b>门</b>（字段：类型、宽度、高度、数量）；再选 <b>窗</b>。</li>
+      <li>看合计：门应该 18 行内的汇总，窗 26 樘，墙段数 163。</li>
+    </ol>
+    <p><b>怎么验：</b>明细表里的数字和第 1 章的表对得上，就说明你没漏构件。<b>这是最可靠的验收方式</b>，比在图上数快 100 倍。</p>
+    <p><b>易错点：</b>明细表数量比预期多/少，通常是①同一构件画了两遍；②某些构件在「临时隐藏」状态被误删。用明细表点某一行 → 右键「在视图中显示」，能直接跳到那个构件。</p>
+  </div>
+
+  <h3 id="c20-4">20.4 图纸（6 张，A3 标题栏）</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_sheet.png" alt="新建图纸"></div>
+    <figcaption><b>图 20-3</b> 新建图纸（真实截图）：<b>视图</b> → <b>图纸</b> → 选标题栏（A0～A3 公制）。新建后得到一张空白图框，左边项目浏览器「图纸」下会多出一张。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 20.4.1 把视图拖到图框里</div>
+    <ol>
+      <li>项目浏览器 → 图纸 → 双击新建的 <b>A3</b> 图纸。</li>
+      <li>在项目浏览器里找到 <b>1F</b> 平面，<b>按住左键拖到图框里</b>松手。</li>
+      <li>视图以视口形式落在图纸上，拖动标题文字可以移动位置。</li>
+      <li>点中视口 → 属性面板可以改 <b>视图比例</b>（1:100、1:50）。</li>
+      <li>重复：把 2F、立面（南/北）、剖面、明细表分别拖到 6 张图纸里。</li>
+    </ol>
+    <p><b>怎么验：</b>6 张图纸每张都有内容、有图名、有比例，图框右下角的标题栏信息（工程名、图名、比例、日期）能改。</p>
+    <p><b>易错点：</b>图纸上的视图比例和平面视图比例是联动的——在图纸上改比例，平面视图会跟着变，标题文字会变。想让某个视图单独设置，要在视图属性里改，不要在图纸上改。</p>
+  </div>
+
+  <h3 id="c20-5">20.5 渲染（出一张效果图）</h3>
+
+  <figure class="fig">
+    <div class="shot"><img src="images/s_render.png" alt="渲染对话框"></div>
+    <figcaption><b>图 20-4</b> 渲染面板（真实截图）：<b>质量</b> 选「绘图」（出草图够用，速度快），<b>分辨率</b> 屏幕 1876×1132，<b>照明</b> 选「室外：仅日光」，<b>天空</b> 选「少云」。设置好点 <b>渲染</b>，等几分钟出一张图。</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="sh">步骤 20.5.1 渲染三步</div>
+    <ol>
+      <li>切到三维视图，摆好角度（旋转视图直到构图满意）。</li>
+      <li><b>视图</b> → <b>渲染</b> → 按图 20-4 设参数。</li>
+      <li>点 <b>渲染</b> → 出图后点 <b>保存</b> 存成 JPG/PNG。</li>
+    </ol>
+    <p><b>提速技巧：</b>质量选「绘图」比「高」快 5～10 倍，够用；预览阶段用「草图」。真正出图再调高。</p>
+    <p><b>易错点：</b>渲染出来一片黑 → 没开日光。在渲染面板把「照明」设成「室外：仅日光」，并勾上「日光」。</p>
+  </div>
+
+  <div class="callout info">
+    <b>其他三个选项卡什么时候用：</b><b>插入</b>（载入族、链接 CAD/Revit）、<b>结构</b>（做梁板柱配筋时）、<b>管理</b>（材质、项目单位、对象样式、传递项目标准）。日常建模只在「建筑」和「注释」里转。
+  </div>
 </section>
 
-<section id="appB">
-  <h2 class="chap"><span class="num">附录 B</span>术语对照（听不懂时回来查）</h2>
+<section id="c21">
+  <h2 class="chap"><span class="num">第 21 章</span>全模型自检：对着这张表收尾</h2>
+
+  <p class="lead">模型建完不要直接交。按下面这张表一项项过，任何一项对不上就回去查明细表——这是专业做法，也是新手和熟手的差别。</p>
+
   <table>
-    <tr><th style="width:22%">术语</th><th>意思</th><th>在本教程里</th></tr>
-    <tr><td>BIM</td><td>建筑信息模型，模型里带信息（材料、面积、编号）</td><td>整份教程的目标</td></tr>
-    <tr><td>族 Family</td><td>一类构件的模板（.rfa 文件）</td><td>门族、窗族、家具族</td></tr>
-    <tr><td>类型 Type</td><td>族里的规格（尺寸不同）</td><td>M0921、C0915</td></tr>
-    <tr><td>实例 Instance</td><td>放在图上的某一个具体构件</td><td>2F 主卧那扇门</td></tr>
-    <tr><td>标高 Level</td><td>楼层高度线</td><td>3G/1F/2F/3H</td></tr>
-    <tr><td>轴网 Grid</td><td>定位用的轴线</td><td>1–8 / A–J</td></tr>
-    <tr><td>宿主 Host</td><td>构件依附的对象</td><td>门宿主是墙</td></tr>
-    <tr><td>视图样板</td><td>一套可复用的显示设置</td><td>统一平面/立面的线型和比例</td></tr>
-    <tr><td>可见性/图形</td><td>控制某一类构件在某个视图里显不显示</td><td>平面里隐藏植物</td></tr>
-    <tr><td>明细表</td><td>自动统计表</td><td>门表、窗表、房间面积表</td></tr>
-    <tr><td>DirectShape</td><td>用代码塞进去的"假构件"，没有类型和参数</td><td>本教程严禁使用</td></tr>
-    <tr><td>工作共享</td><td>多人同时改一个模型</td><td>本项目单人，不需要</td></tr>
+    <thead><tr><th>检查项</th><th>怎么查</th><th>应该是什么</th></tr></thead>
+    <tbody>
+      <tr><td>楼层完整</td><td>项目浏览器 → 楼层平面</td><td>3G / 1F / 2F / 3H 都有，且标高值 -2900 / 0 / 3300 / 6550</td></tr>
+      <tr><td>轴网尺寸</td><td>注释 → 对齐，量 1–8 和 A–J</td><td>17500 / 15400 mm</td></tr>
+      <tr><td>墙数量</td><td>墙明细表</td><td>163 段（外 132 / 内 31），总长 333.07 m</td></tr>
+      <tr><td>门窗数量</td><td>门明细表 / 窗明细表</td><td>18 樘 / 26 樘</td></tr>
+      <tr><td>楼板天花板</td><td>楼板明细表 / 天花板明细表</td><td>各 9 块</td></tr>
+      <tr><td>屋顶</td><td>选中屋顶看属性「面积」</td><td>174.71 ㎡，坡度 42.4°</td></tr>
+      <tr><td>楼梯</td><td>三维逐个数</td><td>5 部，每部踏步数 × 踢面 ≈ 层高</td></tr>
+      <tr><td>房间</td><td>房间明细表</td><td>20 个，每个面积 > 0</td></tr>
+      <tr><td>没有孤立构件</td><td>三维里转一圈</td><td>没有悬空的墙、没有嵌在墙里的门窗</td></tr>
+      <tr><td>图纸完整</td><td>项目浏览器 → 图纸</td><td>6 张，每张有图名和比例</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout danger">
+    <b>最常见的「假完成」：</b>三维看着挺好，但一进明细表发现墙有 210 段——多出来的都是画错又画一遍的重复墙。这种错误肉眼在三维里看不出来，只有明细表能发现。<b>出图前必须过一遍明细表。</b>
+  </div>
+</section>
+
+<section id="c22">
+  <h2 class="chap"><span class="num">第 22 章</span>新手最容易犯的 15 个错（含怎么救）</h2>
+
+  <table>
+    <thead><tr><th class="num">#</th><th>现象</th><th>原因</th><th>怎么救</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>墙画到了别的楼层</td><td>选项栏「标高」没改</td><td>删掉重画；不要用移动</td></tr>
+      <tr><td class="num">2</td><td>「标高」按钮是灰的</td><td>在三维视图里</td><td>切到南立面 / 剖面</td></tr>
+      <tr><td class="num">3</td><td>「楼板/楼梯/房间」按钮是灰的</td><td>在三维视图里</td><td>切到楼层平面</td></tr>
+      <tr><td class="num">4</td><td>点楼板提示「无法使用工作平面」</td><td>同上，三维里没有工作平面</td><td>切平面；或在三维里先设工作平面</td></tr>
+      <tr><td class="num">5</td><td>墙厚度和类型属性不一致</td><td>只改了类型属性的「厚度」，没改「编辑部件」里的层厚</td><td>进编辑部件改层厚，两处一致</td></tr>
+      <tr><td class="num">6</td><td>门装不上去</td><td>墙太短 / 门比墙高</td><td>换小规格，或改墙高</td></tr>
+      <tr><td class="num">7</td><td>窗变形了</td><td>顶高度−底高度 ≠ 类型高度</td><td>改实例高度，或改类型尺寸</td></tr>
+      <tr><td class="num">8</td><td>楼板画不出</td><td>轮廓没闭合</td><td>用「拾取墙」重新描一圈</td></tr>
+      <tr><td class="num">9</td><td>屋顶变成平板</td><td>忘了勾「定义坡度」</td><td>进迹线编辑，勾上并给角度</td></tr>
+      <tr><td class="num">10</td><td>山墙露出方角</td><td>墙没附着到屋顶</td><td>选中墙 → 附着顶部/底部</td></tr>
+      <tr><td class="num">11</td><td>房间面积为 0</td><td>墙没闭合 / 房间没放在封闭空间里</td><td>补墙，或重新放置房间</td></tr>
+      <tr><td class="num">12</td><td>明细表数量偏多</td><td>重复画了同一构件</td><td>明细表里右键「在视图中显示」，删多余</td></tr>
+      <tr><td class="num">13</td><td>渲染全黑</td><td>没开日光</td><td>渲染设置 → 照明 → 室外仅日光</td></tr>
+      <tr><td class="num">14</td><td>图纸上视图太大放不下</td><td>视图比例太小（1:100 太大）</td><td>改视图比例到 1:150 / 1:200</td></tr>
+      <tr><td class="num">15</td><td>文件打不开 / 报损坏</td><td>在 U 盘或网络盘上直接编辑</td><td>用旁边的 .0001.rvt 备份恢复</td></tr>
+    </tbody>
   </table>
 </section>
 
-<section id="appC">
-  <h2 class="chap"><span class="num">附录 C</span>20 个新手必踩的坑</h2>
+<section id="c23">
+  <h2 class="chap"><span class="num">附录</span>快捷键、术语、文件结构</h2>
+
+  <h3>A. 最常用的 12 个快捷键</h3>
   <table>
-    <tr><th style="width:5%">#</th><th style="width:30%">现象</th><th>原因与解法</th></tr>
-    <tr><td>1</td><td>门放不上去，提示"无法放置"</td><td>没宿主或墙高为 0 → 检查墙的顶部标高</td></tr>
-    <tr><td>2</td><td>墙画出来是单线，没有厚度</td><td>画成了"模型线" → 删掉，用 <kbd>WA</kbd> 重画</td></tr>
-    <tr><td>3</td><td>轴网画完总长不是 17500</td><td>用拖动改间距 → 改用 <kbd>CO</kbd> 输入数字</td></tr>
-    <tr><td>4</td><td>标高改了，平面视图名没变</td><td>视图名和标高名是两个字段，分别改</td></tr>
-    <tr><td>5</td><td>墙跑到别的楼层去了</td><td>底部/顶部标高没设 → 属性里改回本层</td></tr>
-    <tr><td>6</td><td>楼板和墙之间有缝</td><td>没用"拾取墙"画边界 → 重画或偏移补齐</td></tr>
-    <tr><td>7</td><td>屋顶只有一个坡</td><td>只有一条边勾了"定义坡度" → 四条边都勾</td></tr>
-    <tr><td>8</td><td>楼梯差一截踩空</td><td>踢面数 × 踢面高 ≠ 层高 → 调到 19 × 174</td></tr>
-    <tr><td>9</td><td>家具飘在屋顶上</td><td>标高叠错（原模型真实事故）→ 改成正确楼层</td></tr>
-    <tr><td>10</td><td>灯具掉到 838mm 高度</td><td>把 2.75m 当英尺输了 → 输入 2750mm</td></tr>
-    <tr><td>11</td><td>房间提示"不在封闭区域"</td><td>墙有缺口 → <kbd>TR</kbd> 修剪让墙相交</td></tr>
-    <tr><td>12</td><td>房间面积是 0</td><td>墙不闭合（原模型 8 间如此）→ 如实标注，别硬凑</td></tr>
-    <tr><td>13</td><td>尺寸标出来是 4699.8</td><td>标到了墙面上且墙有偏移 → 改标轴线</td></tr>
-    <tr><td>14</td><td>图纸上视图是灰的</td><td>视图被锁定或类别被关 → 右键解锁 / <kbd>VV</kbd></td></tr>
-    <tr><td>15</td><td>打印出来比例不对</td><td>勾了"适合页面" → 改"缩放 100%"、纸张 A1</td></tr>
-    <tr><td>16</td><td>明细表数量比模型少</td><td>过滤器/阶段设置 → 检查过滤器</td></tr>
-    <tr><td>17</td><td>文件突然 200MB</td><td>CAD 链接没卸载 / 图片没压缩</td></tr>
-    <tr><td>18</td><td>打开文件提示"找不到族"</td><td>用了别人电脑上的族 → 重新载入或"传递项目标准"</td></tr>
-    <tr><td>19</td><td>三维视图模型被切一半</td><td>剖面框开着 → 属性里取消"剖面框"</td></tr>
-    <tr><td>20</td><td>改了类型，所有同名构件都变了</td><td>这是"类型属性"的正常行为 → 只改实例用实例属性</td></tr>
+    <thead><tr><th>键</th><th>作用</th><th>什么时候用</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>保存</td><td>每完成一个小节</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>撤销</td><td>画错了立刻按</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>退出当前命令</td><td>放完门窗、画完墙</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>循环选择相连构件</td><td>选中整圈墙</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>反向循环选择</td><td>同上</td></tr>
+      <tr><td><kbd>空格</kbd></td><td>翻转方向 / 旋转 90°</td><td>放门、放家具</td></tr>
+      <tr><td><kbd>VV</kbd></td><td>可见性/图形</td><td>控制显示</td></tr>
+      <tr><td><kbd>CO</kbd></td><td>复制</td><td>复制墙、轴线、门窗</td></tr>
+      <tr><td><kbd>MV</kbd></td><td>移动</td><td>精确移动距离</td></tr>
+      <tr><td><kbd>ZF</kbd></td><td>缩放到适合窗口</td><td>视图跑飞了</td></tr>
+      <tr><td><kbd>F8</kbd></td><td>切换三维视图</td><td>随时检查立体效果</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>删除选中</td><td>删掉画错的构件</td></tr>
+    </tbody>
   </table>
-</section>
 
-<section id="appD">
-  <h2 class="chap"><span class="num">附录 D</span>最终核对清单（打印出来打勾）</h2>
-  <div class="grid g2">
-    <div class="card">
-      <h4 style="margin-top:0">骨架</h4>
-      <ul class="check">
-        <li>标高 3G=-2900 / 1F=0 / 2F=3300 / 3H=6550</li>
-        <li>轴网 1–8 总长 17500</li>
-        <li>轴网 A–J 总长 15400</li>
-        <li>轴网贯穿 4 个平面视图</li>
-      </ul>
-      <h4>主体</h4>
-      <ul class="check">
-        <li>墙 163 面（外墙 132 + 内墙 31）</li>
-        <li>门 18 樘（M0921×7, M0821×7, M1221×2, VILLA×2）</li>
-        <li>窗 26 樘（9 种）</li>
-        <li>楼板 9 块 / 天花 9 块</li>
-        <li>屋顶 1 个，坡度 42.4°，面层"瓦片 - 筒瓦"</li>
-        <li>楼梯 5 部 / 栏杆 10 段</li>
-        <li>柱 6 根</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">内容</h4>
-      <ul class="check">
-        <li>家具 31 件 / 洁具 3 件 / 灯具 12 盏</li>
-        <li>植物 19 株（14 乔木 + 5 灌木）</li>
-        <li>草地 60×60m / 沥青 7×6.4m</li>
-        <li>房间 20 间（8 间 0 面积已注明原因）</li>
-        <li>尺寸 8 道（1F 4 + 2F 4）</li>
-        <li>门窗标记齐全</li>
-      </ul>
-      <h4>成果</h4>
-      <ul class="check">
-        <li>4 个立面（东南西北）</li>
-        <li>2 个剖面（A-A / B-B）</li>
-        <li>4 个三维视图（轴测/俯视/南视/东视）</li>
-        <li>6 张 A1 图纸（A-01 ~ A-06）</li>
-        <li>门/窗/房间/家具/洁具/灯具明细表</li>
-        <li>PDF 能正常打印</li>
-        <li>桌面只留一个最终 rvt</li>
-      </ul>
-    </div>
-  </div>
+  <h3>B. 术语中英对照（看教程/查资料用）</h3>
+  <table>
+    <thead><tr><th>中文</th><th>英文</th><th>一句话解释</th></tr></thead>
+    <tbody>
+      <tr><td>标高</td><td>Level</td><td>楼层高度参考面</td></tr>
+      <tr><td>轴网</td><td>Grid</td><td>定位用的 1/2/3 和 A/B/C 线</td></tr>
+      <tr><td>族 / 类型 / 实例</td><td>Family / Type / Instance</td><td>族=门这一大类；类型=900×2100 这一种；实例=墙上这一扇</td></tr>
+      <tr><td>类型属性</td><td>Type Properties</td><td>改这一类所有构件共用的参数</td></tr>
+      <tr><td>实例属性</td><td>Instance Properties</td><td>只改当前选中的这一个</td></tr>
+      <tr><td>迹线屋顶</td><td>Roof by Footprint</td><td>按平面轮廓生成坡屋顶</td></tr>
+      <tr><td>可见性/图形</td><td>Visibility/Graphics (VV)</td><td>控制这张图显示什么</td></tr>
+      <tr><td>明细表</td><td>Schedule</td><td>自动统计数量/面积的表格</td></tr>
+      <tr><td>视图样板</td><td>View Template</td><td>一套显示设置的模板，可套用到多张图</td></tr>
+    </tbody>
+  </table>
 
-  <div class="callout info" style="margin-top:26px">
-    <b>最后一句：</b>不要追求"一次建对"。Revit 的正确用法是<b>先建粗、再改细</b>——先把 163 面墙用最少的操作立起来，再逐层补门窗、补家具、补标注。你会返工，但返工是正常的；真正的新手错误是"想一步到位"，结果卡在第一面墙上三天不动。
+  <h3>C. 建模完成后的文件结构建议</h3>
+  <table>
+    <thead><tr><th>文件</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>别墅-01.rvt</code></td><td>标高 + 轴网（骨架完成）</td></tr>
+      <tr><td><code>别墅-02.rvt</code></td><td>+ 地下室与一层墙体</td></tr>
+      <tr><td><code>别墅-03.rvt</code></td><td>+ 全部门窗、二三层墙体</td></tr>
+      <tr><td><code>别墅-04.rvt</code></td><td>+ 楼板、天花板、楼梯、屋顶</td></tr>
+      <tr><td><code>别墅-05.rvt</code></td><td>+ 柱、栏杆、家具、场地、房间</td></tr>
+      <tr><td><code>13.rvt</code></td><td>最终版：材质 + 明细表 + 6 张图纸 + 渲染</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <b>最后一句：</b>Revit 的难点不在命令多，而在<b>顺序</b>。标高 → 轴网 → 墙类型 → 逐层墙 → 门窗 → 楼板天花 → 楼梯 → 屋顶 → 附属 → 房间 → 材质 → 出图。这个顺序错了，改起来就是灾难；顺序对了，每一步都只是在上一部的成果上「加一层」。做完一遍，你会发现 163 段墙其实只是同一个动作重复 163 次。
   </div>
 </section>
 
-<footer>
-  <p style="margin:0 0 8px">Revit 2021 零基础建模教程 · 目标模型 13.rvt（别墅项目 BIM-2026-13）</p>
-  <p style="margin:0">所有尺寸、数量、类型名均来自对 13.rvt 的逐类枚举统计：163 墙 / 18 门 / 26 窗 / 9 楼板 / 9 天花 / 1 屋顶 / 5 楼梯 / 10 栏杆 / 6 柱 / 31 家具 / 3 洁具 / 12 灯具 / 19 植物 / 20 房间 / 8 尺寸 / 6 图纸。</p>
-  <p style="margin:8px 0 0">生成日期：2026-12-13 · 适用 Revit 2021 中文版</p>
-</footer>
 </main>
 </div>
+<footer>
+  Revit 2021 零基础实操教程 · 按施工顺序完整建模 · 数据取自 13.rvt 实测 · 界面图为 Revit 2021 中文版真实截图
+</footer>
 </body>
 </html>
+
